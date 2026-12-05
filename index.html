@@ -4616,6 +4616,7 @@
     // Con retención o con NC de una factura del mismo pago (salvo en letras): cada factura con su NC debajo (subtotal) y su retención 3%;
     // las NC que no son de estas facturas van al final; el TOTAL ya es lo que se paga (con la retención descontada)
     const rr = (f) => (R.CP && R.CP.R.get(f.i)) || {}, agrupar = R.dist.pago !== 'letras' && R.normales.some((f) => rr(f).q || rr(f).ncAp2); // en letras: la lista de siempre (facturas, NC y total)
+    const docR = (f) => { doc1(f); const q = rr(f).q; if (q) fila('resNc', ['', '', '', '', 'RET. 3%', -q, f.cr ? `COMP. RETENCIÓN ${f.cr}` : '']); }; // la factura y, debajo, su retención 3% (con su comprobante)
     if (agrupar) {
       const usadas = new Set();
       R.normales.forEach((f, i) => {
@@ -4623,7 +4624,7 @@
         if (i) fila('');
         doc1(f); ns.forEach((n) => { usadas.add(n); doc1(n); });
         if (ns.length) fila('res', ['', '', '', '', 'SUBTOTAL', r2((Number(f.m) || 0) + ns.reduce((a, n) => a + (Number(n.m) || 0), 0))]);
-        if (x.q) fila('resNc', ['', '', '', '', 'RET. 3%', -x.q]);
+        if (x.q) fila('resNc', ['', '', '', '', 'RET. 3%', -x.q, f.cr ? `COMP. RETENCIÓN ${f.cr}` : '']);
       });
       const sueltas = R.ncs.filter((n) => !usadas.has(n));
       if (sueltas.length) { fila(''); sueltas.forEach((n) => doc1(n)); }
@@ -4633,11 +4634,11 @@
       // Solo si se marcó en este mes ("NC debajo de la factura más grande"): se aplican todas a la factura más grande que las cubre (la factura, sus NC y el subtotal), y las demás facturas van debajo
       const ncT = R.ncs.reduce((a, n) => a + Math.abs(Number(n.m) || 0), 0), base = R.ncs.length && R.d.ncBajo === true ? R.normales.reduce((b, f) => ((Number(f.m) || 0) > (Number(b && b.m) || 0) ? f : b), null) : null;
       if (base && (Number(base.m) || 0) >= ncT - 0.005) {
-        doc1(base); R.ncs.forEach((f) => doc1(f));
+        docR(base); R.ncs.forEach((f) => doc1(f));
         fila('res', ['', '', '', '', 'SUBTOTAL', r2((Number(base.m) || 0) - ncT)]);
         const otras = R.normales.filter((f) => f !== base);
-        if (otras.length) { fila(''); otras.forEach((f) => doc1(f)); }
-      } else { R.normales.forEach((f) => doc1(f)); R.ncs.forEach((f) => doc1(f)); }
+        if (otras.length) { fila(''); otras.forEach((f) => docR(f)); }
+      } else { R.normales.forEach((f) => docR(f)); R.ncs.forEach((f) => doc1(f)); }
       fila('tot', ['', '', '', '', 'TOTAL', r2(R.tCompras + R.nCredito), R.cuota === null ? '' : R.cuota]);
     }
     fila('');
@@ -4763,11 +4764,17 @@
         td(c[6], (f.ok ? RO : RO + 'font-weight:bold;') + 'font-size:8pt;text-align:center;white-space:nowrap;', 2);
       else if (k === 'res' || k === 'resNc' || k === 'resPg') {
         const co = k === 'resNc' ? RO : '';
-        h = vac(4) + td(c[4], B + co + 'font-weight:bold;font-size:9pt;text-align:center;') + td(c[5], B + co + (k === 'resPg' ? AM : '') + 'font-weight:bold;font-size:9pt;' + N) + vac(2);
+        h = vac(4) + td(c[4], B + co + 'font-weight:bold;font-size:9pt;text-align:center;') + td(c[5], B + co + (k === 'resPg' ? AM : '') + 'font-weight:bold;font-size:9pt;' + N) + (c[6] ? td(c[6], co + 'font-size:8pt;font-weight:bold;', 2) : vac(2)); // al lado: el comprobante de retención
       } else h = vac(8);
       fil += 1;
       return `<tr>${pantalla ? `<th>${fil}</th>` : ''}${h}</tr>`;
     }).join('');
+  }
+  function rpRetCaja(R, edita) { // comprobantes de retención de las facturas con retención 3%
+    const fs = R.normales.filter((f) => R.CP && (R.CP.R.get(f.i) || {}).q);
+    if (!fs.length) return '';
+    return `<div class="caja" style="padding:10px 14px"><b>Comprobantes de retención</b> <span class="quien">salen debajo de cada factura en el reporte</span><div class="rejilla" style="margin-top:6px">` +
+      fs.map((f) => `<div class="campo"><label>${esc(`${f.s}-${f.n}`)} · RET. 3% S/ ${mil(R.CP.R.get(f.i).q)}</label><input class="rCr" data-i="${esc(f.i)}" value="${esc(f.cr || '')}" placeholder="N° de comprobante (ej. E001-123)"${edita ? '' : ' disabled'}></div>`).join('') + '</div></div>';
   }
   let resAnt = false; // las observaciones pendientes de meses anteriores van ocultas, salvo que se pida verlas
   function pintarResumen() {
@@ -4792,7 +4799,7 @@
       (conLetras ? `<div class="kpi"><b>${R.letras || '—'} letras de</b><strong>${R.cuota === null ? '—' : 'S/ ' + mil(R.cuota)}</strong><small>${R.cal.dias.length ? `${esc(dia(R.cal.dias[0]))} al ${esc(dia(R.cal.dias[R.cal.dias.length - 1]))}` : 'falta definir'}</small></div>` : '') +
       (R.ret ? `<div class="kpi"><b>Retención 3%</b><strong class="baja">S/ ${mil(Math.abs(R.ret))}</strong><small>${conCuotas ? `${R.CP.cuadros.filter((c) => c.retTxt.startsWith('RET')).length} grupo(s)` : `${R.normales.filter((f) => (R.CP.R.get(f.i) || {}).q).length} factura(s)`}</small></div>` : '') +
       `<div class="kpi"><b>Devoluciones totales</b><strong>${R.dev.length}</strong><small>S/ ${mil(R.dev.reduce((s, f) => s + Number(f.m), 0))}</small></div>` +
-      '</div>' + (conCuotas ? pgCuadros(R.CP, edita) : '') + '<div class="tabla xlHoja"><table>' +
+      '</div>' + (conCuotas ? pgCuadros(R.CP, edita) : '') + rpRetCaja(R, edita) + '<div class="tabla xlHoja"><table>' +
       `<colgroup><col style="width:34px">${RES_ANCHOS.map((w) => `<col style="width:${w}px">`).join('')}</colgroup>` +
       `<tr><th></th>${'ABCDEFGH'.split('').map((l) => `<th>${l}</th>`).join('')}</tr>` +
       resumenTrs(resumenFilas(R), true) +
@@ -4806,6 +4813,7 @@
         `<td><span class="est ${cls(c.est)}">${esc(c.est)}</span></td><td>${edita ? `<button class="mini${c.est.startsWith('⚠') ? ' pri' : ''} rProg" data-k="${esc(c.k)}">Programar</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="11" class="vacio">Sin documentos</td></tr>') + '</table></div>';
   }
   $('gv_res').addEventListener('change', async (e) => {
+    if (e.target.classList.contains('rCr')) { const d = pgDoc(); if (!d || !puede('pagos')) return; const i = e.target.dataset.i, v = txt(e.target.value, 40).toUpperCase(); try { await pgGuardar(d.per, (l) => { const x = l.find((y) => y.i === i); if (x) { if (v) x.cr = v; else delete x.cr; } }, 'Comprobante de retención', v || '(quitado)'); } catch (err) { msg('rMsg', errorTexto(err)); } return; }
     if (e.target.id === 'rAnt') { resAnt = e.target.checked; return pintarPagos(true); }
     if (e.target.id === 'rNcBajo') { const d = pgDoc(); if (!d) return; try { await updateDoc(doc(db, 'pagos', d.id), { ncBajo: e.target.checked ? true : deleteField(), act: serverTimestamp(), actPor: firma() }); } catch (err) { msg('gMsg', errorTexto(err)); } return; }
     if (e.target.id === 'rModo') { const d = pgDoc(); if (!d) return; try { await updateDoc(doc(db, 'pagos', d.id), { modo: e.target.value, act: serverTimestamp(), actPor: firma() }); pgLog('Forma de pago', (MODOS.find((x) => x[0] === e.target.value) || [])[1] || e.target.value, d.per).catch(console.error); } catch (err) { msg('rMsg', errorTexto(err)); } }
