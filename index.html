@@ -738,7 +738,7 @@
           <button id="gXml" class="oculto">Subir XML de facturas</button><input type="file" id="gXmlArch" accept=".xml,text/xml,application/xml" multiple class="oculto">
           <button id="gRep">Comparar con reporte Lolfar</button><input type="file" id="gRepArch" accept=".xls,.xlsx" class="oculto">
           <button class="pel" id="gDel">Eliminar seleccionadas (0)</button>
-          <select id="gMover" aria-label="Mover seleccionadas a otro mes"></select>
+          <select id="gMover" aria-label="Mover seleccionadas a otro mes o a la otra razón social"></select>
           <button id="gProvs" title="Distribuidores y proveedores: tipo, forma de pago, plazo, retención y cuenta">Proveedores</button>
           <button id="gImp">Importar datos</button><input type="file" id="gImpArch" accept=".json" class="oculto">
         </div>
@@ -3359,7 +3359,12 @@
       const v = pgPer();
       $('gPer').innerHTML = pgDocs.map((d) => `<option value="${esc(d.per)}">${esc(perCompra(d))}</option>`).join('');
       if (pgDocs.some((d) => d.per === v)) $('gPer').value = v;
-      $('gMover').innerHTML = '<option value="">Mover seleccionadas a…</option>' + pgDocs.map((d) => `<option value="${esc(d.per)}">${esc(perTxt(d.per))}</option>`).join('');
+      { // otro mes a pagar, o la otra razón social (mismo distribuidor y mismo mes a pagar)
+        const otras = pgCfg.empresas.filter((x) => x.k !== pgEmp());
+        $('gMover').innerHTML = '<option value="">Mover seleccionadas a…</option>' +
+          `<optgroup label="Otro mes a pagar">${pgDocs.map((d) => `<option value="${esc(d.per)}">${esc(perTxt(d.per))}</option>`).join('')}</optgroup>` +
+          (otras.length ? `<optgroup label="Otra razón social (mismo mes a pagar)">${otras.map((x) => `<option value="emp:${esc(x.k)}">${esc(x.nombre)}</option>`).join('')}</optgroup>` : '');
+      }
       pintarPagos();
       if (pgIrPend && pgDocs.some((d) => d.per === pgIrPend.per)) { const x = pgIrPend; pgIrPend = null; irAFila(x.per, x.i); }
     }, errorEscucha);
@@ -4066,6 +4071,7 @@
     e.target.value = '';
     if (!destino || destino === origen) return;
     if (!ids.length) return msg('gMsg', 'Marca primero las filas que quieres mover.');
+    if (destino.startsWith('emp:')) return pgMoverEmp(destino.slice(4), origen, ids);
     const fs = pgDoc().filas.filter((f) => ids.includes(f.i));
     try {
       const a = doc(db, 'pagos', pgId(origen)), b = doc(db, 'pagos', pgId(destino)), idx = doc(db, 'pagosIdx', `${pgEmp()}_${pgDist()}`);
@@ -4082,6 +4088,40 @@
       pgSel.clear(); msg('gMsg', `${fs.length} fila(s) movida(s) a ${perTxt(destino)}.`, 'ok');
     } catch (err) { pgError(err); }
   });
+
+  // Mover filas a la otra razón social: mismo distribuidor y mismo mes a pagar (si ese mes no existe allá, se crea)
+  async function pgMoverEmp(empB, per, ids) {
+    const empA = pgEmp(), dist = pgDist(), d = pgDoc();
+    if (!d || empB === empA) return;
+    const fs = d.filas.filter((f) => ids.includes(f.i)), nomB = empDe(empB).nombre, nomA = empDe(empA).nombre;
+    if (!confirm(`¿Mover ${fs.length} fila(s) de ${nomA} a ${nomB}?\n(${distDe(dist).nombre} · ${perTxt(per)})\n\n${fs.slice(0, 8).map((f) => `${f.t} ${f.s}-${f.n}  ${mil(f.m)}`).join('\n')}${fs.length > 8 ? '\n…' : ''}`)) return;
+    try {
+      const a = doc(db, 'pagos', `${empA}_${dist}_${per}`), b = doc(db, 'pagos', `${empB}_${dist}_${per}`);
+      const idxA = doc(db, 'pagosIdx', `${empA}_${dist}`), idxB = doc(db, 'pagosIdx', `${empB}_${dist}`);
+      let creado = false;
+      await runTransaction(db, async (tx) => {
+        const sa = await tx.get(a), sb = await tx.get(b);
+        if (!sa.exists()) throw new Error('El mes a pagar ya no existe.');
+        const da = sa.data(), db_ = sb.exists() ? sb.data() : null;
+        const quedan = da.filas.filter((f) => !ids.includes(f.i)), van = da.filas.filter((f) => ids.includes(f.i));
+        pgBloqueo(da, da.filas, quedan, dist, per);
+        const yaB = new Set(((db_ && db_.filas) || []).map(claveFila)), repetidas = van.filter((f) => f.n && yaB.has(claveFila(f)));
+        if (repetidas.length) throw new Error(`En ${nomB} ya están: ${repetidas.map((f) => `${f.t} ${f.s}-${f.n}`).join(', ')}. Elimínalas de un lado primero.`);
+        const llegan = ((db_ && db_.filas) || []).concat(van.map((f) => ({ ...f, i: idNuevo() })));
+        if (db_) pgBloqueo(db_, db_.filas, llegan, dist, per);
+        tx.update(a, { filas: quedan, act: serverTimestamp(), actPor: firma() });
+        if (db_) tx.update(b, { filas: llegan, act: serverTimestamp(), actPor: firma() });
+        else { creado = true; tx.set(b, { emp: empB, dist, per, compra: da.compra || [], letras: null, desde: '', prog: [], filas: llegan, sueltas: [], act: serverTimestamp(), actPor: firma() }); }
+        tx.set(idxA, { p: { [idxCampo(per)]: idxDe(quedan) } }, { merge: true });
+        tx.set(idxB, { p: { [idxCampo(per)]: idxDe(llegan) } }, { merge: true });
+      });
+      const det = fs.map((f) => `${f.t} ${f.s}-${f.n}`).join(', ');
+      pgLog('Movió', `${fs.length} fila(s) de ${nomA} a ${nomB} (${perTxt(per)}): ${det}`, per, `${empA}|${dist}`).catch(console.error);
+      if (creado) pgLog('Nuevo mes a pagar', `${perTxt(per)} (creado al mover filas desde ${nomA})`, per, `${empB}|${dist}`).catch(console.error);
+      pgLog('Recibió', `${fs.length} fila(s) desde ${nomA} (${perTxt(per)}): ${det}`, per, `${empB}|${dist}`).catch(console.error);
+      pgSel.clear(); msg('gMsg', `${fs.length} fila(s) movida(s) a ${nomB} · ${perTxt(per)}.`, 'ok');
+    } catch (err) { pgError(err); }
+  }
 
   // Monto sin IGV y con IGV: se escribe cualquiera de los dos y el otro se llena solo (IGV 18%)
   $('gCuerpo').addEventListener('input', (e) => {
