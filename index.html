@@ -8011,7 +8011,8 @@
       '<table><thead><tr><th>PROVEEDORES</th><th>DÍAS</th><th>FECHA</th></tr></thead><tbody>' +
       (filas.map((r) => {
         const ap = r.d.aprob, id = `${r.d.emp}_${r.d.dist}_${r.d.per}`;
-        return `<tr class="${ap ? 'ap' : ''}"><td><b>${esc(r.dist.nombre)}</b></td>` +
+        const vacio = !r.nFa && !r.nNc;
+        return `<tr class="${ap ? 'ap' : ''}"><td><b>${esc(r.dist.nombre)}</b><div class="quien sinImp" title="${esc(`Último cambio: ${r.d.actPor || '—'}`)}">${r.nFa} factura(s)${r.nNc ? ` · ${r.nNc} NC` : ''} · S/ ${mil(r.neto)}${vacio ? ' · <b class="baja">vacío</b>' : ''}${vacio && yo.area === 'ADMIN' && !ap ? ` <button class="mini pel ltQuitar sinImp" data-id="${esc(id)}" title="Este proveedor no tiene facturas en este mes: quitarlo">Quitar de este mes</button>` : ''}</div></td>` +
           `<td class="d">${edita && !ap ? `<input class="ltDias" data-id="${esc(id)}" type="number" min="0" max="365" value="${esc(r.dias)}">` : esc(r.dias)}</td>` +
           `<td class="f">${ap ? `<span title="${esc(`Aprobado por ${ap.por || ''}`)}">✔ ${esc(dia(ap.f))}</span> <span class="quien sinImp">${esc(String(ap.por || '').split(' (')[0])}</span>${yo.area === 'ADMIN' ? `<button class="ltDesb sinImp" data-id="${esc(id)}" title="Desbloquear">🔓</button>` : ''}` : (edita ? `<input type="checkbox" class="ltOk" data-id="${esc(id)}" aria-label="Aprobar ${esc(r.dist.nombre)}">` : '')}</td>` +
           '</tr>';
@@ -8020,6 +8021,17 @@
   }
   ['ltEmp', 'ltPer', 'ltTipo', 'ltEst'].forEach((id) => $(id).addEventListener('change', ltPintar));
   const ltDoc = (id) => ltDocs.find((d) => `${d.emp}_${d.dist}_${d.per}` === id);
+  $('ltCont').addEventListener('click', async (e) => { // quitar un mes a pagar vacío (solo administrador)
+    const b = e.target.closest('.ltQuitar'); if (!b || yo.area !== 'ADMIN') return;
+    const d = ltDoc(b.dataset.id); if (!d || (d.filas || []).length) return;
+    if (!confirm(`¿Quitar ${distDe(d.dist).nombre} de ${perTxt(d.per)}? No tiene facturas ni NC en este mes.`)) return;
+    try {
+      await deleteDoc(doc(db, 'pagos', b.dataset.id)); sincroQuitar('pagos', b.dataset.id);
+      await setDoc(doc(db, 'pagosIdx', `${d.emp}_${d.dist}`), { p: { [idxCampo(d.per)]: deleteField() } }, { merge: true }).catch(console.warn);
+      pgLog('Eliminó mes', `${perTxt(d.per)} (vacío, desde Letras aprobadas)`, d.per, `${d.emp}|${d.dist}`).catch(console.error);
+      ltPintar();
+    } catch (err) { alert(errorTexto(err)); }
+  });
   $('ltCont').addEventListener('change', async (e) => {
     const t = e.target, d = ltDoc(t.dataset.id || '');
     if (!d) return;
