@@ -3882,8 +3882,16 @@
   /* ---------- Eventos de la grilla ---------- */
   $('gCuerpo').addEventListener('click', (e) => { // total o fecha del XML, y observar desde los productos del XML
     if (!puede('pagos')) return;
-    const b = e.target.closest('.czFe, .czTot, .obAdd');
+    const b = e.target.closest('.czFe, .czTot, .obAdd, .obTodo');
     if (!b) return;
+    if (b.classList.contains('obTodo')) {
+      const det = b.closest('.obXml'), f = pgFila(det.dataset.d), X = f && czXmlDe(`${f.t}|${serDoc(f.s)}|${numDoc(f.n)}`, f.m, distDe(pgDist()).nombre), ls = X ? czObsTodas(X) : [];
+      if (!ls.length) return msg('gMsg', 'El XML no tiene productos con precio.');
+      const tot = r2(ls.reduce((a, l) => a + l.m, 0)), ya = (f.o || []).filter((o) => String(o.p || '').trim() || o.m).length;
+      if (!confirm(`¿Observar toda la factura ${f.s}-${f.n}?\n\n${ls.length} producto(s) por S/ ${mil(tot)}.${ya ? `\nSe reemplazan los ${ya} producto(s) ya observados.` : ''}`)) return;
+      pgGuardar(pgPer(), (lista) => { const x = lista.find((y) => y.i === f.i); if (x) x.o = ls; }, 'Observación', `${f.s}-${f.n}: toda la factura (${ls.length} productos, S/ ${mil(tot)})`).catch(pgError);
+      return;
+    }
     if (b.classList.contains('obAdd')) {
       const det = b.closest('.obXml'), f = pgFila(det.dataset.d), X = f && czXmlDe(`${f.t}|${serDoc(f.s)}|${numDoc(f.n)}`, f.m, distDe(pgDist()).nombre), l = X && czObsLinea(det, X);
       if (!l) return msg('gMsg', 'Elige el producto y una cantidad válida.');
@@ -6058,10 +6066,11 @@
     if (!edita || !X || !X.x || !(X.x.lineas || []).length) return '';
     const ops = X.x.lineas.map((l, i) => { const pu = czPu(l); return `<option value="${i}">${esc(`${l.cod ? l.cod + ' · ' : ''}${l.desc}`)} — facturado ${l.cant ?? ''}${pu === 0 ? ' (bonificación)' : ` · S/ ${xlN(pu, 4)} c/u`}</option>`; }).join('');
     return `<div class="obXml" data-d="${esc(f.i)}" style="margin:8px 0;padding:8px 10px;background:#fff;border:1px dashed var(--marca);border-radius:8px"><b style="font-size:12.5px">Observar desde la factura (XML)</b>` +
-      `<div class="herr" style="margin:6px 0 0"><select class="gIn obProd" style="flex:1;min-width:220px;max-width:520px">${ops}</select><label style="margin:0">Cant.</label><input class="gIn n obCant" value="1" inputmode="decimal" style="width:70px"><span class="obMonto quien"></span><button class="mini pri obAdd">Agregar</button></div></div>`;
+      `<div class="herr" style="margin:6px 0 0"><select class="gIn obProd" style="flex:1;min-width:220px;max-width:520px">${ops}</select><label style="margin:0">Cant.</label><input class="gIn n obCant" value="1" inputmode="decimal" style="width:70px"><span class="obMonto quien"></span><button class="mini pri obAdd">Agregar</button><button class="mini pel obTodo" title="Pone todos los productos del XML con su cantidad y monto completos (devolución de toda la factura)">Observar toda la factura</button></div></div>`;
   }
   function czObsMonto(det, deX) { const X = deX(det), l = X && czObsLinea(det, X), out = det.querySelector('.obMonto'); if (out) out.textContent = l ? `= S/ ${mil(l.m)}` : ''; }
   const czPu = (l) => { const c = Number(l.cant) || 0, t = Number(l.total) || 0; if (c > 0 && t / c < 0.02) return 0; return c > 0 ? Math.round(t / c * 10000) / 10000 : (l.puIgv ?? 0); };
+  const czObsTodas = (X) => (X.x.lineas || []).map((l) => { const q = Number(l.cant) || 0, pu = czPu(l); return { p: txt(`${l.cod ? l.cod + ' ' : ''}${l.desc}`, 140), q, m: r2(q * pu) }; }).filter((l) => l.q > 0 && l.m > 0); // toda la factura (sin bonificaciones)
   function czObsLinea(det, X) { // lo elegido en el bloque → línea de observado { p, q, m }
     const l = X.x.lineas[Number(det.querySelector('.obProd').value)], q = montoNum(det.querySelector('.obCant').value);
     if (!l || !q || q <= 0) return null;
@@ -6238,8 +6247,16 @@
   }
   $('cpCuerpo').addEventListener('click', (e) => { // total o fecha del XML, y observar desde los productos del XML
     if (!puede('cxp')) return;
-    const b = e.target.closest('.czFe, .czTot, .obAdd');
+    const b = e.target.closest('.czFe, .czTot, .obAdd, .obTodo');
     if (!b) return;
+    if (b.classList.contains('obTodo')) {
+      const det = b.closest('.obXml'), f = cpFila(det.dataset.d), X = f && czKeyCp(f) && czXmlDe(czKeyCp(f), f.m, f.p), ls = X ? czObsTodas(X) : [];
+      if (!ls.length) return msg('cpMsg', 'El XML no tiene productos con precio.');
+      const tot = r2(ls.reduce((a, l) => a + l.m, 0));
+      if (!confirm(`¿Observar toda la factura ${f.d}?\n\n${ls.length} producto(s) por S/ ${mil(tot)}. Se reemplaza lo ya observado.`)) return;
+      cpGuardar((est) => { const x = est.filas.find((y) => y.i === f.i); if (x) x.o = ls; }, 'Observación', `${f.p} ${f.d}: toda la factura (${ls.length} productos, S/ ${mil(tot)})`).catch(cpError);
+      return;
+    }
     if (b.classList.contains('obAdd')) {
       const det = b.closest('.obXml'), f = cpFila(det.dataset.d), X = f && czKeyCp(f) && czXmlDe(czKeyCp(f), f.m, f.p), l = X && czObsLinea(det, X);
       if (!l) return msg('cpMsg', 'Elige el producto y una cantidad válida.');
