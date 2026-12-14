@@ -3914,27 +3914,32 @@
     const notas = cn.notas[emp], mio = cnDocK(`${f.s}-${f.n}`), m0 = Math.abs(Number(f.m) || 0), dig = (v) => String(v || '').replace(/\D/g, '');
     const reg = new Set(); pgDocs.forEach((d) => (d.filas || []).forEach((x) => { if (x.n) reg.add(cnDocK(`${x.s}-${x.n}`)); }));
     const parecido = (a, b) => { let c = 0; const A = dig(a), B = dig(b); for (let j = 1; j <= Math.min(A.length, B.length); j += 1) { if (A[A.length - j] === B[B.length - j]) c += 1; else break; } return c; };
-    const L = [...cn.rep.docs.values()].filter((d) => !/^N/.test(d.tipo || '') && cnDestino(d.prov).k === dk && cnDocK(d.doc) !== mio)
-      .map((d) => ({ d, dm: Math.abs(Math.abs(Number(d.m) || 0) - m0), pc: parecido(d.doc, mio), ya: reg.has(cnDocK(d.doc)), em: (notas[cnDocK(d.doc)] || {}).e || '' }))
-      .sort((a, b) => (a.dm <= 0.05 ? 0 : 1) - (b.dm <= 0.05 ? 0 : 1) || b.pc - a.pc || a.dm - b.dm);
+    // de todos los proveedores del reporte: a veces en LolFar la registraron con otro proveedor
+    const L = [...cn.rep.docs.values()].filter((d) => !/^N/.test(d.tipo || '') && (cnDocK(d.doc) !== mio || cnDestino(d.prov).k !== dk)) // el mismo número sirve si en LolFar está con otro proveedor
+      .map((d) => { const otro = cnDestino(d.prov).k !== dk; return { d, otro, dm: Math.abs(Math.abs(Number(d.m) || 0) - m0), pc: parecido(d.doc, mio), ya: !otro && reg.has(cnDocK(d.doc)), em: (notas[cnDocK(d.doc)] || {}).e || '' }; })
+      .sort((a, b) => (a.dm <= 0.05 ? 0 : 1) - (b.dm <= 0.05 ? 0 : 1) || (a.otro ? 1 : 0) - (b.otro ? 1 : 0) || b.pc - a.pc || a.dm - b.dm);
     pgLE = { f, emp, dk, per, L, m0, mio };
     modo = 'pgLfEmp'; abierto = null;
     $('dTit').textContent = `Empatar ${f.s}-${f.n} con LolFar`;
     $('dCuerpo').innerHTML = `<div id="dMsg"></div><p class="quien" style="margin:0 0 8px">Registrada <b>${esc(f.s)}-${esc(f.n)}</b> por <b>S/ ${mil(m0)}</b>. Elige cómo está en el reporte de LolFar (primero las de igual importe y número parecido).</p>` +
       `<div class="rejilla" style="margin-bottom:8px"><div class="campo"><label for="pleBus">Buscar en el reporte (número o importe)</label><input id="pleBus" placeholder="Ej.: 2141861 o 23774"></div><div class="campo"><label for="pleMan">…o escribe cómo está en LolFar</label><input id="pleMan" placeholder="Ej.: F160-2141861" style="text-transform:uppercase"></div></div>` +
       `<div class="tabla" id="pleTab" style="max-height:42vh;overflow:auto">${pgLfEmpFilas(L.slice(0, 25), true)}</div>` +
-      `<div class="rejilla" style="margin-top:10px"><div class="campo"><label for="pleTipo">Qué pasó</label><select id="pleTipo">${Object.entries(CN_ERR).map(([k0, v]) => `<option value="${k0}">${esc(v)}</option>`).join('')}</select></div></div>` +
+      `<div class="rejilla" style="margin-top:10px"><div class="campo"><label for="pleTipo">Qué pasó</label><select id="pleTipo">${Object.entries(CN_ERR).map(([k0, v]) => `<option value="${k0}"${(L[0] && L[0].otro ? 'prov' : 'dig') === k0 ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div></div>` +
       '<button class="pri" id="pleOk">Empatar</button>';
     if (!$('dlg').open) $('dlg').showModal();
   }
   function pgLfEmpFilas(L, marcar) {
     if (!L.length) return '<div class="msg err" style="margin:8px">Nada en el reporte coincide. Escribe arriba cómo está en LolFar.</div>';
-    return `<table style="font-size:13px"><tr><th></th><th>En LolFar</th><th class="num">Importe</th><th>Fecha</th><th>Diferencia</th><th></th></tr>${L.map((c, j) => `<tr><td><input type="radio" name="pleR" value="${esc(c.d.doc)}"${marcar && j === 0 ? ' checked' : ''}></td><td><b>${esc(c.d.doc)}</b></td><td class="num">${mil(Math.abs(c.d.m))}</td><td>${esc(dia(String(c.d.f || '').slice(0, 10)))}</td><td class="${c.dm <= 0.05 ? 'sube' : 'baja'}">${c.dm <= 0.05 ? 'mismo importe' : 'S/ ' + mil(r2(Math.abs(c.d.m) - pgLE.m0))}</td><td class="quien">${c.em ? 'empatada con ' + esc(c.em) : c.ya ? 'ya registrada con este número' : ''}</td></tr>`).join('')}</table>`;
+    return `<table style="font-size:13px"><tr><th></th><th>En LolFar</th><th>Proveedor en LolFar</th><th class="num">Importe</th><th>Fecha</th><th>Diferencia</th><th></th></tr>${L.map((c, j) => `<tr${c.otro ? ' style="background:#fff7ed"' : ''}><td><input type="radio" name="pleR" value="${esc(c.d.doc)}"${marcar && j === 0 ? ' checked' : ''}></td><td><b>${esc(c.d.doc)}</b></td><td style="font-size:12px">${esc(c.d.prov)}${c.otro ? ' <span class="est alerta">otro proveedor</span>' : ''}</td><td class="num">${mil(Math.abs(c.d.m))}</td><td>${esc(dia(String(c.d.f || '').slice(0, 10)))}</td><td class="${c.dm <= 0.05 ? 'sube' : 'baja'}">${c.dm <= 0.05 ? 'mismo importe' : 'S/ ' + mil(r2(Math.abs(c.d.m) - pgLE.m0))}</td><td class="quien">${c.em ? 'empatada con ' + esc(c.em) : c.ya ? 'ya registrada con este número' : ''}</td></tr>`).join('')}</table>`;
   }
+  $('dCuerpo').addEventListener('change', (e) => { // al elegir una de otro proveedor, el motivo pasa a "proveedor equivocado"
+    if (modo !== 'pgLfEmp' || !pgLE || e.target.name !== 'pleR') return;
+    const c = pgLE.L.find((x) => x.d.doc === e.target.value); if ($('pleTipo')) $('pleTipo').value = c && c.otro ? 'prov' : 'dig';
+  });
   $('dCuerpo').addEventListener('input', (e) => {
     if (modo !== 'pgLfEmp' || !pgLE || !['pleBus', 'pleMan'].includes(e.target.id)) return;
     const q = e.target.value.trim().toUpperCase(), qd = q.replace(/[^0-9]/g, '');
-    const L = !q ? pgLE.L.slice(0, 25) : pgLE.L.filter((c) => String(c.d.doc).toUpperCase().includes(q) || (qd && (String(c.d.doc).replace(/\D/g, '').includes(qd) || String(r2(Math.abs(c.d.m))).replace(/\D/g, '').includes(qd)))).slice(0, 60);
+    const L = !q ? pgLE.L.slice(0, 25) : pgLE.L.filter((c) => String(c.d.doc).toUpperCase().includes(q) || String(c.d.prov).toUpperCase().includes(q) || (qd && (String(c.d.doc).replace(/\D/g, '').includes(qd) || String(r2(Math.abs(c.d.m))).replace(/\D/g, '').includes(qd)))).slice(0, 60);
     $('pleTab').innerHTML = pgLfEmpFilas(L, L.length === 1);
   });
   $('dCuerpo').addEventListener('click', async (e) => {
@@ -6918,7 +6923,8 @@
       if (!hall && dest.tipo === 'pagos' && cn.recien.has(`${dest.k}|${cnDocK(d.doc)}`)) hall = [cn.recien.get(`${dest.k}|${cnDocK(d.doc)}`)]; // recién insertada desde aquí
       const emp0 = cnEmpate(d.doc);
       if (emp0 && dest.tipo === 'pagos') { // empatada a mano: en Lolfar está mal digitada y corresponde a esta factura registrada
-        const h2 = cn.sis.pagos.get(`${dest.k}|${emp0.e}`) || [...cn.sis.pagos.entries()].filter(([k0]) => k0.startsWith(dest.k + '|') && cnDocK(k0.slice(dest.k.length + 1)) === cnDocK(emp0.e)).flatMap(([, v]) => v);
+        let h2 = cn.sis.pagos.get(`${dest.k}|${emp0.e}`) || [...cn.sis.pagos.entries()].filter(([k0]) => k0.startsWith(dest.k + '|') && cnDocK(k0.slice(dest.k.length + 1)) === cnDocK(emp0.e)).flatMap(([, v]) => v);
+        if (!h2 || !h2.length) h2 = [...cn.sis.pagos.entries()].filter(([k0]) => cnDocK(k0.slice(k0.indexOf('|') + 1)) === cnDocK(emp0.e)).flatMap(([, v]) => v); // en LolFar la pusieron con otro proveedor
         if (h2 && h2.length) { hall = h2; x.empate = emp0; }
       }
       if (hall && hall.length) { x.reg = hall[0]; x.regM = r2(hall.reduce((s, o) => s + o.m, 0)); }
@@ -7022,7 +7028,7 @@
   }
   // Empate a mano: una factura de Lolfar mal digitada (F160-416001 en vez de F010-416001) se une a la registrada; queda en las notas
   const cnEmpate = (d) => { const n = (cn.notas[cn.repEmp || cnEmp()] || {})[cnDocK(d)]; return n && n.e ? n : null; };
-  const CN_ERR = { dig: 'Error de digitación en LolFar', serie: 'Serie mal ingresada en LolFar', num: 'Número mal ingresado en LolFar', otro: 'Mal ingresada en LolFar' };
+  const CN_ERR = { dig: 'Error de digitación en LolFar', serie: 'Serie mal ingresada en LolFar', num: 'Número mal ingresado en LolFar', prov: 'Proveedor equivocado en LolFar', otro: 'Mal ingresada en LolFar' };
   function cnEmpatarAbrir(dk, dLf, dest) {
     const x = (cn.vista || []).find((y) => y.doc === dLf) || {}, m0 = Math.abs(Number(x.m) || 0), dig = (v) => String(v || '').replace(/\D/g, '');
     const enRep = new Set([...cn.rep.docs.values()].filter((d) => cnDestino(d.prov).k === dest && !cnEmpate(d.doc)).map((d) => cnDocK(d.doc)));
@@ -7911,7 +7917,7 @@
       if (dest.tipo !== 'pagos' || dest.k !== dk) return;
       const t = d.tipo === 'NC' ? 'NC' : (d.tipo === 'ND' ? 'ND' : 'FA'), i = d.doc.indexOf('-'), s = d.doc.slice(0, i), n = d.doc.slice(i + 1), em = cnEmpate(d.doc);
       let k = `${t}|${s}|${n}`, r = reg.get(k);
-      if (!r && em) { const j = em.e.indexOf('-'), k2 = `${t}|${em.e.slice(0, j)}|${em.e.slice(j + 1)}`; if (reg.get(k2)) { k = k2; r = reg.get(k2); } } // empatada a mano
+      if (!r && em) { const j = em.e.indexOf('-'), k2 = `${t}|${em.e.slice(0, j)}|${em.e.slice(j + 1)}`; if (reg.get(k2)) { k = k2; r = reg.get(k2); } else return; } // empatada a mano (si es con otro proveedor, ya se anotó allí)
       const x = { ...d, t, s, n, m: t === 'NC' ? -Math.abs(d.m) : d.m, reg: r || null, lfE: em && r && k !== `${t}|${s}|${n}` ? `${d.doc} (${(CN_ERR[em.et] || CN_ERR.otro).replace(/ en LolFar$/, '').toLowerCase()})` : '' };
       enRep.add(k);
       if (!d.partes) { if (r) out.anul.push(x); return; }
