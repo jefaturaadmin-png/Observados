@@ -6963,7 +6963,7 @@
       (pgCfg.cxpMig ? '' : `<optgroup label="Cuentas por pagar">${cpCfg.provs.map((d) => `<option value="C:${esc(d.n)}"${cn.alias[p.prov] === 'C:' + d.n ? ' selected' : ''}>${esc(d.n)}</option>`).join('')}</optgroup>`) +
       `<option value="-"${cn.alias[p.prov] === '-' ? ' selected' : ''}>No se registra aquí (ignorar)</option></select>`;
     const lista = cn.ver === 'dif' ? dif : cn.ver === 'anul' ? anr : cn.ver === 'partes' ? partes : cn.ver === 'todo' ? vivas : fal;
-    const vista = lista.filter((x) => !cn.prov || x.prov === cn.prov);
+    const vista = lista.filter((x) => (!cn.prov || x.prov === cn.prov) && cnCoincide(`${x.doc} ${x.prov}`, x.m));
     const modulo = (x) => (x.dest.tipo === 'pagos' ? 'Pagos · ' + x.dest.nombre : x.dest.tipo === 'cxp' ? 'Cuentas por pagar · ' + x.dest.nombre : 'Proveedor sin identificar');
     const estTxt = { falta: 'FALTA SUBIR', ok: 'Registrada', distinto: 'Monto distinto', 'anulada-registrada': 'Anulada en el sistema, sigue registrada aquí', anulada: 'Anulada' };
     let h = '', ant = null;
@@ -6994,7 +6994,8 @@
       '</tbody></table></div></details>') +
       (cnGeneral() ? '' : '<div><div>') + (cnGeneral() && cn.autoN ? `<div class="msg ok">✓ Lolfar anotado en ${cn.autoN} documento(s) registrados (todas las empresas). Lo ya comparado no se vuelve a guardar.</div>` : '') + '<h3 class="sub">Lolfar: facturas que faltan subir</h3>' + (lfIns.length ? cnBarra('L', lfIns.length) : '') +
       '<div class="herr"><select id="cnVerSel">' + [['faltan', `Faltan subir (${fal.length})`], ['dif', `Monto distinto (${dif.length})`], ['anul', `Anuladas que siguen registradas (${anr.length})`], ['partes', `Registradas en varias partes en el sistema (${partes.length})`], ['todo', `Todas las del reporte (${vivas.length})`]].map(([v, t]) => `<option value="${v}"${cn.ver === v ? ' selected' : ''}>${t}</option>`).join('') + '</select>' +
-      `<select id="cnProvSel"><option value="">Todos los proveedores</option>${unicos(lista.map((x) => x.prov)).map((p) => `<option${p === cn.prov ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select><span style="flex:1"></span><button id="cnExp">Exportar a Excel</button></div>` +
+      `<select id="cnProvSel"><option value="">Todos los proveedores</option>${unicos(lista.map((x) => x.prov)).map((p) => `<option${p === cn.prov ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select><input id="cnBus" value="${esc(cn.q || '')}" placeholder="🔍 Buscar factura, monto o proveedor (también filtra los XML)" style="flex:1;min-width:220px">` +
+      `<span style="flex:1"></span><button id="cnExp">Exportar a Excel</button></div>` +
       `<p class="resumen">${vista.length} factura(s) · S/ ${mil(suma(vista))}${cnGeneral() ? ` · reporte del ${esc(dia(cn.rep.desde))} al ${esc(dia(cn.rep.hasta))}` : ''}. La fecha es la de registro en el sistema, no la de emisión.</p>` +
       '<div class="tabla"><table><thead><tr><th>Registro en el sistema</th><th>Tipo</th><th>Documento</th><th>Vence</th><th>Mes de pago sugerido</th><th class="num">Importe reporte</th><th class="num">Registrado aquí</th><th class="num">Diferencia</th><th>Situación</th></tr></thead><tbody>' +
       (h || '<tr><td colspan="9" class="vacio">Nada en esta lista</td></tr>') + '</tbody></table></div></div>' +
@@ -7089,12 +7090,24 @@
     pgCfg.dists = dists; // se usa ya, sin esperar el aviso de Firebase
     return k;
   }
+  // Buscador: número de factura (con o sin ceros), proveedor o monto ("1600", "1,600.00", "1600.5")
+  function cnCoincide(texto, monto) {
+    const q = String(cn.q || '').trim().toUpperCase(); if (!q) return true;
+    const t = String(texto || '').toUpperCase(), qd = q.replace(/[^0-9]/g, ''), m = Math.abs(Number(monto) || 0);
+    if (t.includes(q) || soloAlfa(t).includes(soloAlfa(q))) return true;
+    if (/^[\d.,\s]+$/.test(q)) { // solo números: parte del número del documento o del monto
+      const qn = Number(q.replace(/,/g, '')); if (!isNaN(qn) && /[.,]/.test(q) && Math.abs(qn - m) < 0.005) return true;
+      return t.replace(/[^0-9]/g, '').replace(/^0+/, '').includes(qd.replace(/^0+/, '')) || String(r2(m).toFixed(2)).replace('.', '').startsWith(qd) || String(Math.floor(m)).includes(qd);
+    }
+    return false;
+  }
   function cnXmlPend(fal) { // XML de la empresa, en las fechas del reporte, que no están registrados
     cn.xs = [];
     if (!puede('verXml') || !cn.xT || cn.xErr) return null;
     const emp = cnEmp(), h0 = hoy();
     cn.xDesde = cn.rep ? cn.rep.desde : ciMesAnt(h0.slice(0, 7), 2) + '-01'; cn.xHasta = cn.rep ? cn.rep.hasta : h0;
     cn.xs = (cn.xdocs || []).filter((x) => ['FACTURA', 'NOTA DE CRÉDITO'].includes(x.tipo) && rgEmpDeRuc((x.cliente || {}).ruc) === emp && x.fecha >= cn.xDesde && x.fecha <= cn.xHasta && !rgDonde(x) && !cnEnOtraEmp(x))
+      .filter((x) => cnCoincide(`${x.id} ${(x.emisor || {}).nom || ''}`, x.total))
       .sort((a, b) => String((a.emisor || {}).nom).localeCompare(String((b.emisor || {}).nom)) || String(a.fecha).localeCompare(String(b.fecha)));
     return cn.xs;
   }
@@ -7204,6 +7217,7 @@
       cnRefrescar();
     } catch (err) { msg(idMsg, errorTexto(err)); }
   }
+  $('cv_con').addEventListener('input', (e) => { if (e.target.id !== 'cnBus') return; cn.q = e.target.value; clearTimeout(cn.tq); cn.tq = setTimeout(() => { cnPintar(); const i = $('cnBus'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); }); // al repintar se sigue escribiendo
   $('cv_con').addEventListener('change', async (e) => {
     const t = e.target;
     if (t.classList.contains('cnCk')) { if (t.checked) cn.sel.add(t.dataset.k); else cn.sel.delete(t.dataset.k); return cnPintar(); }
