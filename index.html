@@ -4147,7 +4147,7 @@
     const c = (d && d.compra) || [];
     $('dTit').textContent = editar ? `Editar ${perTxt(d.per)}` : 'Nuevo mes a pagar';
     $('dCuerpo').innerHTML = `<div id="dMsg"></div><p class="quien" style="margin-top:0">${esc(empDe(pgEmp()).nombre)} · ${esc(distDe(pgDist()).nombre)}</p><div class="rejilla">` +
-      `<div class="campo"><label for="nmPer">Mes a pagar</label><input type="month" id="nmPer" value="${esc(d ? d.per : sig)}"${editar ? ' disabled' : ''}></div>` +
+      `<div class="campo"><label for="nmPer">Mes a pagar</label><input type="month" id="nmPer" value="${esc(d ? d.per : sig)}"${editar && yo.area !== 'ADMIN' ? ' disabled title="Solo el administrador puede cambiar el mes a pagar"' : ''}></div>` +
       `<div class="campo"><label for="nmC1">Compras del mes</label><input type="month" id="nmC1" value="${esc(c[0] || '')}"></div>` +
       `<div class="campo"><label for="nmC2">y también de (opcional)</label><input type="month" id="nmC2" value="${esc(c[1] || '')}"></div></div>` +
       `<p class="quien">En la lista se verá así: <b id="nmVista"></b></p><p><button class="pri" id="nmOk" data-ed="${editar ? 1 : 0}">${editar ? 'Guardar' : 'Crear mes a pagar'}</button></p>`;
@@ -4174,6 +4174,21 @@
     if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(per)) return msg('dMsg', 'Elige el mes a pagar.');
     try {
       if (e.target.dataset.ed === '1') {
+        const d0 = pgDoc();
+        if (d0 && per !== d0.per) { // cambiar el mes a pagar (solo administrador): todo el mes pasa al nuevo y el anterior se elimina
+          if (yo.area !== 'ADMIN') return msg('dMsg', 'Solo el administrador puede cambiar el mes a pagar.');
+          if (pgDocs.some((x) => x.per === per)) return msg('dMsg', `${perTxt(per)} ya existe para este proveedor: usa "Mover seleccionadas a…" para pasar las facturas.`);
+          if (d0.aprob) return msg('dMsg', 'Este mes tiene las letras aprobadas (bloqueado): quita la aprobación primero.');
+          if (!confirm(`¿Cambiar ${perTxt(d0.per)} a ${perTxt(per)}?\n\nSus ${(d0.filas || []).length} facturas y NC, la programación y las notas pasan a ${perTxt(per)}.`)) return;
+          const { id: _id, ...datos } = d0, viejo = doc(db, 'pagos', d0.id), nuevo = doc(db, 'pagos', `${d0.emp}_${d0.dist}_${per}`), lote = writeBatch(db);
+          lote.set(nuevo, { ...datos, per, compra, act: serverTimestamp(), actPor: firma() });
+          lote.delete(viejo);
+          lote.set(doc(db, 'pagosIdx', `${d0.emp}_${d0.dist}`), { p: { [idxCampo(d0.per)]: deleteField(), [idxCampo(per)]: idxDe(d0.filas || []) } }, { merge: true });
+          await lote.commit(); sincroQuitar('pagos', d0.id);
+          pgLog('Cambió mes a pagar', `${perTxt(d0.per)} → ${perTxt(per)}`, per).catch(console.error);
+          $('dlg').close(); setTimeout(() => { $('gPer').value = per; pintarPagos(true); }, 300);
+          return;
+        }
         await updateDoc(doc(db, 'pagos', pgId(per)), { compra, act: serverTimestamp(), actPor: firma() });
         pgLog('Editó mes', perCompra({ per, compra }), per).catch(console.error);
       } else {
