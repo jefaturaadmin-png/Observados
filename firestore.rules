@@ -233,6 +233,14 @@ service cloud.firestore {
     }
 
     // Productos observados
+    // Indicadores públicos: resumen del Seguimiento de compras (fechas por etapa, sin montos).
+    // Lo lee cualquiera (abastecimiento.fssocorro.com/indicadores.html, sin iniciar sesión); lo escribe quien ve el seguimiento.
+    match /indPub/{id} {
+      allow read: if true;
+      allow create, update: if puede('verSegC')
+        && request.resource.data.keys().hasOnly(['tipo', 'emp', 'empNom', 'mes', 'j', 'act', 'empresas', 'meses', 'por']);
+      allow delete: if esArea('ADMIN');
+    }
     match /observaciones/{id} {
       allow read: if activo();
       allow create: if puede('observar')

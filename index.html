@@ -948,7 +948,9 @@
         <input id="scTxt" placeholder="Buscar factura, proveedor o producto (nombre o código)" style="flex:1;min-width:180px">
         <button id="scAct" title="Volver a leer XML, recepción y el último reporte de LolFar">Actualizar</button>
         <button id="scExp">Exportar a Excel</button>
+        <button id="scPubB" title="Publicar ahora el resumen que se ve sin iniciar sesión en abastecimiento.fssocorro.com/indicadores.html">Publicar indicadores</button>
       </div>
+      <div id="scPub" class="quien" style="margin:0 0 6px"></div>
       <div id="scCont"></div>
     </div>
     <!-- ===== CONTROL DE INGRESO: errores al ingresar las facturas a LolFar ===== -->
@@ -10810,6 +10812,49 @@
       } catch (err) { sc.err.push(`No se pudo leer el reporte de LolFar de ${e.nombre}: ${errorTexto(err)}`); }
     }
     sc.memo = {}; sc.cargado = true; sc.cargando = false; scPintar();
+    scPublicar(false);
+  }
+  /* =====================  INDICADORES PÚBLICOS  =====================
+     Resumen del seguimiento (solo fechas por etapa, proveedor y cantidad de productos observados; sin montos)
+     en la colección indPub, que se lee sin iniciar sesión desde abastecimiento.fssocorro.com/indicadores.html.
+     Un documento por empresa y mes (mes de emisión o, sin XML, de recepción): segC_<empresa>_<AAAA-MM>.
+     Se publica solo al terminar de cargar el seguimiento, como mucho cada 20 minutos por navegador, y solo los meses que cambiaron. */
+  const IND_MESES = 13, IND_CADA = 20 * 60000;
+  async function scPublicar(forzar) {
+    if (!puede('verSegC') || !sc.cargado) return;
+    const marca = `indPub:${(yo || {}).uid}`;
+    let prev = {}; try { prev = JSON.parse(localStorage.getItem(marca) || '{}'); } catch (e) { prev = {}; }
+    if (!forzar && prev.t && Date.now() - prev.t < IND_CADA) return;
+    const pon = (t, c) => { const el = $('scPub'); if (el) { el.textContent = t; el.style.color = c || ''; } };
+    pon('Publicando indicadores…');
+    try {
+      const obsN = new Map(); // productos observados por factura (los que cuentan: por devolver, devueltos, con NC)
+      try { (await sincro('observaciones')).docs().forEach((d) => { const o = d.data(); if (!obsCuenta(o)) return; const k = refDoc(o.factura); if (k) obsN.set(k, (obsN.get(k) || 0) + 1); }); } catch (e) { /* sin observaciones: van en 0 */ }
+      const d0 = new Date(); d0.setMonth(d0.getMonth() - (IND_MESES - 1)); const desde = d0.toISOString().slice(0, 7);
+      const hashes = prev.h || {}, lote = writeBatch(db), meses = new Set(); let n = 0;
+      for (const e of pgCfg.empresas) {
+        const L = sc.memo[e.k] || (sc.memo[e.k] = scFilas0(e.k)), porMes = new Map();
+        L.forEach((x) => {
+          const mes = String(x.fEmi || x.fRec || '').slice(0, 7); if (!mes || mes < desde) return;
+          const r = { d: x.doc, p: x.prov || '', s: x.est }, ob = obsN.get(refDoc(x.doc)) || 0;
+          [['e', x.fEmi], ['r', x.fRec], ['v', x.fRev], ['c', x.fConf], ['l', x.fLf]].forEach(([c, v]) => { if (v) r[c] = String(v).slice(0, 10); });
+          if (ob) r.o = ob;
+          if (!porMes.has(mes)) porMes.set(mes, []); porMes.get(mes).push(r);
+        });
+        porMes.forEach((filasMes, mes) => {
+          meses.add(mes);
+          const id = `segC_${e.k}_${mes}`, j = JSON.stringify(filasMes);
+          let h = 0; for (let i = 0; i < j.length; i++) h = (h * 31 + j.charCodeAt(i)) | 0;
+          if (!forzar && hashes[id] === h) return;
+          hashes[id] = h; n++;
+          lote.set(doc(db, 'indPub', id), { tipo: 'segC', emp: e.k, empNom: e.nombre, mes, j, act: serverTimestamp() });
+        });
+      }
+      lote.set(doc(db, 'indPub', 'info'), { empresas: pgCfg.empresas.map((e) => ({ k: e.k, nombre: e.nombre })), meses: [...meses].sort(), act: serverTimestamp(), por: firma() });
+      await lote.commit();
+      localStorage.setItem(marca, JSON.stringify({ t: Date.now(), h: hashes }));
+      pon(`Indicadores publicados ${new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}${n ? ` (${n} mes(es) actualizados)` : ' (sin cambios)'}`, '#16a34a');
+    } catch (e) { pon('No se pudieron publicar los indicadores: ' + errorTexto(e), '#c00'); }
   }
   function scAbrir() {
     if (!$('scEmp').options.length) {
@@ -10969,6 +11014,7 @@
   ['scEmp', 'scDesde', 'scHasta', 'scEst', 'scProv'].forEach((id) => $(id).addEventListener('change', scPintar));
   $('scTxt').addEventListener('input', () => { clearTimeout(sc.tt); sc.tt = setTimeout(scPintar, 250); });
   $('scAct').addEventListener('click', () => { if (sc.cargando) return; sc.cargado = false; scCargar(); });
+  $('scPubB').addEventListener('click', () => { if (sc.cargando || !sc.cargado) return alert('Espera a que termine de cargar el seguimiento.'); scPublicar(true); });
   const scCerrarDet = () => { if (!sc.abiertos.size) return; sc.abiertos.clear(); scPintar(); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vista === 'vSegC' && sc.abiertos.size && !$('dlg').open) scCerrarDet(); });
   $('scCont').addEventListener('click', (e) => { if (e.target.classList.contains('scModal') || e.target.closest('.scVenX')) return scCerrarDet(); const f = e.target.closest('tr.scFila'); if (f) { const ya = sc.abiertos.has(f.dataset.k); sc.abiertos.clear(); if (!ya) sc.abiertos.add(f.dataset.k); return scPintar(); /* solo una abierta a la vez */ } const mb = e.target.closest('.scManP, .scManQ'); if (mb) return scMarcar(mb.dataset.k, mb.classList.contains('scManP') ? mb.dataset.m : null); const pb = e.target.closest('.scPv'); if (pb) { $('scProv').value = $('scProv').value === pb.dataset.p ? '' : pb.dataset.p; return scPintar(); } if (e.target.closest('.scLimpiar')) { $('scEst').value = ''; $('scProv').value = ''; $('scTxt').value = ''; return scPintar(); } const b = e.target.closest('.scKpi'); if (b) { $('scEst').value = $('scEst').value === b.dataset.e ? '' : b.dataset.e; scPintar(); } });
