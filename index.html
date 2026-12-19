@@ -1917,7 +1917,7 @@
       if (yo.area === 'ADMIN') acc += `<button class="pel mini" data-del="${esc(p._id)}">Eliminar</button>`;
       return `<tr><td>${esc(dia(p.fechaRecepcion))}</td><td><b>${esc(p.factura)}</b>${yo.area === 'ADMIN' ? ` <button type="button" class="mini peFac" data-id="${esc(p._id)}" title="Corregir el número de factura (solo administrador)">✎</button>` : ''}</td><td>${esc(p.proveedor)}</td>` +
         `<td class="num">${esc(p.bultos ?? '')}</td><td title="Registró: ${esc(p.recibidoPor || '')}">${p.resp || p.conforme ? esc(p.resp || '') : selR(p, 'resp')}</td>` +
-        `<td>${inp(p, 'f2', p.f2, 'type="date" style="width:135px"')}</td><td>${ed ? `<button type="button" class="mini peRev" data-id="${esc(p._id)}" title="Elegir quiénes revisaron (pueden ser varios)" style="min-width:150px;text-align:left;white-space:normal">${esc(p.resp2 || 'Elegir…')}</button>` : esc(p.resp2 || '')}</td><td>${inp(p, 'oc', p.oc, 'style="width:70px"')}</td><td>${obsSel(p)}</td>` +
+        `<td>${inp(p, 'f2', p.f2, 'type="date" style="width:135px"')}</td><td>${ed ? `<button type="button" class="mini peRev" data-id="${esc(p._id)}" title="Elegir quiénes revisaron (pueden ser varios)" style="min-width:150px;text-align:left;white-space:normal">${esc(p.resp2 || 'Elegir…')}</button>` : esc(p.resp2 || '')}</td><td style="white-space:nowrap">${inp(p, 'oc', p.oc, `style="width:80px${ed && ocFalta(p) ? ';border-color:#e5a000' : ''}" placeholder="N.º OC" title="Número de la orden de compra (Sistema de Compras), varias separadas por coma, o S/OC"`)}${ed ? ` <a href="${COMPRAS_WEB}" target="_blank" rel="noopener" title="Buscar la orden en el Sistema de Compras" style="text-decoration:none">↗</a>` : ''}</td><td>${obsSel(p)}</td>` +
         `<td>${conf}</td><td>${acc}</td></tr>`;
     }).join('') + (lista.length > max ? `<tr><td colspan="11" class="vacio">Se muestran ${max} de ${lista.length}. <button class="mini peMas">ver ${Math.min(PED_PAG, lista.length - max)} más</button></td></tr>` : '') : '<tr><td colspan="11" class="vacio">Sin facturas en esta lista</td></tr>';
   }
@@ -1925,11 +1925,24 @@
   $('fpTxt').addEventListener('input', () => { pedMax = 0; clearTimeout(pedTt); pedTt = setTimeout(pintarPedidos, 250); });
   // Lo que era la hoja "Control de recepción": responsable, revisión (fecha y responsable), OC y observaciones se editan en la misma fila
   // Las fechas se guardan al salir de la casilla (mientras se escribe el año, el navegador avisa cambios como "0002")
+  // Orden de compra del Sistema de Compras: obligatoria para registrar la revisión. Se guarda el correlativo
+  // («686», o «686, 690» si la factura cubre varias) o «S/OC» si la compra no tiene orden. La usa la página de indicadores.
+  const COMPRAS_WEB = 'https://sistema-compras-ruddy-chi.vercel.app/invoices/emitidas';
+  const ocNorm = (v) => {
+    const t = String(v || '').toUpperCase().trim();
+    if (!t) return '';
+    if (/^(S\/?\s*OC|SIN\s*(ORDEN|OC).*)$/.test(t)) return 'S/OC';
+    const ns = t.split(/[,;\/\s]+|\bY\b/).map((x) => x.replace(/^OC[-\s]*/, '').match(/^0*(\d{1,7})/)).filter(Boolean).map((m) => m[1]);
+    return ns.length ? [...new Set(ns)].join(', ') : null; // null = no se entiende
+  };
+  const ocFalta = (p) => !String(p.oc || '').trim();
   const pedGuardar = async (t) => {
     const p = pedidos.find((x) => x._id === t.dataset.id); if (!p) return;
     if (p.conforme) { pedPend = true; return alert('Compras ya dio la conformidad: la revisión de este pedido ya no se puede cambiar.'); }
     const c = t.dataset.c;
     if (c === 'f2' && t.value && !/^(20\d\d)-\d{2}-\d{2}$/.test(t.value)) { alert('Fecha no válida: revisa el año (por ejemplo 2026).'); t.value = p.f2 || ''; return; }
+    if (c === 'oc') { const v = ocNorm(t.value); if (v === null) { alert('Escribe el número de la orden de compra (por ejemplo 686, o 686, 690 si son varias) o S/OC si no tiene orden.'); t.value = p.oc || ''; return; } t.value = v; return pedGuardarV(p, c, v); }
+    if (c === 'f2' && t.value && ocFalta(p)) { alert('Primero pon la orden de compra de esta factura (o S/OC si no tiene). Puedes buscarla en el Sistema de Compras.'); t.value = p.f2 || ''; return; }
     if (c === 'obs' && t.value === '*') { const w = prompt('Escribe la observación:', /^(conforme|observado)?$/i.test(p.obs || '') ? '' : p.obs); if (w === null || !w.trim()) { pedPend = true; t.blur(); return; } t.value = ''; return pedGuardarV(p, c, txt(w, 300)); }
     return pedGuardarV(p, c, c === 'f2' ? t.value : txt(t.value, c === 'obs' ? 300 : 40));
   };
@@ -1964,20 +1977,33 @@
     const ya = String(p.resp2 || '').split(/\s*,\s*/).filter(Boolean), rs = unicos(pedResps().concat(ya));
     modo = 'peRev'; abierto = p._id;
     $('dTit').textContent = `Revisión de ${p.factura} · ${p.proveedor}`;
-    $('dCuerpo').innerHTML = '<div id="dMsg"></div><p class="quien" style="margin:0 0 8px">Marca a todos los que revisaron este pedido.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px">' +
+    const sinOc = p.oc === 'S/OC';
+    $('dCuerpo').innerHTML = '<div id="dMsg"></div>' +
+      `<div style="border:1px solid #e3e3e3;border-radius:8px;padding:10px 12px;margin-bottom:12px"><label style="display:block;font-weight:600;margin-bottom:6px">Orden de compra <span style="color:#c00">*</span></label>` +
+      `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="peRevOc" placeholder="Ej.: 686 (o 686, 690)" value="${esc(sinOc ? '' : p.oc || '')}"${sinOc ? ' disabled' : ''} style="width:170px">` +
+      `<a href="${COMPRAS_WEB}" target="_blank" rel="noopener">Buscar en el Sistema de Compras ↗</a>` +
+      `<label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="peRevSinOc"${sinOc ? ' checked' : ''}> Sin orden de compra</label></div>` +
+      '<p class="quien" style="margin:6px 0 0">Busca la orden en Compras, regresa y escribe su número. Si la factura cubre varias, sepáralas con coma.</p></div>' +
+      '<p class="quien" style="margin:0 0 8px">Marca a todos los que revisaron este pedido.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px">' +
       rs.map((x) => `<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="peRevC" value="${esc(x)}"${ya.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('') +
       '</div><p style="margin-top:12px"><button class="pri" id="peRevOk">Guardar</button></p>';
+    $('peRevSinOc').onchange = (ev) => { $('peRevOc').disabled = ev.target.checked; if (ev.target.checked) $('peRevOc').value = ''; else $('peRevOc').focus(); };
     if (!$('dlg').open) $('dlg').showModal();
   });
   $('dCuerpo').addEventListener('click', async (e) => {
     if (modo !== 'peRev' || e.target.id !== 'peRevOk') return;
     const p = pedidos.find((x) => x._id === abierto); if (!p || p.conforme) return;
     const v = [...$('dCuerpo').querySelectorAll('.peRevC:checked')].map((c) => c.value).join(', ').slice(0, 200);
+    const oc = $('peRevSinOc').checked ? 'S/OC' : ocNorm($('peRevOc').value);
+    if (oc === null) return msg('dMsg', 'No se entiende la orden de compra: escribe su número (por ejemplo 686, o 686, 690).');
+    if (v && !oc) { $('peRevOc').focus(); return msg('dMsg', 'Falta la orden de compra: búscala en el Sistema de Compras y escribe su número, o marca «Sin orden de compra».'); }
     e.target.disabled = true;
     try {
-      if (v !== (p.resp2 || '')) {
-        const cam = { resp2: v, act: serverTimestamp(), actPor: firma() };
-        if (v && !p.f2) cam.f2 = hoy(); // al poner quién revisó, la fecha de revisión es hoy (se puede cambiar)
+      const cam = {};
+      if (v !== (p.resp2 || '')) { cam.resp2 = v; if (v && !p.f2) cam.f2 = hoy(); } // al poner quién revisó, la fecha de revisión es hoy (se puede cambiar)
+      if (oc && oc !== (p.oc || '')) cam.oc = oc;
+      if (Object.keys(cam).length) {
+        Object.assign(cam, { act: serverTimestamp(), actPor: firma() });
         await updateDoc(doc(db, 'pedidos', p._id), cam); Object.assign(p, cam);
       }
       $('dlg').close(); pintarPedidos();
@@ -9534,7 +9560,7 @@
       const dv = !sc.man.get(emp + '|' + o.k) && ((sc.pgDev && sc.pgDev.get(emp + '|' + o.k)) || dvx), mn = sc.man.get(emp + '|' + o.k) || (dv ? { mo: dv, t: 'X', por: 'automático', auto: true } : null), p = o.ped, lf = sc.lf.get(emp + '|' + o.k) || pgM || (mn && mn.t !== 'X' ? { f: '', mal: '', pg: true, man: mn.mo || 'marcada a mano' } : null);
       const fRec = p ? (p.fechaRecepcion || scFecha(p.creado)) : '', fRev = p && p.f2 ? p.f2 : '', fConf = p && p.conforme ? scFecha(p.conformeFecha) : '', fLf = lf && !lf.pg ? lf.f : '';
       const est = mn && mn.t === 'X' ? 'X' : lf ? 'L' : p ? (p.conforme ? 'C' : fRev ? 'V' : 'R') : 'T';
-      const pc = p ? { bultos: p.bultos ?? null, resp: p.resp || '', recibidoPor: p.recibidoPor || '', resp2: p.resp2 || '', conforme: !!p.conforme, conformePor: p.conformePor || '' } : null; // solo lo que se muestra (se guarda en el navegador)
+      const pc = p ? { bultos: p.bultos ?? null, resp: p.resp || '', recibidoPor: p.recibidoPor || '', resp2: p.resp2 || '', conforme: !!p.conforme, conformePor: p.conformePor || '', oc: p.oc || '' } : null; // solo lo que se muestra (se guarda en el navegador)
       out.push({ k: o.k, doc: o.doc, prov: o.prov, fEmi: o.fEmi, total: o.total, xk: o.xk || '', hasX: !!o.xk, ped: pc, fRec, fRev, fConf, fLf, lf: lf ? { f: lf.f || '', mal: lf.mal || '', pg: !!lf.pg, man: lf.man || '' } : null, man: mn ? { mo: mn.mo || '', por: mn.por || '', t: mn.t || 'L', auto: !!mn.auto } : null, est, dTr: diasEntre(o.fEmi, fRec), dRev: diasEntre(fRec, fRev), dConf: diasEntre(fRev || fRec, fConf), dLf: diasEntre(fConf || fRec, fLf), dTot: diasEntre(fRec, fLf) });
     };
     sc.xs.filter((x) => !E.ruc || (x.cliente && x.cliente.ruc === E.ruc)).forEach((x) => {
