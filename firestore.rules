@@ -110,30 +110,6 @@ service cloud.firestore {
       allow read: if puede('verEnt');
       allow write: if puede('ent');
     }
-    // Cotizaciones. cot = lo interno; cotPub = lo que ve y llena el proveedor.
-    // El proveedor no inicia sesión: solo puede abrir SU documento si conoce el enlace y su código (no puede listar),
-    // y mientras esté abierta solo puede cambiar sus respuestas y sus mensajes.
-    match /config/cot {
-      allow read: if puede('verCot');
-      allow write: if puede('cot');
-    }
-    match /cot/{id} {
-      allow read: if puede('verCot');
-      allow create, delete: if puede('cot');
-      allow update: if puede('cot') || puede('cotAprobar') || puede('cotRec');
-    }
-    match /cotPub/{id} {
-      allow get: if true;
-      allow list: if request.auth != null && puede('verCot');
-      allow create, delete: if request.auth != null && puede('cot');
-      // Una vez enviada, el proveedor solo puede escribir mensajes; vuelve a poder editar cuando Compras la observa.
-      allow update: if (resource.data.estado == 'abierta'
-          && request.resource.data.chat.size() <= 200
-          && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chat'])
-            || (resource.data.enviado != true
-              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resp', 'respNom', 'respFecha', 'enviado', 'chat']))))
-        || (request.auth != null && (puede('cot') || puede('cotAprobar')));
-    }
     // Lector de XML: solo la información leída de cada factura o nota (no el archivo)
     match /xmlf/{id} {
       // quien observa productos también puede leer el XML de esa factura (para elegir el producto y su precio);
