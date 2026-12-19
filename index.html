@@ -102,19 +102,6 @@
   #cpLado table td, #cpLado table th { padding:5px 6px; }
   .cpDos > aside { position:sticky; top:8px; margin:0; padding:14px; }
   @media (max-width:1150px) { .cpDos { grid-template-columns:1fr; } .cpDos > aside { position:static; } }
-  .dgDos { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(430px, 100%), 1fr)); gap:12px; margin-bottom:12px; } .dgCaja { margin:0; padding:14px 16px; min-width:0; } .dgCaja h3.sub { margin-top:0; }
-  .dgSvg { width:100%; height:auto; display:block; } .dgGrid { stroke:#ece8e2; stroke-width:1; } .dgGrid.base { stroke:#b9b3ab; } .dgEje { font-size:11px; fill:#5f6b66; } .dgEje.sel { font-weight:700; fill:#1d2321; } .dgVal { font-size:10.5px; fill:#1d2321; font-weight:600; }
-  .dgSel { fill:#fff0e0; } .dgHit { cursor:pointer; outline:none; } .dgHit:hover, .dgHit:focus-visible { fill:rgba(0,0,0,.05); }
-  .dgLey { display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:#3c4542; margin:0 0 6px; } .dgLey i, .dgTip i, .dgGrupo i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
-  .dgTip { position:fixed; z-index:60; display:none; pointer-events:none; background:#fff; border:1px solid var(--borde); border-radius:10px; box-shadow:0 6px 22px rgba(0,0,0,.16); padding:9px 12px; font-size:12.5px; min-width:210px; max-width:340px; }
-  .dgTip b { display:block; margin-bottom:5px; } .dgTip div { display:flex; align-items:center; gap:4px; padding:1px 0; } .dgTip span { flex:1; color:var(--gris); } .dgTip strong { font-variant-numeric:tabular-nums; }
-  .dgRank { display:flex; flex-direction:column; gap:2px; } .dgFila { display:grid; grid-template-columns:minmax(120px, 34%) 1fr 96px 52px; gap:8px; align-items:center; border:none; background:none; padding:4px 6px; border-radius:6px; text-align:left; font-size:12.5px; width:100%; }
-  button.dgFila:hover { background:#f4f1ec; } .dgFila.sel { background:var(--suave); font-weight:700; } .dgFila.tenue { opacity:.5; } .dgFila.fija { cursor:default; }
-  .dgN { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dgB { background:#f1eee9; border-radius:4px; height:12px; overflow:hidden; } .dgB i { display:block; height:100%; border-radius:0 4px 4px 0; }
-  .dgV { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; } .dgP { text-align:right; color:var(--gris); font-variant-numeric:tabular-nums; }
-  .dgChip { background:var(--suave); border:1px solid var(--marca); border-radius:10px; padding:8px 12px; margin-bottom:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  tr.dgGrupo td { background:#f4f1ec; font-weight:700; font-size:12px; letter-spacing:.03em; } .dgLink { border:none; background:none; padding:0; color:inherit; text-align:left; text-decoration:underline dotted; } .dgDet { margin-top:6px; font-size:13px; } .dgDet summary { cursor:pointer; color:var(--gris); }
-  #dgFiltros select { width:auto; max-width:330px; }
   button.sgKpi { text-align:left; cursor:pointer; font:inherit; } button.sgKpi.sel { background:var(--suave); box-shadow:0 0 0 2px var(--marca) inset; } .sgChk { display:flex; gap:6px; align-items:center; margin:0; font-weight:600; color:inherit; white-space:nowrap; } .sgChk input { width:auto; }
   #sgFiltros select { width:auto; max-width:340px; }
   .sgDot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:7px; vertical-align:-1px; } .sgDot.v { background:#1b7a4b; } .sgDot.n { background:#fe6e00; } .sgDot.r { background:#d92d20; }
@@ -122,14 +109,6 @@
   td.sgLin { padding:0; } td.sgLin table { width:100%; border:none; } td.sgLin td { border:none; padding:5px 10px; font-size:13px; } td.sgLin tr + tr td { border-top:1px dashed var(--borde); } td.sgLin td:first-child { min-width:230px; white-space:normal; } td.sgLin td.num { width:70px; }
   .ctDatos { display:flex; gap:8px 28px; flex-wrap:wrap; } .ctDatos div b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--gris); }
   .ctTabla .gIn { width:100%; min-width:84px; padding:4px 6px; border:1px solid var(--borde); border-radius:5px; font-size:13px; } .ctTabla .gIn.n { text-align:right; } .ctTabla td { vertical-align:middle; } tr.ctNa td { background:#fbf3f2; }
-  .ctChat { display:flex; flex-direction:column; gap:8px; max-height:340px; overflow:auto; } .ctMsg { background:#f4f1ec; border-radius:10px; padding:8px 12px; max-width:760px; white-space:pre-wrap; } .ctMsg.int { background:#fff8e6; border:1px dashed #e0c98a; } .ctMsg.prov { background:#e8f0fb; align-self:flex-end; }
-  tr.ctObs td { background:#fff8e6; } .ctObsT { color:#8a5a00; font-size:12.5px; font-weight:600; margin-top:2px; }
-  .pvHecho { position:fixed; inset:0; z-index:90; background:rgba(20,30,25,.72); display:flex; align-items:center; justify-content:center; padding:16px; }
-  .pvPasos { text-align:left; background:#fff8e6; border:1px solid #f0d9a0; border-radius:12px; padding:12px 16px; margin:14px 0; } .pvPasos ol { margin:6px 0 0; padding-left:20px; } .pvPasos li { margin:3px 0; }
-  .pvHechoC { background:#fff; border-radius:18px; padding:34px 30px; max-width:480px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3); } .pvHechoC h2 { margin:14px 0 8px; font-size:24px; }
-  .pvCheck { width:92px; height:92px; border-radius:50%; background:var(--ok); color:#fff; font-size:56px; line-height:92px; margin:0 auto; font-weight:800; animation:pvPop .35s ease-out; } @keyframes pvPop { from { transform:scale(.3); opacity:0; } to { transform:scale(1); opacity:1; } }
-  @media (prefers-reduced-motion: reduce) { .pvCheck { animation:none; } }
-  .pvCab { background:var(--marca); color:#fff; padding:14px 20px; font-size:15px; } .pvCuerpo { max-width:1300px; margin:0 auto; padding:16px; }
   tr.cpHDoble td { background:#fff1e0; } tr.cpHFalta td { background:#fdf0ee; }
   .xlZona { border:2px dashed #d6cfc6; border-radius:14px; background:#fff; padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; margin-bottom:14px; } .xlZona.sobre { border-color:var(--marca); background:var(--suave); } .xlZona b { font-size:16px; }
   .xlDet { padding:10px 6px 14px; position:sticky; left:0; width:calc(100vw - 320px); max-width:100%; overflow:auto; box-sizing:border-box; } body.menuMin .xlDet { width:calc(100vw - 136px); } @media (max-width:900px) { .xlDet { width:calc(100vw - 40px); } } #vXml .tabla > table > thead th, tr.xlFila td { white-space:nowrap; } tr.xlFila td:nth-child(5), tr.xlFila td:nth-child(6) { white-space:normal; min-width:170px; } .xlDet table { width:100%; font-size:13px; background:#fff; } tr.xlFila:hover td { background:#faf6f1; }
@@ -196,8 +175,6 @@
   .subnav { display:flex; gap:4px; flex-wrap:wrap; border-bottom:2px solid var(--borde); margin:6px 0 14px; }
   .subnav button { border:none; border-radius:8px 8px 0 0; background:none; color:var(--gris); font-weight:600; padding:8px 14px; }
   .subnav button.act { background:var(--marca); color:#fff; }
-  .rbElegir { display:flex; flex-direction:column; gap:4px; min-width:340px; max-width:520px; }
-  .rbElegir select, .rbElegir input { width:100%; box-sizing:border-box; margin:0; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:12px; }
   .kpi { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:12px 14px; }
   .kpi b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--gris); margin-bottom:4px; }
@@ -291,7 +268,7 @@
   #lado nav .navSub button { font-size:13px; font-weight:500; padding:6px 10px; color:rgba(255,255,255,.72); }
   #lado nav .navSub button.on { color:#fff; font-weight:700; background:rgba(254,110,0,.25); box-shadow:inset 3px 0 0 var(--marca); }
   #gSub { display:none !important; }
-  body:not(.menuMin) #ctSub, body:not(.menuMin) #cpSub { display:none; }
+  body:not(.menuMin) #cpSub { display:none; }
   body.menuMin .navSub { display:none !important; }
   @media (min-width:901px) { body.ladoFuera #lado { width:0; border:none; overflow:hidden; } }
   body.menuMin #lado { width:64px; } body.menuMin .navT, body.menuMin .navG, body.menuMin .ladoMarca b { display:none; } body.menuMin .ladoMarca { padding:0 17px; }
@@ -302,7 +279,7 @@
     #lado { position:fixed; left:0; top:0; transform:translateX(-102%); transition:transform .2s cubic-bezier(.4,0,.2,1); width:264px !important; box-shadow:0 0 40px rgba(0,0,0,.4); }
     body.menuAbierto #lado { transform:none; } body.menuAbierto #velo { display:block; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:25; }
     body.menuMin .navT, body.menuMin .ladoMarca b { display:inline; } body.menuMin .navG { display:block; } body.menuMin #lado nav button { justify-content:flex-start; padding:8px 10px; }
-    #quien, #bClave { display:none; } main { padding:14px 12px 30px; } #gSub, #ctSub, #cpSub { display:none !important; } body.menuMin #lado nav button.act + .navSub { display:block !important; }
+    #quien, #bClave { display:none; } main { padding:14px 12px 30px; } #gSub, #cpSub { display:none !important; } body.menuMin #lado nav button.act + .navSub { display:block !important; }
   }
   @media (prefers-reduced-motion: reduce) { #lado { transition:none; } }
   .caja, .kpi { border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
@@ -366,52 +343,6 @@
   .inPill svg { width:15px; height:15px; } .inPill:hover { border-color:var(--marca); color:var(--marca); }
   @media (max-width:760px) { .inArco { height:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:16px 6px; } .inArco:before { display:none; } .inNodo { position:static; transform:none; width:104px; } .inNodo .c { width:68px; height:68px; } }
 
-  /* ---------- Dashboard con asistente (fondo blanco, gris oscuro y naranja) ---------- */
-  #vDash.dgo { background:none; color:#2b2f33; padding:0; margin:0; }
-  #vDash.dgo #dgFiltros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; padding-bottom:12px; border-bottom:2px solid #e8710a; }
-  .dgTit { flex:1 1 320px; } .dgProvG { font-size:30px; font-weight:800; color:#e8710a; letter-spacing:-.01em; line-height:1.1; margin-bottom:4px; }
-  .dgTit h2 { margin:0; font-size:17px; color:#3a3f45; text-transform:uppercase; letter-spacing:.02em; } .dgTit small { color:#5f6468; font-size:12px; }
-  #vDash.dgo select { border:1px solid #d3d0cc; border-radius:6px; padding:7px 9px; font-size:12.5px; width:auto; max-width:230px; background:#fff; color:#2b2f33; }
-  .dgBtn { background:#e8710a; color:#fff; border:0; border-radius:6px; padding:8px 13px; font-weight:600; font-size:12.5px; cursor:pointer; } .dgBtn:hover { background:#c25e08; }
-  .dgBtn2 { background:#fff; color:#3a3f45; border:1px solid #d3d0cc; border-radius:6px; padding:7px 11px; font-size:12.5px; cursor:pointer; } .dgBtn2:hover { border-color:#e8710a; background:#fff1e5; }
-  .dgWrap { display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:14px; } .dgWrap.sinAsis { grid-template-columns:minmax(0, 1fr); }
-  .dgIzq { display:flex; flex-direction:column; gap:12px; min-width:0; }
-  .dgS { color:#5f6468; font-size:11.5px; }
-  .dgKp { display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; }
-  .dgK { background:#fff; border:1px solid #dedcd9; border-top:3px solid #e8710a; border-radius:6px; padding:10px 12px; display:flex; gap:10px; align-items:center; }
-  .dgK small { display:block; color:#5f6468; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; } .dgK b { display:block; font-size:20px; color:#2b2f33; margin:2px 0; }
-  .dgK em { font-style:normal; font-size:11.5px; color:#107c41; font-weight:600; } .dgK em.m, .dgK .m { color:#c42b1c; }
-  .dgCard { background:#fff; border:1px solid #dedcd9; border-radius:6px; padding:12px 14px; min-width:0; }
-  .dgCard h3 { margin:0 0 2px; font-size:12.5px; text-transform:uppercase; letter-spacing:.03em; color:#3a3f45; }
-  .dgR3 { display:grid; grid-template-columns:1.3fr 1fr .9fr; gap:12px; } .dgR2 { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; }
-  .dgT { width:100%; border-collapse:collapse; font-size:12px; } .dgT th { color:#3a3f45; font-weight:700; font-size:10.5px; text-align:left; padding:6px; border:1px solid #dedcd9; text-transform:uppercase; background:#f3f2f0; }
-  .dgT td { padding:6px; border:1px solid #ecebe9; color:#2b2f33; } .dgT .n { text-align:right; } .dgT tr.dgHit:hover td, .dgT tr.sel td { background:#fff1e5; }
-  .dgTabla { max-height:330px; overflow:auto; } .or, .dgT td.or { color:#3a3f45; font-weight:700; } .vd { color:#107c41; } .rj { color:#c42b1c; }
-  .dgPart td { border-left:none; border-right:none; } .dgPart td:first-child { max-width:0; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dgPart td.n { white-space:nowrap; }
-  .dgTabla .dgT td { white-space:nowrap; } .dgTabla .dgT td.or { white-space:normal; min-width:160px; }
-  .dgBarT { font-size:11px; color:#5f6468; margin-top:6px; } .dgBar { height:8px; border-radius:4px; background:#ecebe9; overflow:hidden; } .dgBar i { display:block; height:100%; border-radius:4px; }
-  .dgAl { border-radius:6px; padding:8px 10px; margin-top:7px; font-size:11.5px; border:1px solid; } .dgAl b { display:block; margin-bottom:2px; } .dgAl[data-ir] { cursor:pointer; } .dgAl[data-ir]:hover { filter:brightness(.97); }
-  .dgAl.a1 { border-color:#f1b8b0; background:#fdeceb; color:#7a1c12; } .dgAl.a1 b { color:#c42b1c; } .dgAl.a2 { border-color:#f2d58e; background:#fff8e1; color:#6b4a00; } .dgAl.a2 b { color:#9a6a00; }
-  .dgAl.a3 { border-color:#b9d4ee; background:#eef5fc; color:#1f4e79; } .dgAl.a3 b { color:#2f6fae; } .dgAl.a4 { border-color:#f6c99a; background:#fff1e5; color:#3a3f45; } .dgAl.a4 b { color:#107c41; }
-  .dgChat { background:#fff; border:1px solid #dedcd9; border-radius:6px; display:flex; flex-direction:column; min-height:520px; max-height:calc(100vh - 170px); position:sticky; top:72px; overflow:hidden; }
-  .dgChat h3 { margin:0; padding:10px 14px; font-size:13.5px; background:#3a3f45; color:#fff; display:flex; align-items:center; gap:8px; }
-  .dgChat h3 i { width:24px; height:24px; border-radius:50%; background:#e8710a; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-style:normal; }
-  .dgX { margin-left:auto; background:none; border:0; color:#fff; font-size:18px; cursor:pointer; }
-  .dgMsgs { flex:1; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:9px; background:#f7f6f4; } .dgMsgs > * { flex-shrink:0; }
-  .dgMsg { max-width:90%; padding:8px 11px; border-radius:10px; font-size:12.5px; line-height:1.45; } .dgMsg.bot { background:#fff; border:1px solid #dedcd9; align-self:flex-start; color:#2b2f33; } .dgMsg.yo { background:#e8710a; color:#fff; align-self:flex-end; }
-  .dgMsg ul { margin:4px 0 2px; padding-left:16px; } .dgMsg a { color:#e8710a; font-weight:600; }
-  .dgTag { display:inline-block; font-size:10.5px; border-radius:99px; padding:1px 7px; background:#fff1e5; color:#3a3f45; border:1px solid #f6c99a; margin:3px 3px 0 0; }
-  .dgChips { display:flex; flex-wrap:wrap; gap:6px; } .dgChip { font-size:11px; border:1px solid #d3d0cc; border-radius:99px; padding:4px 9px; color:#3a3f45; background:#fff; cursor:pointer; } .dgChip:hover { border-color:#e8710a; background:#fff1e5; }
-  .dgChip.m { border-style:dashed; color:#e8710a; border-color:#f2a65a; } .dgChip.c { display:inline-flex; gap:4px; padding:0 4px 0 0; } .dgChip.c button { background:none; border:0; color:inherit; font-size:11px; padding:4px 0 4px 9px; cursor:pointer; } .dgChip .dgQuitar { padding-left:4px; color:#8a8f94; }
-  .dgAc { display:flex; flex-direction:column; padding:0 10px; } .dgAcI { text-align:left; background:#fff; border:1px solid #dedcd9; border-bottom:0; color:#2b2f33; padding:6px 10px; font-size:12px; cursor:pointer; } .dgAcI:last-child { border-bottom:1px solid #dedcd9; } .dgAcI:hover { background:#fff1e5; } .dgAcI span { color:#5f6468; }
-  .dgIn { display:flex; gap:7px; padding:10px; border-top:1px solid #dedcd9; } .dgIn input { flex:1; border:1px solid #e8710a !important; border-radius:6px; padding:8px 10px; font-size:12.5px; margin:0; }
-  .dgIn button { width:38px; border:0; border-radius:6px; background:#e8710a; color:#fff; cursor:pointer; }
-  .dgPie { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; padding:10px 2px; margin-top:12px; border-top:2px solid #e8710a; font-size:12px; color:#5f6468; } .dgPie b { color:#2b2f33; }
-  .dgOk { margin-left:auto; background:#fff1e5; color:#107c41; border:1px solid #f6c99a; border-radius:99px; padding:3px 10px; font-weight:600; } .dgOk.no { background:#fff8e1; color:#9a6a00; border-color:#f2d58e; }
-  #vDash.dgo .dgSvg text { font-family:inherit; }
-  @media (max-width:1250px) { .dgR3 { grid-template-columns:1fr 1fr; } .dgR3 > :first-child { grid-column:1 / -1; } }
-  @media (max-width:1000px) { .dgWrap { grid-template-columns:1fr; } .dgChat { position:static; max-height:none; min-height:380px; } .dgR2 { grid-template-columns:1fr; } }
-  @media (max-width:640px) { .dgR3 { grid-template-columns:1fr; } }
   .inHola { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 0 16px; } .inHola h2 { margin:0; font-size:24px; letter-spacing:-.02em; } .inHola span { color:var(--gris); }
   .inKpis { display:grid; grid-template-columns:repeat(auto-fill, minmax(186px, 1fr)); gap:14px; margin-bottom:22px; }
   .inKpi { display:block; text-align:left; background:#fff; border:1px solid var(--borde); border-radius:12px; padding:0; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); font:inherit; color:inherit; }
@@ -539,7 +470,6 @@
   </div>
 </section>
 
-<section id="prov" class="oculto"></section>
 <section id="login" class="oculto lgPant">
   <div class="lgIzq" aria-hidden="true"><canvas id="lgCv"></canvas>
     <div class="lgLogo"><i>✚</i>Farmacia Socorro</div>
@@ -581,10 +511,9 @@
     <nav>
       <div class="navGrupo"><button data-v="vInicio" title="Inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="navT">Inicio</span></button></div>
       <div class="navGrupo"><div class=navG>Recepción</div><button data-v="vPedidos" title="Ingreso de pedidos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="navT">Ingreso de pedidos</span><span class="cuenta oculto" id="nPed"></span></button><button data-v="vCtrlIng" title="Control de ingreso: la jefa de almacén revisa lo ingresado a LolFar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><line x1="7" y1="8" x2="7" y2="8"/></svg><span class="navT">Control de ingreso</span><span class="cuenta oculto" id="nCtrl"></span></button><button data-v="vNuevo" id="tabNuevo" title="Observar productos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="navT">Observar productos</span></button><button data-v="vPend" title="Por devolver"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg><span class="navT">Por devolver</span><span class="cuenta oculto" id="nPend"></span></button><button data-v="vDev" title="Devueltos y NC"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="navT">Devueltos y NC</span><span class="cuenta oculto" id="nDev"></span></button><button data-v="vSeg" id="tabSeg" title="Seguimiento de devoluciones"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span class="navT">Seguimiento de devoluciones</span></button></div>
-      <div class="navGrupo"><div class=navG>Compras</div><button data-v="vCot" id="tabCot" title="Cotizaciones"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="navT">Cotizaciones</span></button><button data-v="vSegC" title="Seguimiento de compras: de la factura emitida (XML) a la recepción, la conformidad de Compras y el ingreso a LolFar, con los días de cada paso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><line x1="7" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="17" y2="12"/></svg><span class="navT">Seguimiento de compras</span><span class="cuenta oculto" id="nSegC"></span></button></div>
+      <div class="navGrupo"><div class=navG>Compras</div><button data-v="vSegC" title="Seguimiento de compras: de la factura emitida (XML) a la recepción, la conformidad de Compras y el ingreso a LolFar, con los días de cada paso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><line x1="7" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="17" y2="12"/></svg><span class="navT">Seguimiento de compras</span><span class="cuenta oculto" id="nSegC"></span></button></div>
       <div class="navGrupo"><div class=navG>Pagos</div><button data-v="vPagos" id="tabPagos" title="Ingreso de facturas y NC de cada proveedor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="navT">Ingreso de facturas y NC</span></button><button data-v="vPagosLf" id="tabPagosLf" class="navHijo" title="Reporte de Lolfar: qué facturas de TODOS los proveedores están en Lolfar pero no registradas aquí"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="navT">Reporte Lolfar y XML</span></button><button data-v="vPagosRes" id="tabPagosRes" title="Resumen de pago de cada proveedor y mes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg><span class="navT">Resumen de pago</span></button><button data-v="vLetras" id="tabLetras" title="Aprobación de la programación de letras de cada mes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><polyline points="8 15 11 18 16 12"/></svg><span class="navT">Letras aprobadas</span></button><button data-v="vPagosObs" id="tabPagosObs" title="Facturas observadas y sus notas de crédito"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="navT">Observaciones</span></button><button data-v="vResPag" id="tabResPag" title="Resumen de pagos del mes: créditos, distribuidores, proveedores y otros pagos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg><span class="navT">Resumen general</span></button></div>
-      <div class="navGrupo"><div class=navG>Análisis de datos</div><button data-v="vDash" id="tabDash" title="Dashboard"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="navT">Dashboard</span></button></div>
-      <div class="navGrupo"><div class=navG>Herramientas</div><button data-v="vXml" id="tabXml" title="Lector de XML"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="navT">Lector de XML</span><span class="cuenta oculto" id="nXml"></span></button><button data-v="vReb" id="tabReb" title="Rebate: compras por producto y laboratorio según los XML (facturas menos notas de crédito)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="navT">Rebate</span></button></div>
+      <div class="navGrupo"><div class=navG>Herramientas</div><button data-v="vXml" id="tabXml" title="Lector de XML"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="navT">Lector de XML</span><span class="cuenta oculto" id="nXml"></span></button></div>
       <div class="navGrupo"><div class=navG>Configuración</div><button data-v="vUsuarios" id="tabUsuarios" title="Usuarios"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="navT">Usuarios</span></button><button data-v="vCat" id="tabCat" title="Productos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span class="navT">Productos</span></button><button data-v="vListas" id="tabListas" title="Listas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="navT">Listas</span></button></div>
     </nav>
   </aside>
@@ -922,21 +851,6 @@
       <div class="herr" id="xlAcc"><input id="xlTxt" placeholder="Buscar por número, proveedor, RUC o producto" style="flex:1;min-width:220px"><button id="xlQuitar">Quitar filtros</button><button id="xlAbrir">Abrir o cerrar todos</button><button id="xlExpDoc">Excel de documentos</button><button id="xlExpDet">Excel del detalle de productos</button></div>
       <div id="xlCont"></div>
     </div>
-    <!-- ===== Rebate ===== -->
-    <div id="vReb" class="oculto">
-      <div class="herr">
-        <label style="margin:0" for="rbProv">Proveedor</label><select id="rbProv" style="width:auto;max-width:340px"></select>
-        <label style="margin:0" for="rbDesde">Desde</label><input type="month" id="rbDesde" style="width:auto">
-        <label style="margin:0" for="rbHasta">Hasta</label><input type="month" id="rbHasta" style="width:auto">
-        <label style="margin:0" for="rbLab">Laboratorio</label><input id="rbLab" list="rbLabs" placeholder="Todos" style="width:220px">
-        <input id="rbTxt" placeholder="Buscar producto o código" style="flex:1;min-width:180px">
-        <button id="rbQuitar">Quitar filtros</button><button id="rbKdxBtn" title="El mismo TXT de movimientos (kardex) de LolFar: se toman solo las compras (CARGO COMPRA) con su número de factura, para emparejar cada producto del XML con el de esa misma factura">Subir kardex LolFar (.TXT)</button><input type="file" id="rbKdxArch" accept=".txt,.TXT" multiple class="oculto"><button class="pri" id="rbExcel">Excel</button>
-      </div>
-      <datalist id="rbLabs"></datalist><datalist id="rbCatL"></datalist>
-      <div id="rbMsg"></div>
-      <div id="rbCont"></div>
-    </div>
-    <!-- ===== 9. COTIZACIONES ===== -->
     <!-- ===== SEGUIMIENTO DE COMPRAS: factura emitida → recibida → conformidad de Compras → ingresada a LolFar ===== -->
     <div id="vSegC" class="oculto">
       <div class="herr">
@@ -981,21 +895,10 @@
       </div>
       <div id="kiCont"></div>
     </div>
-    <div id="vCot" class="oculto">
-      <div class="subnav" id="ctSub"><button data-tv="lista">Cotizaciones</button><button data-tv="ped">Pedidos aprobados</button><button data-tv="prov">Proveedores y códigos</button></div>
-      <input type="file" id="ctArch" accept=".xls,.xlsx" class="oculto"><input type="file" id="ctArchR" accept=".xls,.xlsx" class="oculto">
-      <div id="ctCont"></div>
-    </div>
     <!-- ===== 8. SEGUIMIENTO DE DEVOLUCIONES ===== -->
     <div id="vSeg" class="oculto">
       <div class="herr" id="sgFiltros"></div>
       <div id="sgCont"></div>
-    </div>
-    <!-- ===== 7. DASHBOARD GENERAL DE COMPRAS ===== -->
-    <div id="vDash" class="oculto">
-      <div class="herr" id="dgFiltros"></div>
-      <div id="dgCont"></div>
-      <div id="dgTip" class="dgTip" role="tooltip"></div>
     </div>
     <!-- ===== 6. CUENTAS POR PAGAR ===== -->
     <div id="vCxp" class="oculto">
@@ -1161,23 +1064,20 @@
     ['Devueltos y NC', [['verDev', 'Ver los productos devueltos'], ['verPrecios', 'Ver precios y montos'], ['parcial', 'Aprobar devoluciones parciales'], ['precios', 'Poner precios y nota de crédito']]],
     ['Pagos a proveedores', [['verPagos', 'Ver pagos: facturas, NC, dashboard y resúmenes'], ['pagos', 'Registrar y corregir facturas, NC y programación'], ['pagosBorrar', 'Eliminar o mover facturas y NC'], ['verObs', 'Solo Observaciones: ver pendientes y parciales de todos los proveedores y comentar']]],
     ['Resumen de pagos', [['verCxp', 'Ver el resumen de pagos, cierre y documentos por proveedor'], ['cxp', 'Llenar créditos bancarios y otros pagos del resumen; configurar la retención']]],
-    ['Dashboard', [['verDash', 'Ver el dashboard general de compras (todas las empresas)']]],
     ['Seguimiento de devoluciones', [['verEnt', 'Ver las facturas observadas y si ya se entregaron'], ['ent', 'Marcar entregado / falta entregar']]],
     ['Control de ingreso', [['verCtrlIng', 'Ver la lista de revisiones del ingreso a LolFar'], ['ctrlIng', 'Revisar el ingreso de facturas (jefa de almacén) y marcar corregido'], ['indCtrlIng', 'Ver los indicadores del control de ingreso']]],
     ['Seguimiento de compras', [['verSegC', 'Ver el seguimiento de facturas: XML, recepción, conformidad e ingreso a LolFar']]],
-    ['Cotizaciones', [['verCot', 'Ver las cotizaciones y los pedidos aprobados'], ['cot', 'Crear cotizaciones, registrar respuestas y decisiones'], ['cotAprobar', 'Aprobar, observar o rechazar (Gerencia)'], ['cotRec', 'Marcar la llegada de los pedidos (Recepción)']]],
-    ['Lector de XML', [['verXml', 'Ver la información guardada de los XML de facturas'], ['xml', 'Subir XML y eliminar documentos guardados']]],
-    ['Rebate', [['verReb', 'Ver el reporte de rebate (compras por producto y laboratorio según los XML)'], ['reb', 'Emparejar los productos del XML con el catálogo']]]
+    ['Lector de XML', [['verXml', 'Ver la información guardada de los XML de facturas'], ['xml', 'Subir XML y eliminar documentos guardados']]]
   ];
   const PERMISOS = GRUPOS.flatMap((g) => g[1]);
   // Para poder hacer algo en una interfaz hay que poder verla
   const REQUIERE = { editarObs: ['observar'], pedidos: ['verPedidos'], conformidad: ['verPedidos'], devolver: ['verPend'], decidir: ['verPend'],
-    verPrecios: ['verDev'], parcial: ['verDev'], precios: ['verDev', 'verPrecios'], pagos: ['verPagos'], pagosBorrar: ['verPagos', 'pagos'], precioObs: ['observar'], observarCerrada: ['observar'], cxp: ['verCxp'], cxpBorrar: ['verCxp', 'cxp'], ent: ['verEnt'], cot: ['verCot'], cotAprobar: ['verCot'], cotRec: ['verCot'], xml: ['verXml'], reb: ['verReb'] };
+    verPrecios: ['verDev'], parcial: ['verDev'], precios: ['verDev', 'verPrecios'], pagos: ['verPagos'], pagosBorrar: ['verPagos', 'pagos'], precioObs: ['observar'], observarCerrada: ['observar'], cxp: ['verCxp'], cxpBorrar: ['verCxp', 'cxp'], ent: ['verEnt'], xml: ['verXml'] };
   const POR_AREA = { // lo que viene marcado al elegir el área; el administrador puede cambiarlo
     RECEPCION: ['verPedidos', 'pedidos', 'observar', 'verPend', 'devolver', 'verDev'],
     COMPRAS: ['verPedidos', 'conformidad', 'observar', 'precioObs', 'verPend', 'decidir', 'verDev', 'verPrecios', 'parcial', 'precios'],
     GERENCIA: ['verPedidos', 'verPend', 'decidir', 'verDev', 'verPrecios', 'parcial'],
-    PAGOS: ['verDev', 'verPrecios', 'precios', 'verPagos', 'pagos', 'pagosBorrar', 'verCxp', 'cxp', 'cxpBorrar', 'verDash', 'verEnt', 'ent', 'verCot', 'cot', 'cotAprobar', 'cotRec', 'verXml', 'xml'],
+    PAGOS: ['verDev', 'verPrecios', 'precios', 'verPagos', 'pagos', 'pagosBorrar', 'verCxp', 'cxp', 'cxpBorrar', 'verEnt', 'ent', 'verXml', 'xml'],
     ADMIN: PERMISOS.map((p) => p[0])
   };
   const ESTADOS = ['Por devolver', 'Devuelto', 'NC recibida', 'Se queda', 'Anulado'];
@@ -1240,7 +1140,6 @@
     if (c === 'permission-denied') return 'No tienes permiso para hacer esto. Si la página se acaba de actualizar, revisa que las reglas nuevas de Firestore estén publicadas y que el administrador haya ingresado una vez.';
     return (e && e.message) || String(e);
   };
-  const MODO_PROV = new URLSearchParams(location.search).get('cot') || ''; // enlace de cotización para un proveedor: no pide iniciar sesión
   /* Ingreso: líneas que se mueven (solo mientras se ve la pantalla de ingreso) y botón para ver la contraseña */
   {
     const cv = $('lgCv'), cx = cv.getContext('2d'), quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1264,7 +1163,7 @@
     addEventListener('resize', () => { if (!$('login').classList.contains('oculto')) { tam(); window.lgAnimar(); } });
     document.querySelector('.lgOjo').addEventListener('click', () => { const c = $('lc'); c.type = c.type === 'password' ? 'text' : 'password'; c.focus(); });
   }
-  const pantalla = (id) => { if (MODO_PROV) return; ['aviso', 'inicio', 'login', 'cambio', 'app'].forEach((x) => $(x).classList.toggle('oculto', x !== id)); if (id === 'login') window.lgAnimar(); };
+  const pantalla = (id) => { ['aviso', 'inicio', 'login', 'cambio', 'app'].forEach((x) => $(x).classList.toggle('oculto', x !== id)); if (id === 'login') window.lgAnimar(); };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -1528,7 +1427,7 @@
       pintarFiltros(); pintarPedidos();
     }; v.cbs.add(f); f(v); }, errorEscucha); }
 
-    if (!oy.obs && ['observar', 'verPend', 'verDev', 'verPagos', 'verCxp', 'verDash', 'verEnt', 'verObs'].some(puede)) { oy.obs = true; sincro('observaciones').then((v) => { const f = (v) => {
+    if (!oy.obs && ['observar', 'verPend', 'verDev', 'verPagos', 'verCxp', 'verEnt', 'verObs'].some(puede)) { oy.obs = true; sincro('observaciones').then((v) => { const f = (v) => {
       filas = recientes(v, MAX_REPORTES).map((d) => {
         const f = { _id: d.id, ...d.data({ serverTimestamps: 'estimate' }) };
         f.estado = ESTADO_ANTIGUO[f.estado] || f.estado;
@@ -1550,7 +1449,7 @@
   }
   function aplicarPermisos() {
     const admin = yo.area === 'ADMIN';
-    const tabs = { vInicio: true, vSegC: puede('verSegC'), vCtrlIng: puede('verCtrlIng') || puede('ctrlIng') || puede('indCtrlIng'), vPedidos: puede('verPedidos'), vNuevo: puede('observar'), vPend: puede('verPend'), vDev: puede('verDev'), vPagos: puede('verPagos'), vPagosRes: puede('verPagos'), vPagosObs: puede('verPagos') || puede('verObs'), vPagosLf: puede('verPagos'), vLetras: puede('verPagos'), vCxp: false, vResPag: puede('verPagos') || puede('verCxp'), vCierre: false, vProvDocs: false, vRegFac: false, vDash: puede('verDash'), vSeg: puede('verEnt'), vCot: puede('verCot'), vXml: puede('verXml'), vReb: puede('verReb'),
+    const tabs = { vInicio: true, vSegC: puede('verSegC'), vCtrlIng: puede('verCtrlIng') || puede('ctrlIng') || puede('indCtrlIng'), vPedidos: puede('verPedidos'), vNuevo: puede('observar'), vPend: puede('verPend'), vDev: puede('verDev'), vPagos: puede('verPagos'), vPagosRes: puede('verPagos'), vPagosObs: puede('verPagos') || puede('verObs'), vPagosLf: puede('verPagos'), vLetras: puede('verPagos'), vCxp: false, vResPag: puede('verPagos') || puede('verCxp'), vCierre: false, vProvDocs: false, vRegFac: false, vSeg: puede('verEnt'), vXml: puede('verXml'),
       vUsuarios: admin, vCat: admin, vListas: admin };
     $('quien').textContent = `${yo.nombre} · ${yo.area}`;
     // Se ve toda la interfaz; lo que el usuario no tiene habilitado queda con candado y al entrar dice "No tienes acceso"
@@ -1586,7 +1485,6 @@
     ver('vInicio');
     pgIniciar();
     cpIniciar();
-    ctIniciar();
     xbIniciar();
     aplicarPermisos();
 
@@ -1627,7 +1525,7 @@
 
   /* ---------- Navegación ---------- */
   const NAV_DE = { vRegFac: 'vCierre' }; // vistas que comparten un mismo botón del menú
-  const VISTAS = ['vInicio', 'vPedidos', 'vNuevo', 'vPend', 'vDev', 'vPagos', 'vCxp', 'vProvDocs', 'vResPag', 'vLetras', 'vCierre', 'vRegFac', 'vDash', 'vSeg', 'vSegC', 'vCtrlIng', 'vCot', 'vXml', 'vReb', 'vUsuarios', 'vCat', 'vListas', 'vNada'];
+  const VISTAS = ['vInicio', 'vPedidos', 'vNuevo', 'vPend', 'vDev', 'vPagos', 'vCxp', 'vProvDocs', 'vResPag', 'vLetras', 'vCierre', 'vRegFac', 'vSeg', 'vSegC', 'vCtrlIng', 'vXml', 'vUsuarios', 'vCat', 'vListas', 'vNada'];
   document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => { ver(b.dataset.v); if (b.dataset.v === 'vPagos' && vista === 'vPagos') pgVer('grid'); }));
   // Pagos a proveedores se abre en tres ventanas del menú (antes eran pestañas dentro del módulo)
   const PG_ALIAS = { vPagosRes: 'res', vPagosObs: 'cruce', vPagosLf: 'lf' };
@@ -1646,16 +1544,13 @@
     document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('act', b.dataset.v === (NAV_DE[v] || v)));
     if (v === 'vPagos') { pintarPagos(true); setTimeout(cnAutoDesdePagos, 800); }
     if (v === 'vCxp') cpPintar(true);
-    if (v === 'vDash') dgPintar();
     if (v === 'vLetras') ltPintar();
     if (v === 'vSeg') sgPintar();
     document.body.classList.toggle('ladoFuera', v === 'vSegC'); if (v !== 'vSegC') document.body.classList.remove('scSinScroll'); // Seguimiento usa toda la pantalla: la barra se oculta (☰ la vuelve a mostrar)
     if (v === 'vSegC') scAbrir();
     if (v === 'vCtrlIng') kiAbrir();
     try { camCerrar(); } catch (e) { /* la cámara aún no se usó */ }
-    if (v === 'vCot') ctPintar(true);
     if (v === 'vXml') xlAbrirVista();
-    if (v === 'vReb') rbAbrir();
     if (v === 'vCierre') ciAbrir();
     if (v === 'vRegFac') rgAbrir();
     if (v === 'vProvDocs') pdAbrir();
@@ -7555,342 +7450,6 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  /* =====================  G. DASHBOARD GENERAL DE COMPRAS (módulo aparte)  =====================
-     Junta las compras de los distribuidores (Pagos a proveedores, "letras") y de los demás proveedores
-     (Cuentas por pagar), de todas las empresas, por la fecha de emisión del documento.
-     "Neto" = sin las devoluciones totales (factura anulada por completo y su NC) y descontando las demás NC. */
-  const DG_COL = { L: '#e8710a', C: '#2a78d6' }, DG_NOM = { L: 'Letras · distribuidores', C: 'Cuentas por pagar' };
-  let dg = { regs: null, cargando: false, avisos: [], f: null };
-  async function dgCargar() {
-    const lee = (p) => p.catch(() => null);
-    let [sp, sc] = await Promise.all([lee(sincroDocs('pagos')), pgCfg.cxpMig ? null : lee(getDocs(collection(db, 'cpm')))]);
-    if (pgCfg.cxpMig && sp) { const ds = sp.docs.map((d) => d.data()); sc = { docs: cpmDePagos(ds).map(comoSnap) }; sp = { docs: ds.filter((d) => !pgEsC(d)).map((d) => ({ data: () => d })) }; } // proveedores en cuotas: como antes, aparte
-    const regs = [], avisos = [];
-    if (!sp) avisos.push('No se pudo leer Pagos a proveedores: faltan las compras de los distribuidores.');
-    else {
-      const porEmp = new Map();
-      sp.docs.forEach((d) => { const x = d.data(); if (!porEmp.has(x.emp)) porEmp.set(x.emp, []); porEmp.get(x.emp).push(x); });
-      porEmp.forEach((docs, emp) => dashArmar(docs).forEach((x) => {
-        if (x.f.t !== 'FA' && x.f.t !== 'NC') return;
-        const conObs = x.c && x.c.lineas.length;
-        regs.push({ src: 'L', emp, prov: distDe(x.dist).nombre, y: x.y, m: x.m, t: x.f.t, v: Number(x.f.m) || 0, dev: !!x.dev, reb: x.f.t === 'NC' && !!rebDe(x.f), lab: x.f.t === 'FA' ? may(x.f.l || '', 60) : '', obs: conObs ? x.c.obs : 0, pend: conObs ? pendDe(x.c) : 0, doc: `${x.f.s}-${x.f.n}`, f: x.f.f, fis: !!x.f.fis, xml: !!x.f.cz, lf: lfOk(x.f) });
-      }));
-    }
-    if (!sc) avisos.push('No se pudo leer Cuentas por pagar: faltan las compras de los demás proveedores.');
-    else {
-      const porEmp = new Map();
-      sc.docs.forEach((d) => { const x = d.data(); if (!x.emp) return; if (!porEmp.has(x.emp)) porEmp.set(x.emp, []); (x.filas || []).forEach((f) => porEmp.get(x.emp).push(f)); });
-      porEmp.forEach((fs, emp) => {
-        const ncDe = new Map(), vistos = new Set(), unicas = [];
-        fs.forEach((f) => { // una misma factura puede estar en dos meses de pago: cuenta una vez
-          if (f.t !== 'FACTURA' && f.t !== 'NOTA DE CRÉDITO') return;
-          const k = `${f.p}|${f.t}|${cpDocNorm(f.d)}`;
-          if (f.d && vistos.has(k)) return;
-          vistos.add(k); unicas.push(f);
-          if (f.t === 'NOTA DE CRÉDITO' && f.af) { const a = `${f.p}|${cpDocNorm(f.af)}`; ncDe.set(a, (ncDe.get(a) || 0) + (Number(f.m) || 0)); }
-        });
-        const anuladas = new Set();
-        unicas.forEach((f) => { const m = Number(f.m) || 0, k = `${f.p}|${cpDocNorm(f.d)}`; if (f.t === 'FACTURA' && m > 0 && (ncDe.get(k) || 0) >= m - TOL_NC) anuladas.add(k); });
-        unicas.forEach((f) => {
-          const fe = /^\d{4}-\d{2}-\d{2}$/.test(f.f || '') ? f.f : '';
-          if (!fe) return;
-          const esF = f.t === 'FACTURA', m = Number(f.m) || 0;
-          regs.push({ fis: !!f.fis, xml: !!f.cz, lf: lfOk(f), src: 'C', emp, prov: f.p || '(SIN PROVEEDOR)', y: +fe.slice(0, 4), m: +fe.slice(5, 7), t: esF ? 'FA' : 'NC', v: esF ? m : -m, dev: esF ? anuladas.has(`${f.p}|${cpDocNorm(f.d)}`) : (!!f.af && anuladas.has(`${f.p}|${cpDocNorm(f.af)}`)), reb: false, lab: '', obs: 0, pend: 0, doc: f.d || '', f: fe, pl: esF && f.v ? cpDias(fe, f.v) : null });
-        });
-      });
-    }
-    dg.regs = regs; dg.avisos = avisos; dg.cargando = false;
-  }
-  function dgSuma(lista) {
-    const o = { n: 0, comprasT: 0, comprasN: 0, ncT: 0, ncN: 0, rb: 0, nDev: 0, mDev: 0, obs: 0, pend: 0, plS: 0, plB: 0 };
-    lista.forEach((x) => {
-      if (x.t === 'FA') { o.n += 1; o.comprasT += x.v; if (x.dev) { o.nDev += 1; o.mDev += x.v; } else o.comprasN += x.v; o.obs += x.obs; o.pend += x.pend; if (x.pl !== null && x.pl !== undefined && !x.dev) { o.plS += x.pl * x.v; o.plB += x.v; } }
-      else { o.ncT += x.v; if (x.dev) { /* NC de una devolución total */ } else if (x.reb) o.rb += x.v; else o.ncN += x.v; }
-    });
-    ['comprasT', 'comprasN', 'ncT', 'ncN', 'rb', 'mDev', 'obs', 'pend'].forEach((k) => { o[k] = r2(o[k]); });
-    o.neta = r2(o.comprasN + o.ncN);
-    return o;
-  }
-  const dgVal = (o) => (dg.f.modo === 'neto' ? o.neta : o.comprasT);
-  const dgCorto = (v) => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(2) + ' M' : (a >= 1e3 ? (a / 1e3).toFixed(a >= 1e5 ? 0 : 1) + ' mil' : a.toFixed(0))); };
-  const dgMeses = (per) => (per === 'A' ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : (per[0] === 'T' ? [1, 2, 3].map((i) => (+per[1] - 1) * 3 + i) : [+per.slice(1)]));
-  const dgPerTxt = (per, y) => (per === 'A' ? `AÑO ${y}` : (per[0] === 'T' ? `T${per[1]} ${y} (${dgMeses(per).map((m) => MESES[m].slice(0, 3)).join('–')})` : `${MESES[+per.slice(1)]} ${y}`));
-  function dgEscala(max) { // tope "redondo" y 4 marcas
-    if (!(max > 0)) return { tope: 1, marcas: [0, 1] };
-    const p = Math.pow(10, Math.floor(Math.log10(max))), n = max / p, paso = (n <= 1 ? 0.25 : n <= 2 ? 0.5 : n <= 5 ? 1 : 2.5) * p, marcas = [];
-    for (let v = 0; v < max + paso - 1e-9; v += paso) marcas.push(v);
-    return { tope: marcas[marcas.length - 1], marcas };
-  }
-  // Barras verticales: cats = [{ nombre, act, sel, tip, vals: { L, C } }]; apiladas o lado a lado
-  function dgBarras(cats, series, lado, alto) {
-    const W = 760, H = alto || 250, mi = 54, md = 8, ms = 18, mb = 26, aw = W - mi - md, ah = H - ms - mb;
-    const tot = (c) => series.reduce((s, k) => s + Math.max(0, c.vals[k] || 0), 0);
-    const max = Math.max(0, ...cats.map((c) => (lado ? Math.max(...series.map((k) => c.vals[k] || 0)) : tot(c))));
-    const { tope, marcas } = dgEscala(max), yy = (v) => ms + ah - (Math.max(0, v) / tope) * ah, paso = aw / cats.length;
-    let s = `<svg viewBox="0 0 ${W} ${H}" class="dgSvg" role="img" aria-label="Gráfico de barras">`;
-    marcas.forEach((v) => { s += `<line x1="${mi}" x2="${W - md}" y1="${yy(v)}" y2="${yy(v)}" class="dgGrid${v === 0 ? ' base' : ''}"/><text x="${mi - 6}" y="${yy(v) + 4}" text-anchor="end" class="dgEje">${dgCorto(v)}</text>`; });
-    cats.forEach((c, i) => {
-      const x0 = mi + i * paso, bw = Math.min(lado ? 34 : 44, (paso - 10) / (lado ? series.length : 1)), ancho = lado ? bw * series.length + 2 * (series.length - 1) : bw, bx = x0 + (paso - ancho) / 2;
-      const barra = (x, yTop, yBase, col, red) => { const h = yBase - yTop; if (h < 0.5) return ''; const r = red ? Math.min(4, h, bw / 2) : 0; return `<path d="M${x},${yBase}V${yTop + r}q0,${-r} ${r},${-r}h${bw - 2 * r}q${r},0 ${r},${r}V${yBase}z" fill="${col}"/>`; };
-      if (c.sel) s += `<rect x="${x0 + 2}" y="${ms - 12}" width="${paso - 4}" height="${ah + 12}" class="dgSel"/>`;
-      if (lado) series.forEach((k, j) => { const v = c.vals[k] || 0, x = bx + j * (bw + 2); s += barra(x, yy(v), yy(0), DG_COL[k], true); if (v > 0) s += `<text x="${x + bw / 2}" y="${yy(v) - 4}" text-anchor="middle" class="dgVal">${dgCorto(v)}</text>`; });
-      else {
-        let ac = 0; const vivos = series.filter((k) => (c.vals[k] || 0) > 0);
-        vivos.forEach((k, j) => { const v = c.vals[k], y1 = yy(ac), y2 = yy(ac + v); s += barra(bx, y2 + (j < vivos.length - 1 ? 2 : 0), y1, DG_COL[k], j === vivos.length - 1); ac += v; });
-        if (ac > 0 && cats.length <= 12) s += `<text x="${bx + bw / 2}" y="${yy(ac) - 4}" text-anchor="middle" class="dgVal">${dgCorto(ac)}</text>`;
-      }
-      s += `<text x="${x0 + paso / 2}" y="${H - 8}" text-anchor="middle" class="dgEje${c.sel ? ' sel' : ''}">${esc(c.nombre)}</text>`;
-      s += `<rect x="${x0}" y="${ms - 12}" width="${paso}" height="${ah + mb + 12}" fill="transparent" class="dgHit" data-tip="${esc(c.tip)}"${c.act ? ` data-act="${esc(c.act)}" tabindex="0" role="button" aria-label="${esc(c.nombre)}"` : ''}/>`;
-    });
-    return s + '</svg>';
-  }
-  const dgLeyenda = (series) => `<div class="dgLey">${series.map((k) => `<span><i style="background:${DG_COL[k]}"></i>${DG_NOM[k]}</span>`).join('')}</div>`;
-  const dgTip = (tit, filas2) => `<b>${esc(tit)}</b>` + filas2.map(([n, v, col]) => `<div>${col ? `<i style="background:${col}"></i>` : ''}<span>${esc(n)}</span><strong>${esc(v)}</strong></div>`).join('');
-  function dgRanking(lista, total, src, max) { // barras horizontales; clic = filtrar por ese proveedor
-    if (!lista.length) return '<p class="resumen" style="margin:4px 0">Sin compras en este periodo.</p>';
-    const tope = Math.max(1, ...lista.map((x) => x.v));
-    return '<div class="dgRank">' + lista.slice(0, max).map((x) => {
-      const pc = total > 0 ? (x.v / total) * 100 : 0, sel = dg.f.prov === x.k;
-      return `<button type="button" class="dgFila${sel ? ' sel' : ''}${dg.f.prov && !sel ? ' tenue' : ''}" data-act="prov:${esc(x.k)}" data-tip="${esc(dgTip(x.n, [['Compras totales', 'S/ ' + mil(x.o.comprasT)], ['Devoluciones totales', x.o.nDev ? `${x.o.nDev} · S/ ${mil(x.o.mDev)}` : '—'], ['Compras netas', 'S/ ' + mil(x.o.comprasN)], ['NC', 'S/ ' + mil(x.o.ncN)], ['Compra neta', 'S/ ' + mil(x.o.neta)], ['Facturas', String(x.o.n)], ['Participación', pc.toFixed(1) + '%']]))}">` +
-        `<span class="dgN">${esc(x.n)}</span><span class="dgB"><i style="width:${x.v > 0 ? Math.max(1, (x.v / tope) * 100) : 0}%;background:${DG_COL[src]}"></i></span><span class="dgV">${mil(x.v)}</span><span class="dgP">${pc.toFixed(1)}%</span></button>`;
-    }).join('') + (lista.length > max ? `<p class="quien" style="margin:6px 0 0">y ${lista.length - max} más por S/ ${mil(r2(lista.slice(max).reduce((s, x) => s + x.v, 0)))} (están completos en el cuadro por trimestre).</p>` : '') + '</div>';
-  }
-  /* ---------- Dashboard (oscuro) con el Asistente de consultas en la misma ventana ---------- */
-  const DG_COLS = ['#e8710a', '#f39a3d', '#f7bb7d', '#3a3f45', '#6f767d', '#a9afb5'];
-  const DG_PREG = ['Compras del mes pasado', 'Compras de este año', 'NC pendientes', 'Proveedores que más subieron', 'Facturas sin Lolfar', 'Solo distribuidores'];
-  let dgChat = [{ yo: false, h: 'Pregúntame por compras, NC, observadas o validaciones. El dashboard se filtra con tu consulta.' }], dgVerTodos = false;
-  let dgAsis = true; try { dgAsis = localStorage.getItem('dgAsis') !== '0'; } catch (e) { /* nada */ }
-  const dgNorm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const dgPk = (x) => x.src + '|' + x.prov;
-  const dgTipoProv = (pk) => (pk[0] === 'C' ? 'Cuotas' : (() => { const d = pgCfg.dists.find((z) => z.nombre === pk.slice(2)); const p = d ? modoPago(d) : 'letras'; return p === 'letras' ? 'Letras' : p === 'cuotas' ? 'Cuotas' : p === 'fecha' ? 'Por fecha' : 'Vencimiento'; })());
-  function dgAnt(F) { // periodo anterior al elegido
-    if (F.per[0] === 'M') { const m = +F.per.slice(1); return { y: m === 1 ? F.y - 1 : F.y, ms: [m === 1 ? 12 : m - 1], txt: `${MESES[m === 1 ? 12 : m - 1].toLowerCase()} ${m === 1 ? F.y - 1 : F.y}` }; }
-    if (F.per[0] === 'T') { const q = +F.per[1], pq = q === 1 ? 4 : q - 1, py = q === 1 ? F.y - 1 : F.y; return { y: py, ms: dgMeses('T' + pq), txt: `T${pq} ${py}` }; }
-    return { y: F.y - 1, ms: dgMeses('A'), txt: String(F.y - 1) };
-  }
-  function dgDatos() { // todo lo que muestra el dashboard, con los filtros actuales
-    const F = dg.f, emp = (x) => !F.emp || x.emp === F.emp, src = (x) => !F.src || x.src === F.src;
-    const todo = dg.regs.filter((x) => emp(x) && src(x)), base = F.prov ? todo.filter((x) => dgPk(x) === F.prov) : todo;
-    const ms = dgMeses(F.per), A = dgAnt(F), enPer = (x) => x.y === F.y && ms.includes(x.m), enAnt = (x) => x.y === A.y && A.ms.includes(x.m);
-    const per = base.filter(enPer), ant = base.filter(enAnt), act = dgSuma(per), sAnt = dgSuma(ant);
-    const fa = per.filter((x) => x.t === 'FA' && !x.dev), pctOk = (k) => (fa.length ? Math.round((fa.filter((x) => x[k]).length / fa.length) * 100) : 0);
-    const conf = fa.filter((x) => x.fis && x.xml && x.lf).length;
-    const porProv = new Map(); todo.filter(enPer).forEach((x) => { const k = dgPk(x); if (!porProv.has(k)) porProv.set(k, []); porProv.get(k).push(x); });
-    const antProv = new Map(); todo.filter(enAnt).forEach((x) => { const k = dgPk(x); if (!antProv.has(k)) antProv.set(k, []); antProv.get(k).push(x); });
-    const provs = [...porProv].map(([k, l]) => { const s = dgSuma(l), a = dgSuma(antProv.get(k) || []); return { k, nom: k.slice(2), s, v: dgVal(s), a: dgVal(a), pct: dgVal(a) ? ((dgVal(s) - dgVal(a)) / Math.abs(dgVal(a))) * 100 : null }; })
-      .filter((p) => p.s.n || p.s.ncN).sort((a, b) => b.v - a.v);
-    const mesV = (y) => { const o = []; for (let m = 1; m <= 12; m += 1) o.push(dgVal(dgSuma(base.filter((x) => x.y === y && x.m === m)))); return o; };
-    return { F, A, base, per, act, sAnt, fa, conf, pct: { fis: pctOk('fis'), xml: pctOk('xml'), lf: pctOk('lf') }, provs, mesAct: mesV(F.y), mesAnt: mesV(F.y - 1) };
-  }
-  const dgPctTxt = (v) => (v === null || !isFinite(v) ? '' : `<em class="${v >= 0 ? '' : 'm'}">${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(1)}%</em>`);
-  const dgAro = (p, col) => `<svg width="44" height="44" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" fill="none" stroke="#ecebe9" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="${Math.max(0, Math.min(100, p)).toFixed(1)} ${(100 - Math.max(0, Math.min(100, p))).toFixed(1)}" stroke-dashoffset="25" pathLength="100" stroke-linecap="round"/></svg>`;
-  function dgArea(D) { // evolución mensual del año (línea) y año anterior (punteada); clic en un mes = filtrar ese mes
-    const W = 520, H = 190, max = Math.max(1, ...D.mesAct, ...D.mesAnt), X = (i) => 14 + i * ((W - 28) / 11), Y = (v) => H - 24 - (Math.max(0, v) / max) * (H - 50);
-    const hasta = D.F.y === +hoy().slice(0, 4) ? +hoy().slice(5, 7) : 12, act = D.mesAct.slice(0, hasta);
-    const linea = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
-    const selM = D.F.per[0] === 'M' ? +D.F.per.slice(1) : 0;
-    let h = `<svg class="dgSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución mensual">` + [0.25, 0.5, 0.75].map((f) => `<line x1="0" x2="${W}" y1="${(H - 24 - f * (H - 50)).toFixed(1)}" y2="${(H - 24 - f * (H - 50)).toFixed(1)}" stroke="#ecebe9"/>`).join('') +
-      '<defs><linearGradient id="dgG1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8710a" stop-opacity=".45"/><stop offset="1" stop-color="#e8710a" stop-opacity="0"/></linearGradient></defs>' +
-      `<path d="${linea(D.mesAnt)}" fill="none" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="6 5"/>` +
-      (act.length ? `<path d="${linea(act)} L${X(act.length - 1).toFixed(1)},${H - 24} L${X(0)},${H - 24}Z" fill="url(#dgG1)"/><path d="${linea(act)}" fill="none" stroke="#e8710a" stroke-width="3"/>` : '');
-    for (let i = 0; i < 12; i += 1) {
-      const sel = selM === i + 1;
-      h += `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="${sel ? '#e8710a' : '#5f6468'}"${sel ? ' font-weight="700"' : ''}>${MESES[i + 1].slice(0, 3).toLowerCase()}</text>`;
-      if (sel && i < act.length) h += `<circle cx="${X(i).toFixed(1)}" cy="${Y(act[i]).toFixed(1)}" r="5" fill="#e8710a"/><text x="${X(i).toFixed(1)}" y="${(Y(act[i]) - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#2b2f33">${dgCorto(act[i])}</text>`;
-      h += `<rect class="dgHit" tabindex="0" data-act="per:M${i + 1}" x="${(X(i) - 20).toFixed(1)}" y="0" width="40" height="${H}" fill="transparent" data-tip="${esc(`<b>${MESES[i + 1]} ${D.F.y}</b><br>S/ ${mil(D.mesAct[i])}<br><span style='color:#5f6468'>${D.F.y - 1}: S/ ${mil(D.mesAnt[i])}</span>`)}"/>`;
-    }
-    return h + '</svg>';
-  }
-  function dgBarrasTop(D) {
-    const top = D.provs.slice(0, 6), max = Math.max(1, ...top.map((p) => p.v)), W = 360, H = 190, ancho = (W - 20) / Math.max(top.length, 1);
-    if (!top.length) return '<p class="dgS">Sin compras en el periodo.</p>';
-    return `<svg class="dgSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Compras por proveedor">` + top.map((p, i) => {
-      const h = Math.max(4, (p.v / max) * (H - 50)), x = 10 + i * ancho + ancho * 0.18, w = ancho * 0.64, y = H - 22 - h;
-      return `<g class="dgHit" tabindex="0" data-act="prov:${esc(p.k)}" data-tip="${esc(`<b>${p.nom}</b><br>S/ ${mil(p.v)} · ${p.s.n} facturas`)}"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${DG_COLS[i]}"${D.F.prov && D.F.prov !== p.k ? ' opacity=".35"' : ''}/>` +
-        `<text x="${(x + w / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2b2f33">${dgCorto(p.v)}</text>` +
-        `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#5f6468">${esc(p.nom.replace(/^(DROGUERIA|DISTRIBUIDORA|REPRESENTACIONES|LABORATORIOS|DROGUERIAS)\s+/, '').split(/\s+/)[0].slice(0, 10))}</text></g>`;
-    }).join('') + '</svg>';
-  }
-  function dgAlertas(D) {
-    const al = [], pend = D.fa.filter((x) => x.pend > 0.05), sinLf = D.fa.filter((x) => !x.lf), dev = D.per.filter((x) => x.t === 'FA' && x.dev), nx = Number($('nXml').textContent) || 0;
-    if (pend.length) al.push(['a1', `⚠ ${pend.length} FACTURA(S) CON NC PENDIENTE`, `S/ ${mil(r2(pend.reduce((s, x) => s + x.pend, 0)))} · ${unicos(pend.map((x) => x.prov)).slice(0, 3).join(', ')}`, 'vPagosObs']);
-    if (sinLf.length) al.push(['a2', `⏳ ${sinLf.length} FACTURA(S) SIN ✓ LOLFAR`, `de ${D.fa.length} del periodo · sube el reporte en Ingreso de facturas`, 'vPagos']);
-    if (nx) al.push(['a3', `✉ ${nx} XML NUEVO(S) POR CORREO`, 'Revísalos en el Lector de XML', 'vXml']);
-    if (dev.length) al.push(['a2', `↩ ${dev.length} DEVOLUCIÓN(ES) TOTAL(ES)`, `S/ ${mil(r2(dev.reduce((s, x) => s + x.v, 0)))} · no suman a la compra neta`, '']);
-    al.push(['a4', `✓ ${D.conf} DE ${D.fa.length} FACTURAS CONFORMES`, 'Con física, XML y Lolfar', '']);
-    return al.map(([c, t, d, ir]) => `<div class="dgAl ${c}"${ir ? ` data-ir="${ir}" role="button" tabindex="0"` : ''}><b>${esc(t)}</b>${esc(d)}</div>`).join('');
-  }
-  function dgChatPintar() {
-    const caja = $('dgMsgs'); if (!caja) return;
-    const extra = (listas.preguntas || []).filter(Boolean), adm = yo && yo.area === 'ADMIN';
-    caja.innerHTML = dgChat.map((m) => `<div class="dgMsg ${m.yo ? 'yo' : 'bot'}">${m.h}</div>`).join('') +
-      `<div class="dgChips">${DG_PREG.map((p) => `<button type="button" class="dgChip" data-q="${esc(p)}">${esc(p)}</button>`).join('')}${extra.map((p) => `<span class="dgChip c"><button type="button" data-q="${esc(p)}">${esc(p)}</button>${adm ? `<button type="button" class="dgQuitar" data-x="${esc(p)}" title="Quitar">×</button>` : ''}</span>`).join('')}${adm ? '<button type="button" class="dgChip m" id="dgMasP">+ Agregar</button>' : ''}</div>`;
-    caja.scrollTop = caja.scrollHeight;
-  }
-  const DG_MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
-  const DG_GEN = new Set(['drogueria', 'droguerias', 'distribuidora', 'distribuidores', 'distribuciones', 'representaciones', 'laboratorios', 'laboratorio', 'peru', 'sac', 'eirl', 'srl', 'internacional', 'corporacion', 'productos', 'farmaceutica', 'pharma', 'farma', 'medic', 'group']);
-  function dgEntender(txt) { // texto libre → filtros e intención (sin inteligencia artificial: proveedores, meses y palabras clave)
-    const t = dgNorm(txt), F = { ...dg.f }, tags = [], hoyY = +hoy().slice(0, 4), hoyM = +hoy().slice(5, 7);
-    let prov = null;
-    unicos(dg.regs.map(dgPk)).forEach((pk) => {
-      const pal = dgNorm(pk.slice(2)).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !DG_GEN.has(w)), hit = pal.filter((w) => new RegExp(`\\b${w}`).test(t)).length;
-      if (hit && (!prov || hit > prov.h || (hit === prov.h && dg.regs.filter((x) => dgPk(x) === pk).length > prov.n))) prov = { pk, h: hit, n: dg.regs.filter((x) => dgPk(x) === pk).length };
-    });
-    if (prov) { F.prov = prov.pk; F.src = ''; tags.push('Proveedor: ' + prov.pk.slice(2)); }
-    else if (/\b(todos|general|todas|quitar filtro|sin filtro)\b/.test(t)) { F.prov = ''; tags.push('Todos los proveedores'); }
-    const ym = t.match(/\b(20\d\d)\b/); if (ym) F.y = +ym[1];
-    let mi = DG_MESN.findIndex((m) => t.includes(m) || (m === 'setiembre' && t.includes('septiembre')));
-    if (/mes pasado|mes anterior/.test(t)) { mi = hoyM === 1 ? 11 : hoyM - 2; if (!ym) F.y = hoyM === 1 ? hoyY - 1 : hoyY; }
-    else if (/este mes|mes actual/.test(t)) { mi = hoyM - 1; if (!ym) F.y = hoyY; }
-    const tq = t.match(/\b(?:trimestre\s*|t)([1-4])\b/);
-    if (mi >= 0) { F.per = 'M' + (mi + 1); if (!ym && !/mes pasado|mes anterior|este mes/.test(t)) F.y = (mi + 1) > hoyM ? hoyY - 1 : hoyY; tags.push(`Mes: ${DG_MESN[mi]} ${F.y}`); }
-    else if (tq) { F.per = 'T' + tq[1]; tags.push(`Trimestre ${tq[1]} ${F.y}`); }
-    else if (/\b(ano|anual|este ano|del ano)\b/.test(t)) { F.per = 'A'; if (!ym && /este ano/.test(t)) F.y = hoyY; tags.push(`Año ${F.y}`); }
-    else if (ym) tags.push(`Año ${F.y}`);
-    if (/distribuidor|letras/.test(t)) { F.src = 'L'; if (F.prov && F.prov[0] !== 'L') F.prov = ''; tags.push('Distribuidores'); } else if (/cuotas|grupos/.test(t)) { F.src = 'C'; if (F.prov && F.prov[0] !== 'C') F.prov = ''; tags.push('Proveedores en cuotas'); }
-    const quiere = /pendiente|falta.*nc|nc.*falta|sin nc/.test(t) ? 'pend' : /subieron|subio|aument|crec/.test(t) ? 'sube' : /bajaron|bajo|dismin/.test(t) ? 'baja' : /lolfar/.test(t) ? 'lf' : /\bxml\b/.test(t) ? 'xml' : /fisica/.test(t) ? 'fis' : /devoluc/.test(t) ? 'dev' : /\b(top|mayores|mas compr|principales|ranking)\b/.test(t) ? 'top' : /\bnc\b|notas? de credito/.test(t) ? 'nc' : 'compras';
-    const nombres = { pend: 'NC pendientes', sube: 'Los que más subieron', baja: 'Los que más bajaron', lf: 'Sin Lolfar', xml: 'Sin XML', fis: 'Sin revisión física', dev: 'Devoluciones totales', top: 'Ranking', nc: 'Notas de crédito', compras: 'Compras' };
-    tags.push('Reporte: ' + nombres[quiere]);
-    const entendio = !!(prov || mi >= 0 || tq || ym || quiere !== 'compras' || /compr|todos|general|distribuidor|cuotas|ano/.test(t));
-    return { F, tags, quiere, entendio };
-  }
-  function dgResponder(txt) {
-    const q = String(txt || '').trim(); if (!q) return;
-    dgChat.push({ yo: true, h: esc(q) });
-    if (!dg.regs) { dgChat.push({ yo: false, h: 'Espera un momento, aún estoy cargando las compras.' }); return dgChatPintar(); }
-    const E = dgEntender(q);
-    if (!E.entendio) { dgChat.push({ yo: false, h: 'No te entendí. Prueba con un proveedor, un mes o una de estas: <i>compras de dimexa en setiembre</i>, <i>NC pendientes</i>, <i>proveedores que más subieron</i>.' }); return dgChatPintar(); }
-    dg.f = E.F; dgVerTodos = false;
-    const D = dgDatos(), per = dgPerTxt(D.F.per, D.F.y).toLowerCase(), quien = D.F.prov ? D.F.prov.slice(2) : 'todos los proveedores', lst = (a) => `<ul>${a.join('')}</ul>`;
-    let r = `Entendí:<br>${E.tags.map((x) => `<span class="dgTag">${esc(x)}</span>`).join('')}<br>`;
-    const fa = D.fa;
-    if (E.quiere === 'pend') { const l = fa.filter((x) => x.pend > 0.05).sort((a, b) => b.pend - a.pend); r += l.length ? `${l.length} factura(s) con NC pendiente por <b>S/ ${mil(r2(l.reduce((s, x) => s + x.pend, 0)))}</b>:` + lst(l.slice(0, 6).map((x) => `<li>${esc(x.doc)} · ${esc(x.prov)} · S/ ${mil(x.pend)}</li>`)) + 'El detalle está en <a href="#" data-ir="vPagosObs">Observaciones</a>.' : 'No hay NC pendientes en ese periodo. ✓'; }
-    else if (E.quiere === 'sube' || E.quiere === 'baja') { const l = D.provs.filter((p) => p.pct !== null).sort((a, b) => (E.quiere === 'sube' ? b.pct - a.pct : a.pct - b.pct)).slice(0, 5); r += l.length ? `Comparado con ${esc(D.A.txt)}:` + lst(l.map((p) => `<li>${esc(p.nom)} · ${p.pct >= 0 ? '▲' : '▼'} ${Math.abs(p.pct).toFixed(1)}% · S/ ${mil(p.v)}</li>`)) : 'No hay datos del periodo anterior para comparar.'; }
-    else if (E.quiere === 'lf' || E.quiere === 'xml' || E.quiere === 'fis') { const k = E.quiere, l = fa.filter((x) => !x[k]); r += `${l.length} de ${fa.length} factura(s) sin ${k === 'lf' ? '✓ Lolfar' : k === 'xml' ? '✓ XML' : 'revisión física'}` + (l.length ? ':' + lst(l.slice(0, 6).map((x) => `<li>${esc(x.doc)} · ${esc(x.prov)} · S/ ${mil(x.v)}</li>`)) : '. ✓'); }
-    else if (E.quiere === 'dev') { const l = D.per.filter((x) => x.t === 'FA' && x.dev); r += l.length ? `${l.length} devolución(es) total(es) por S/ ${mil(r2(l.reduce((s, x) => s + x.v, 0)))}:` + lst(l.slice(0, 6).map((x) => `<li>${esc(x.doc)} · ${esc(x.prov)}</li>`)) : 'No hay devoluciones totales en ese periodo.'; }
-    else if (E.quiere === 'top') r += 'Los que más se compraron:' + lst(D.provs.slice(0, 5).map((p, i) => `<li>${i + 1}. ${esc(p.nom)} · S/ ${mil(p.v)}</li>`));
-    else r += `${esc(quien)} · ${esc(per)}: compras <b>S/ ${mil(D.act.comprasT)}</b> (${D.act.n} facturas), compra neta <b>S/ ${mil(D.act.neta)}</b>, NC S/ ${mil(D.act.ncN)}` + (dgVal(D.sAnt) ? ` · ${dgVal(D.act) >= dgVal(D.sAnt) ? '▲' : '▼'} ${Math.abs(((dgVal(D.act) - dgVal(D.sAnt)) / Math.abs(dgVal(D.sAnt))) * 100).toFixed(1)}% vs ${esc(D.A.txt)}` : '') + '.';
-    dgChat.push({ yo: false, h: r + '<br><span class="dgS">El dashboard ya está filtrado →</span>' });
-    if (dgChat.length > 40) dgChat = dgChat.slice(-40);
-    dgPintar();
-  }
-  function dgSugerir() { // mientras escribes: proveedores, meses y palabras clave que empiezan igual
-    const inp = $('dgIn'), caja = $('dgAc'); if (!inp || !caja) return;
-    const ult = dgNorm(inp.value).split(/\s+/).pop() || '';
-    if (ult.length < 2 || !dg.regs) { caja.innerHTML = ''; return; }
-    const provs = unicos(dg.regs.map((x) => x.prov)).filter((p) => dgNorm(p).split(/[^a-z0-9]+/).some((w) => w.startsWith(ult))).slice(0, 3).map((p) => ['🏷', p, 'proveedor']);
-    const meses = DG_MESN.filter((m) => m.startsWith(ult)).slice(0, 2).map((m) => ['📅', m, 'mes']);
-    const pal = ['compras', 'nc pendientes', 'lolfar', 'xml', 'devoluciones', 'distribuidores', 'cuotas', 'subieron', 'top'].filter((w) => w.startsWith(ult) && w !== ult).slice(0, 2).map((w) => ['📄', w, 'reporte']);
-    const l = provs.concat(meses, pal).slice(0, 5);
-    caja.innerHTML = l.map(([i, v, t]) => `<button type="button" class="dgAcI" data-v="${esc(v)}">${i} ${esc(v)} <span>· ${t}</span></button>`).join('');
-  }
-  function dgPintar() {
-    const caja = $('dgCont');
-    $('vDash').classList.add('dgo');
-    if (!dg.regs) {
-      if (dg.cargando) return;
-      dg.cargando = true; caja.innerHTML = '<p class="dgS" style="padding:20px">Cargando las compras de todas las empresas…</p>';
-      dgCargar().then(() => { dgPintar(); }, (e) => { dg.cargando = false; caja.innerHTML = `<div class="msg err">${esc(errorTexto(e))}</div>`; });
-      return;
-    }
-    const fa0 = dg.regs.filter((x) => x.t === 'FA');
-    if (!fa0.length) { $('dgFiltros').innerHTML = ''; caja.innerHTML = (dg.avisos.length ? `<div class="msg err">${dg.avisos.map(esc).join(' ')}</div>` : '') + '<p class="dgS" style="padding:20px">Aún no hay compras registradas.</p>'; return; }
-    const anios = unicos(fa0.map((x) => x.y)).filter((a) => a >= 2015 && a <= +hoy().slice(0, 4) + 1).sort((a, b) => b - a);
-    if (!dg.f) { const ult = fa0.filter((x) => x.f <= hoy()).sort((a, b) => String(b.f).localeCompare(String(a.f)))[0] || fa0[0]; dg.f = { emp: '', y: ult.y, per: 'M' + ult.m, src: '', modo: 'neto', prov: '' }; }
-    const F = dg.f, op = (v, t, sel) => `<option value="${esc(v)}"${String(sel) === String(v) ? ' selected' : ''}>${esc(t)}</option>`;
-    if (!anios.includes(F.y)) anios.unshift(F.y);
-    const provsAll = unicos(dg.regs.filter((x) => (!F.emp || x.emp === F.emp) && (!F.src || x.src === F.src)).map(dgPk)).sort((a, b) => a.slice(2).localeCompare(b.slice(2)));
-    $('dgFiltros').innerHTML = `<div class="dgTit">${F.prov ? `<div class="dgProvG">${esc(F.prov.slice(2))}</div>` : ''}<h2>Dashboard de compras · ${esc(dgPerTxt(F.per, F.y))}</h2><small>${F.emp ? esc(CP_EMP.find((e) => e.k === F.emp).nombre) : 'Todas las empresas'} · ${F.src === 'L' ? 'Distribuidores' : F.src === 'C' ? 'Proveedores en cuotas' : 'Distribuidores y proveedores en cuotas'} · ${F.modo === 'neto' ? 'Compra neta' : 'Compras totales'}</small></div>` +
-      `<select id="dgEmp" aria-label="Empresa">${op('', 'Todas las empresas', F.emp)}${CP_EMP.map((e) => op(e.k, e.nombre, F.emp)).join('')}</select>` +
-      `<select id="dgAnio" aria-label="Año">${anios.map((a) => op(a, a, F.y)).join('')}</select>` +
-      `<select id="dgPer" aria-label="Periodo">${op('A', 'Todo el año', F.per)}${[1, 2, 3, 4].map((q) => op('T' + q, `Trimestre ${q}`, F.per)).join('')}${MESES.slice(1).map((n, i) => op('M' + (i + 1), n, F.per)).join('')}</select>` +
-      `<select id="dgProv" aria-label="Proveedor">${op('', 'Todos los proveedores', F.prov)}${provsAll.map((k) => op(k, k.slice(2), F.prov)).join('')}</select>` +
-      `<select id="dgSrc" aria-label="Tipo de proveedor">${op('', 'Distribuidores y cuotas', F.src)}${op('L', 'Solo distribuidores', F.src)}${op('C', 'Solo proveedores en cuotas', F.src)}</select>` +
-      `<select id="dgModo" aria-label="Monto">${op('neto', 'Compra neta', F.modo)}${op('total', 'Compras totales', F.modo)}</select>` +
-      `<button id="dgAsisB" class="dgBtn2">${dgAsis ? 'Ocultar asistente' : '✦ Asistente'}</button><button id="dgExp" class="dgBtn">Exportar a Excel</button>`;
-    const D = dgDatos(), act = D.act, varA = (a, b) => (b ? ((a - b) / Math.abs(b)) * 100 : null), antT = D.A.txt;
-    const k = (aro, t, v, sub) => `<div class="dgK">${aro || ''}<div><small>${t}</small><b>${v}</b>${sub}</div></div>`;
-    const ncPct = act.comprasN ? (Math.abs(act.ncN) / act.comprasN) * 100 : 0, confPct = D.fa.length ? (D.conf / D.fa.length) * 100 : 0;
-    const filas = dgVerTodos ? D.provs : D.provs.slice(0, 10), otros = r2(D.provs.slice(4).reduce((s, p) => s + p.v, 0)), tot = D.provs.reduce((s, p) => s + p.v, 0) || 1;
-    const html = (dg.avisos.length ? `<div class="msg err">${dg.avisos.map(esc).join(' ')}</div>` : '') +
-      `<div class="dgWrap${dgAsis ? '' : ' sinAsis'}"><div class="dgIzq">` +
-      '<div class="dgKp">' +
-        k(dgAro(Math.min(100, act.comprasT && dgVal(D.sAnt) ? (act.comprasT / Math.max(act.comprasT, D.sAnt.comprasT)) * 100 : 100), '#e8710a'), 'Compras totales', `S/ ${dgCorto(act.comprasT)}`, dgPctTxt(varA(act.comprasT, D.sAnt.comprasT)) + `<span class="dgS"> vs ${esc(antT)}</span>`) +
-        k(dgAro(act.comprasT ? (act.neta / act.comprasT) * 100 : 0, '#3a3f45'), 'Compra neta', `S/ ${dgCorto(act.neta)}`, dgPctTxt(varA(act.neta, D.sAnt.neta)) + `<span class="dgS"> ${act.comprasT ? ((act.neta / act.comprasT) * 100).toFixed(0) : 0}% de lo facturado</span>`) +
-        k(dgAro(ncPct * 5, '#c42b1c'), 'Notas de crédito', `S/ ${dgCorto(Math.abs(act.ncN))}`, `<em class="m">${ncPct.toFixed(1)}% de compras</em>`) +
-        k('', 'NC pendiente', `S/ ${dgCorto(act.pend)}`, `<span class="dgS">observado S/ ${dgCorto(act.obs)}</span>`) +
-        k('', 'Proveedores', String(D.provs.filter((p) => p.s.n).length), `<span class="dgS">factura promedio S/ ${dgCorto(act.n ? act.comprasT / act.n : 0)}</span>`) +
-      '</div><div class="dgR3">' +
-        `<div class="dgCard"><h3>Evolución mensual ${D.F.y}</h3><div class="dgS">${F.modo === 'neto' ? 'Compra neta' : 'Compras totales'} por mes · punteada = ${D.F.y - 1} · clic en un mes para filtrar</div>${dgArea(D)}</div>` +
-        `<div class="dgCard"><h3>Compras por proveedor (top 6)</h3><div class="dgS">${esc(dgPerTxt(F.per, F.y))} · clic para filtrar</div>${dgBarrasTop(D)}</div>` +
-        `<div class="dgCard"><h3>Participación</h3><div class="dgS">% del total del periodo</div><table class="dgT dgPart">${D.provs.slice(0, 4).map((p, i) => `<tr class="dgHit" data-act="prov:${esc(p.k)}"><td><span style="color:${DG_COLS[i]}">●</span> ${esc(p.nom)}</td><td class="n">${((p.v / tot) * 100).toFixed(1)}%</td></tr>`).join('')}${D.provs.length > 4 ? `<tr><td><span style="color:#9aa0a6">●</span> Otros ${D.provs.length - 4}</td><td class="n">${((otros / tot) * 100).toFixed(1)}%</td></tr>` : ''}</table>` +
-          `<h3 style="margin-top:12px">Validación de facturas</h3><div class="dgS">Del periodo</div>${[['Física', D.pct.fis, '#3a3f45'], ['XML', D.pct.xml, '#f39a3d'], ['Lolfar', D.pct.lf, '#e8710a']].map(([t, p, c]) => `<div class="dgBarT">${t} ${p}%</div><div class="dgBar"><i style="width:${p}%;background:${c}"></i></div>`).join('')}</div>` +
-      '</div><div class="dgR2">' +
-        `<div class="dgCard"><h3>Proveedores del periodo</h3><div class="dgS">Ordenado por ${F.modo === 'neto' ? 'compra neta' : 'compras'} · clic para filtrar</div><div class="dgTabla"><table class="dgT"><tr><th>Proveedor</th><th>Tipo</th><th class="n">Facturas</th><th class="n">${F.modo === 'neto' ? 'Compra neta' : 'Compras'}</th><th class="n">NC</th><th class="n">Vs ${esc(antT)}</th></tr>` +
-          filas.map((p) => `<tr class="dgHit${F.prov === p.k ? ' sel' : ''}" data-act="prov:${esc(p.k)}"><td class="or">${esc(p.nom)}</td><td>${esc(dgTipoProv(p.k))}</td><td class="n">${p.s.n}</td><td class="n">${mil(p.v)}</td><td class="n">${p.s.ncN ? mil(p.s.ncN) : '—'}</td><td class="n">${p.pct === null ? '—' : `<span class="${p.pct >= 0 ? 'vd' : 'rj'}">${p.pct >= 0 ? '▲' : '▼'} ${Math.abs(p.pct).toFixed(1)}%</span>`}</td></tr>`).join('') + '</table></div>' +
-          (D.provs.length > 10 ? `<button class="dgBtn2" id="dgTodos" style="margin-top:8px">${dgVerTodos ? 'Ver solo los 10 primeros' : `Ver los ${D.provs.length}`}</button>` : '') + '</div>' +
-        `<div class="dgCard"><h3>Alertas</h3><div class="dgS">Lo que necesita atención</div>${dgAlertas(D)}</div>` +
-      '</div></div>' +
-      (dgAsis ? '<div class="dgChat"><h3><i>✦</i>Asistente<button type="button" id="dgCerrarA" class="dgX" title="Ocultar">›</button></h3><div class="dgMsgs" id="dgMsgs"></div><div id="dgAc" class="dgAc"></div><form id="dgF" class="dgIn"><input id="dgIn" autocomplete="off" placeholder="Ej.: compras de dimexa en setiembre"><button type="submit" aria-label="Enviar">➤</button></form></div>' : '') +
-      '</div>' +
-      `<div class="dgPie">${esc(dgPerTxt(F.per, F.y))} · <b>Compras S/ ${mil(act.comprasT)}</b> · NC <b>S/ ${mil(act.ncN)}</b> · Compra neta <b>S/ ${mil(act.neta)}</b> · Proveedores <b>${D.provs.filter((p) => p.s.n).length}</b>${F.prov ? ` · <button class="dgBtn2" data-act="prov:${esc(F.prov)}">✕ Quitar filtro ${esc(F.prov.slice(2))}</button>` : ''}<span class="dgOk${D.fa.length && D.conf === D.fa.length ? '' : ' no'}">● ${D.fa.length && D.conf === D.fa.length ? 'Todo conforme' : `${D.fa.length - D.conf} factura(s) por validar`}</span></div>`;
-    const enfoque = document.activeElement && document.activeElement.id === 'dgIn';
-    caja.innerHTML = html;
-    dg.vista = D;
-    dgChatPintar();
-    if (enfoque && $('dgIn')) $('dgIn').focus();
-  }
-  $('dgCont').addEventListener('submit', (e) => { if (e.target.id !== 'dgF') return; e.preventDefault(); const v = $('dgIn').value; $('dgIn').value = ''; $('dgAc').innerHTML = ''; dgResponder(v); setTimeout(() => $('dgIn') && $('dgIn').focus(), 0); });
-  $('dgCont').addEventListener('input', (e) => { if (e.target.id === 'dgIn') dgSugerir(); });
-  $('dgCont').addEventListener('click', async (e) => {
-    const t = e.target;
-    const q = t.closest('[data-q]'); if (q) { dgResponder(q.dataset.q); return; }
-    const ac = t.closest('.dgAcI'); if (ac) { const i = $('dgIn'), p = i.value.split(/\s+/); p.pop(); p.push(ac.dataset.v); i.value = p.join(' ') + ' '; $('dgAc').innerHTML = ''; i.focus(); return; }
-    const ir = t.closest('[data-ir]'); if (ir) { e.preventDefault(); ver(ir.dataset.ir); return; }
-    if (t.id === 'dgCerrarA') { dgAsis = false; try { localStorage.setItem('dgAsis', '0'); } catch (err) { /* nada */ } return dgPintar(); }
-    if (t.id === 'dgTodos') { dgVerTodos = !dgVerTodos; return dgPintar(); }
-    if (t.id === 'dgMasP' || t.classList.contains('dgQuitar')) {
-      const actual = (listas.preguntas || []).filter(Boolean);
-      let nuevas = actual;
-      if (t.id === 'dgMasP') { const p = prompt('Pregunta rápida para todos (por ejemplo: "compras de dimexa este año"):'); if (!p || !p.trim()) return; nuevas = unicos(actual.concat([p.trim().slice(0, 80)])); }
-      else nuevas = actual.filter((x) => x !== t.dataset.x);
-      try { await setDoc(doc(db, 'config', 'listas'), { preguntas: nuevas }, { merge: true }); listas.preguntas = nuevas; dgChatPintar(); } catch (err) { alert(errorTexto(err)); }
-    }
-  });
-  $('dgFiltros').addEventListener('click', (e) => {
-    if (e.target.id === 'dgAsisB') { dgAsis = !dgAsis; try { localStorage.setItem('dgAsis', dgAsis ? '1' : '0'); } catch (err) { /* nada */ } dgPintar(); }
-    if (e.target.id === 'dgExp' && dg.vista) exportar(`dashboard-${dg.f.y}-${dg.f.per}`, [['Proveedor', 'nom'], ['Tipo', (p) => dgTipoProv(p.k)], ['Facturas', (p) => p.s.n], ['Compras totales', (p) => p.s.comprasT], ['Devoluciones totales', (p) => p.s.mDev], ['Notas de crédito', (p) => p.s.ncN], ['Compra neta', (p) => p.s.neta], [`Periodo anterior (${dg.vista.A.txt})`, 'a'], ['Variación %', (p) => (p.pct === null ? '' : r2(p.pct))], ['NC pendiente', (p) => p.s.pend]], dg.vista.provs);
-  });
-  $('dgFiltros').addEventListener('change', (e) => {
-    const t = e.target, F = dg.f; if (!F) return;
-    if (t.id === 'dgEmp') F.emp = t.value; else if (t.id === 'dgAnio') F.y = +t.value; else if (t.id === 'dgPer') F.per = t.value; else if (t.id === 'dgSrc') { F.src = t.value; if (F.prov && F.src && F.prov[0] !== F.src) F.prov = ''; } else if (t.id === 'dgModo') F.modo = t.value; else if (t.id === 'dgProv') F.prov = t.value;
-    dgPintar();
-  });
-  $('dgFiltros').addEventListener('click', (e) => { if (e.target.id === 'dgAct') { dg.regs = null; dgPintar(); } });
-  function dgAccion(a) {
-    const F = dg.f, i = a.indexOf(':'), tipo = a.slice(0, i), v = a.slice(i + 1);
-    if (tipo === 'per') F.per = F.per === v ? 'A' : v;
-    else if (tipo === 'prov') F.prov = F.prov === v ? '' : v;
-    else if (tipo === 'emp') F.emp = v;
-    dgOcultarTip(); dgPintar();
-  }
-  const dgOcultarTip = () => { $('dgTip').style.display = 'none'; };
-  $('dgCont').addEventListener('click', (e) => {
-    if (e.target.id === 'dgXls') return descargarHoja(`Compras por proveedor y trimestre ${dg.f.y}`, [['TIPO', 'PROVEEDOR', 'T1', 'T2', 'T3', 'T4', 'TOTAL ' + dg.f.y]].concat(dg.cuadro), [26, 44, 14, 14, 14, 14, 16]);
-    const t = e.target.closest('[data-act]'); if (t) dgAccion(t.dataset.act);
-  });
-  $('dgCont').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('dgHit')) { e.preventDefault(); dgAccion(e.target.dataset.act); } });
-  $('dgCont').addEventListener('mousemove', (e) => {
-    const t = e.target.closest('[data-tip]'), tip = $('dgTip');
-    if (!t) { tip.style.display = 'none'; return; }
-    if (tip.dataset.de !== t.dataset.tip) { tip.innerHTML = t.dataset.tip; tip.dataset.de = t.dataset.tip; }
-    tip.style.display = 'block';
-    const w = tip.offsetWidth, al = tip.offsetHeight;
-    tip.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, e.clientX + 14)) + 'px';
-    tip.style.top = Math.max(6, (e.clientY + al + 18 > window.innerHeight ? e.clientY - al - 12 : e.clientY + 14)) + 'px';
-  });
-  $('dgCont').addEventListener('mouseleave', dgOcultarTip);
-
   /* =====================  H. TIPO DE DEVOLUCIÓN, REPORTE LOLFAR EN PAGOS Y SEGUIMIENTO DE ENTREGAS  ===================== */
   /* ---------- Motivos agrupados: A. devolución inmediata · B. devolución programada ---------- */
   // Líneas que no son productos: el encabezado del Excel que se coló al importar (empresa, RUC, nombre del distribuidor)
@@ -9143,512 +8702,9 @@
     }
   });
 
-  /* =====================  I. COTIZACIONES A PROVEEDORES  =====================
-     Compras sube la solicitud (el Excel de Lolfar), se genera un enlace y el proveedor responde en la web con su código.
-     Aquí se comparan precios, Gerencia aprueba u observa, y lo aprobado queda como pedido para marcar su llegada.
-     cot/{id}     → lo interno (decisión, notas internas, cantidades aprobadas, recepción)
-     cotPub/{id-código} → lo que ve y llena el proveedor (se lee sin iniciar sesión, solo sabiendo enlace + código) */
-  const CT_NA = ['Agotado en distribuidor', 'Agotado en laboratorio', 'Descontinuado'];
-  const CT_COND = ['Plazo de respuesta: la cotización debe ser respondida como máximo un (1) día después de recibida.',
-    'Plazo de entrega: una vez aprobada la orden, la mercadería debe llegar a nuestros almacenes en un máximo de cinco (5) días.',
-    'Productos no atendidos: si no cuenta con algún ítem, indique el motivo (agotado en distribuidor, agotado en laboratorio o descontinuado).',
-    'Precios con IGV: coloque el precio final con el IGV ya prorrateado.',
-    'Fechas de vencimiento: informe si hay productos con caducidad menor a 1 año.',
-    'Escalas y promociones: detalle si aplican mejores escalas de precio por volumen o alguna promoción vigente.',
-    'Facturación: no facturar bajo ninguna circunstancia antes de recibir la conformidad formal y por escrito.',
-    'Protocolos obligatorios: adjuntar los protocolos de análisis; producto sin protocolo no será recibido en el almacén.'];
-  let ct = { lista: [], pub: new Map(), cfg: { provs: [], seq: 0 }, sel: '', vista: 'lista', nueva: null, fEst: '', fTxt: '', pEst: 'PEN', pProv: '', pTxt: '', listo: false };
-  const ctAzar = (n, abc) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => abc[b % abc.length]).join('');
+  /* Fecha y hora actuales (ISO) y su formato corto dd/mm hh:mm */
   const ctAhora = () => new Date().toISOString();
   const ctHora = (iso) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-  const ctMas = (iso, n) => { const d = new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + n, 12); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const ctCant = (q) => { const m = String(q ?? '').replace(/\s/g, '').match(/^(\d+(?:\.\d+)?)(?:\+(\d+(?:\.\d+)?))?$/); return m ? { q: +m[1], b: +(m[2] || 0) } : { q: 0, b: 0 }; };
-  const ctNum = (v) => { if (v === '' || v === null || v === undefined) return null; const n = typeof v === 'number' ? v : montoNum(v); return n === null || isNaN(n) ? null : n; };
-  const ctLink = (c) => `${location.origin}${location.pathname}?cot=${c.id}`;
-  const ctPubDe = (c) => ct.pub.get(c.pub) || { resp: {}, chat: [] };
-  const ctProvNom = (s) => String(s || '').replace(/ /g, ' ').replace(/\s*RUC\s*:?\s*\d{11}.*$/i, '').replace(/\s+-\s*$/, '').trim().toUpperCase();
-  function ctEstado(c) { // estado que se muestra, mezclando lo interno con lo que respondió el proveedor
-    if (c.estado === 'APROBADA') { const t = ctRecTot(c); return t.pend === 0 ? 'RECIBIDA' : (t.lleg > 0 ? 'LLEGADA PARCIAL' : 'APROBADA · POR LLEGAR'); }
-    const p = ctPubDe(c);
-    if (c.estado === 'OBSERVADA') return p.enviado ? 'CORREGIDA · POR REVISAR' : 'OBSERVADA';
-    if (c.estado === 'RECHAZADA') return c.estado;
-    if (p.enviado) return 'RESPONDIDA';
-    if (Object.keys(p.resp || {}).length) return 'EN PROCESO';
-    return c.vence && c.vence < hoy() ? 'SIN RESPUESTA · VENCIDA' : 'ENVIADA';
-  }
-  const ctClase = (e) => (/RECIBIDA|APROBADA/.test(e) ? 'e2' : (/RECHAZ|VENCIDA/.test(e) ? 'alerta' : (/RESPONDIDA|PARCIAL|CORREGIDA/.test(e) ? 'e3' : (/OBSERV/.test(e) ? 'e0' : ''))));
-  function ctRecTot(c) { let pend = 0, lleg = 0; (c.apro || []).forEach((a) => { const r = (c.rec || {})[a.c] || {}, tot = a.q + a.b, ll = Number(r.ll) || 0; lleg += ll; if (r.ll === undefined || r.ll === '' || r.ll === null || ll < tot) pend += 1; }); return { pend, lleg }; }
-  function ctUltPrecio(cod, antesDe) { // último precio aprobado de ese producto en otra cotización
-    let m = null;
-    ct.lista.forEach((c) => { if (c.id === antesDe.id || c.estado !== 'APROBADA') return; const a = (c.apro || []).find((x) => x.c === cod); if (a && a.p !== null && (!m || String(c.dec.f) > String(m.f))) m = { p: a.p, f: c.dec.f, cod: c.cod }; });
-    return m;
-  }
-  function ctIniciar() {
-    ct.lista = []; ct.pub = new Map(); ct.sel = ''; ct.listo = false;
-    if (!puede('verCot')) return;
-    const err = (e) => { if ($('ctCont')) $('ctCont').innerHTML = `<div class="msg err">${esc(errorTexto(e))}</div>`; };
-    bajas.push(onSnapshot(doc(db, 'config', 'cot'), (s) => { const d = s.exists() ? s.data() : {}; ct.cfg = { provs: d.provs || [], seq: Number(d.seq) || 0 }; ctLuego(); }, err));
-    bajas.push(onSnapshot(collection(db, 'cot'), (s) => { ct.lista = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.creado).localeCompare(String(a.creado))); ct.listo = true; ctLuego(); }, err));
-    bajas.push(onSnapshot(collection(db, 'cotPub'), (s) => { ct.pub = new Map(s.docs.map((d) => [d.id, d.data()])); ctLuego(); }, err));
-  }
-  // Los repintados van con una pequeña espera y nunca en medio de un clic ni mientras se escribe: así no se pierde el clic ni lo escrito
-  let ctT = null, ctAbajo = false;
-  document.addEventListener('pointerdown', () => { ctAbajo = true; }, true);
-  document.addEventListener('pointerup', () => { ctAbajo = false; }, true);
-  function ctLuego() {
-    clearTimeout(ctT);
-    ctT = setTimeout(() => {
-      if (vista !== 'vCot' || MODO_PROV) return;
-      if (ctAbajo) return ctLuego();
-      if (ctTyping()) return;
-      if (ct.vista === 'ped' && $('cpgCuerpo')) ctPedCuerpo(); else ctPintar(true);
-    }, 160);
-  }
-  const ctTyping = () => { const a = document.activeElement; return a && $('ctCont').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'file'; };
-  function ctPintar(forzar) {
-    document.querySelectorAll('#ctSub button').forEach((b) => b.classList.toggle('act', b.dataset.tv === ct.vista));
-    if (!forzar && ctTyping()) return; // no borrar lo que se está escribiendo
-    if (ct.vista === 'ped') return ctPintarPed();
-    if (ct.vista === 'prov') return ctPintarProv();
-    const c = ct.sel && ct.lista.find((x) => x.id === ct.sel);
-    if (c) return ctPintarDet(c);
-    ct.sel = '';
-    const t = ct.fTxt.trim().toLowerCase(), lista = ct.lista.filter((x) => (!ct.fEst || ctEstado(x).startsWith(ct.fEst)) && (!t || [x.cod, x.lab, x.prov, x.n].join(' ').toLowerCase().includes(t)));
-    const cuenta = (re) => ct.lista.filter((x) => re.test(ctEstado(x))).length;
-    $('ctCont').innerHTML = '<div class="herr">' + (puede('cot') ? '<button class="pri" id="ctNueva">+ Nueva cotización (subir Excel de la solicitud)</button>' : '') +
-      `<select id="ctFEst" style="width:auto"><option value="">Todos los estados</option>${['ENVIADA', 'EN PROCESO', 'SIN RESPUESTA', 'RESPONDIDA', 'OBSERVADA', 'CORREGIDA', 'APROBADA', 'LLEGADA PARCIAL', 'RECIBIDA', 'RECHAZADA'].map((e) => `<option${e === ct.fEst ? ' selected' : ''}>${e}</option>`).join('')}</select>` +
-      `<input id="ctFTxt" placeholder="Buscar código, laboratorio, proveedor…" value="${esc(ct.fTxt)}" style="flex:1;min-width:200px"></div><div id="ctMsg"></div>` +
-      '<div class="kpis">' + [['Esperando respuesta', cuenta(/^ENVIADA|EN PROCESO/)], ['Vencidas sin respuesta', cuenta(/VENCIDA/)], ['Respondidas por revisar', cuenta(/^RESPONDIDA|^CORREGIDA/)], ['Observadas, esperando al proveedor', cuenta(/^OBSERVADA/)], ['Aprobadas por llegar', cuenta(/POR LLEGAR|PARCIAL/)]].map(([a, b]) => `<div class="kpi"><b>${a}</b><strong>${b}</strong></div>`).join('') + '</div>' +
-      '<div class="tabla"><table><thead><tr><th>N°</th><th>Código</th><th>Laboratorio</th><th>Proveedor</th><th>Fecha</th><th>Vence</th><th class="num">Productos</th><th class="num">Respondidos</th><th>Estado</th><th>Creó</th></tr></thead><tbody>' +
-      (lista.map((x) => { const p = ctPubDe(x), e = ctEstado(x); return `<tr class="ctFila" data-id="${esc(x.id)}" style="cursor:pointer"><td>${esc(x.n)}</td><td><b>${esc(x.cod)}</b></td><td>${esc(x.lab)}</td><td>${esc(x.prov)}</td><td>${esc(dia(x.fecha))}</td><td>${esc(dia(x.vence))}</td><td class="num">${(x.items || []).length}</td><td class="num">${Object.values(p.resp || {}).filter((r) => r.pf !== undefined && r.pf !== '' && r.pf !== null || r.na).length}</td><td><span class="est ${ctClase(e)}">${esc(e)}</span></td><td class="quien">${esc(x.por || '')}</td></tr>`; }).join('') ||
-        `<tr><td colspan="10" class="vacio">${ct.listo ? 'Aún no hay cotizaciones. Usa "+ Nueva cotización" y sube el Excel de la solicitud.' : 'Cargando…'}</td></tr>`) + '</tbody></table></div>';
-  }
-
-  /* ---------- Nueva cotización: leer el Excel "SOLICITUD DE COTIZACIÓN" ---------- */
-  function ctLeerHoja(lib) {
-    const X = window.XLSX, nom = lib.SheetNames.find((n) => /^OC$/i.test(n)) || lib.SheetNames[0], ws = lib.Sheets[nom];
-    const tabla = X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: true }), r0 = ws['!ref'] ? X.utils.decode_range(ws['!ref']).s.r : 0, ocultas = ws['!rows'] || [];
-    const out = { n: '', para: '', fecha: '', lab: '', items: [], hayOcultas: false };
-    const junto = (r, i) => (r || []).slice(i + 1).find((x) => x !== '' && x !== null && x !== undefined);
-    let cab = -1, col = {};
-    tabla.forEach((r, i) => {
-      if (cab >= 0) return;
-      (r || []).forEach((v, j) => {
-        const s = String(v ?? '').trim();
-        if (/^N[°º]$/i.test(s)) out.n = String(junto(r, j) ?? '');
-        else if (/^Para:?$/i.test(s)) out.para = String(junto(r, j) ?? '');
-        else if (/^Fecha:?$/i.test(s)) out.fecha = cpFecha(junto(r, j)) || '';
-        else if (/^Laboratorio:?$/i.test(s)) out.lab = String(junto(r, j) ?? '').trim().toUpperCase();
-      });
-      const txt2 = (r || []).map((v) => String(v ?? '').trim().toUpperCase());
-      if (txt2.some((v) => /^COD/.test(v)) && txt2.some((v) => /^DESCRIP/.test(v))) {
-        cab = i;
-        const busca = (re) => txt2.findIndex((v) => re.test(v));
-        col = { c: busca(/^COD/), d: busca(/^DESCRIP/), l: busca(/^LAB/), q: busca(/^CANT/), esc: busca(/^ESCALA/), ven: busca(/^VENC/), pf: busca(/^PRECIO/), ot: busca(/^OTROS/) };
-      }
-    });
-    if (cab < 0) throw new Error('No encontré la tabla de productos (columnas COD. y DESCRIPCIÓN). Debe ser el Excel de la solicitud de cotización.');
-    tabla.slice(cab + 1).forEach((r, k) => {
-      const c = String(r[col.c] ?? '').trim(), d = String(r[col.d] ?? '').trim();
-      if (!c && !d) return;
-      const oc = !!(ocultas[r0 + cab + 1 + k] && ocultas[r0 + cab + 1 + k].hidden);
-      if (oc) out.hayOcultas = true;
-      const v = (i) => (i >= 0 ? r[i] : '');
-      out.items.push({ c, d: txt(d, 120), l: may(v(col.l), 20), q: String(v(col.q) ?? '').trim(), oc, esc: txt(v(col.esc), 120), ven: cpFecha(v(col.ven)) || '', pf: ctNum(v(col.pf)), ot: txt(v(col.ot), 200) });
-    });
-    if (!out.items.length) throw new Error('El Excel no tiene productos.');
-    return out;
-  }
-  async function ctSubir(e, destino) {
-    const a = e.target.files[0];
-    e.target.value = '';
-    if (!a) return;
-    try {
-      msg('ctMsg', `Leyendo ${a.name}…`, 'ok');
-      await cargarXlsx();
-      const hoja = ctLeerHoja(window.XLSX.read(await a.arrayBuffer(), { type: 'array', cellStyles: true }));
-      msg('ctMsg', '');
-      if (destino) return ctCargarResp(destino, hoja);
-      const labs = new Map(); hoja.items.forEach((x) => labs.set(x.l, (labs.get(x.l) || 0) + 1));
-      const nLab = hoja.lab.replace(/[^A-Z0-9]/g, ''), auto = [...labs.keys()].find((l) => l && nLab.startsWith(l)) || '';
-      ct.nueva = { hoja, labs, filtro: hoja.hayOcultas ? '*vis' : (auto || '*todo') };
-      ctDlgNueva();
-    } catch (err) { console.error(err); if ($('ctMsg')) msg('ctMsg', 'No se pudo leer el Excel: ' + errorTexto(err)); else alert('No se pudo leer el Excel: ' + errorTexto(err)); }
-  }
-  const ctItemsNueva = () => { const N = ct.nueva; return N.hoja.items.filter((x) => (N.filtro === '*todo' ? true : (N.filtro === '*vis' ? !x.oc : x.l === N.filtro))); };
-  function ctDlgNueva() {
-    const N = ct.nueva, h = N.hoja, f = h.fecha || hoy(), it = ctItemsNueva(), lab = h.lab || (it[0] ? it[0].l : '');
-    modo = 'cotNueva'; abierto = null;
-    $('dTit').textContent = 'Nueva cotización';
-    const v = (id, d) => ($(id) ? $(id).value : d);
-    $('dCuerpo').innerHTML = '<div id="dMsg"></div><div class="rejilla">' +
-      `<div class="campo"><label for="cnN">N°</label><input id="cnN" value="${esc(v('cnN', h.n || String(ct.cfg.seq + 1)))}"></div>` +
-      `<div class="campo"><label for="cnLab">Laboratorio</label><input id="cnLab" value="${esc(v('cnLab', lab))}"></div>` +
-      `<div class="campo"><label for="cnFecha">Fecha</label><input id="cnFecha" type="date" value="${esc(v('cnFecha', f))}"></div>` +
-      `<div class="campo"><label for="cnVence">Vence (plazo de respuesta)</label><input id="cnVence" type="date" value="${esc(v('cnVence', ctMas(f, 1)))}"></div>` +
-      `<div class="campo ancho"><label for="cnProv">Proveedor que cotiza</label><input id="cnProv" list="cnProvs" value="${esc(v('cnProv', ctProvNom(h.para)))}"><datalist id="cnProvs">${ct.cfg.provs.map((p) => `<option value="${esc(p.n)}">`).join('')}</datalist></div>` +
-      `<div class="campo ancho"><label for="cnFil">Productos a cotizar</label><select id="cnFil">${N.hoja.hayOcultas ? `<option value="*vis"${N.filtro === '*vis' ? ' selected' : ''}>Solo las filas visibles del Excel (${h.items.filter((x) => !x.oc).length})</option>` : ''}<option value="*todo"${N.filtro === '*todo' ? ' selected' : ''}>Todas las filas (${h.items.length})</option>${[...N.labs].sort().map(([l, n]) => `<option value="${esc(l)}"${N.filtro === l ? ' selected' : ''}>Laboratorio ${esc(l || '(sin código)')} (${n})</option>`).join('')}</select></div></div>` +
-      `<div class="tabla" style="max-height:34vh;overflow:auto"><table style="font-size:13px"><tr><th>Cód.</th><th>Descripción</th><th>Lab.</th><th>Cant. R.</th></tr>${it.slice(0, 200).map((x) => `<tr><td>${esc(x.c)}</td><td>${esc(x.d)}</td><td>${esc(x.l)}</td><td>${esc(x.q)}</td></tr>`).join('')}</table></div>` +
-      `<p style="margin-top:12px"><button class="pri" id="cnOk"${it.length ? '' : ' disabled'}>Crear cotización con ${it.length} producto(s)</button> <span class="quien">Se generará el enlace y el código de acceso del proveedor.</span></p>`;
-    if (!$('dlg').open) $('dlg').showModal();
-  }
-  async function ctCrear() {
-    const it = ctItemsNueva(), n = txt($('cnN').value, 12), lab = may($('cnLab').value, 60), prov = may($('cnProv').value, 100), fecha = $('cnFecha').value, vence = $('cnVence').value;
-    if (!lab || !prov || !fecha || !vence) return msg('dMsg', 'Completa laboratorio, proveedor, fecha y vencimiento.');
-    if (it.length > 600) return msg('dMsg', 'Son demasiados productos para una sola cotización (máximo 600). Elige un laboratorio.');
-    const cod = `${lab.replace(/[^A-Z0-9]/g, '')}${fecha.slice(8, 10)}${fecha.slice(5, 7)}${fecha.slice(0, 4)}`;
-    let pv = ct.cfg.provs.find((p) => p.n === prov);
-    const provs = ct.cfg.provs.slice();
-    if (!pv) { pv = { n: prov, cod: ctAzar(6, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), correo: '', contacto: '' }; provs.push(pv); }
-    const id = ctAzar(12, 'abcdefghijkmnpqrstuvwxyz23456789'), pub = `${id}-${pv.cod}`, items = it.map((x) => ({ c: x.c, d: x.d, l: x.l, q: x.q }));
-    $('cnOk').disabled = true;
-    try {
-      await setDoc(doc(db, 'config', 'cot'), { provs, seq: Math.max(ct.cfg.seq, Number(n) || 0) }, { merge: true });
-      await setDoc(doc(db, 'cotPub', pub), { cot: id, cod, n, lab, prov, fecha, vence, estado: 'abierta', items, resp: {}, chat: [], enviado: false });
-      await setDoc(doc(db, 'cot', id), { cod, n, lab, prov, fecha, vence, estado: 'ENVIADA', items, pub, creado: ctAhora(), por: firma(), notas: [], aj: {}, rec: {} });
-      $('dlg').close(); ct.sel = id; ct.vista = 'lista'; ctPintar(true);
-    } catch (e) { $('cnOk').disabled = false; msg('dMsg', errorTexto(e)); }
-  }
-  async function ctCargarResp(c, hoja) { // el proveedor devolvió el Excel lleno: pasa sus respuestas a la cotización
-    const p = ctPubDe(c), resp = { ...(p.resp || {}) }; let n = 0;
-    const cods = new Set((c.items || []).map((x) => x.c));
-    hoja.items.forEach((x) => { if (!cods.has(x.c) || (x.pf === null && !x.esc && !x.ven && !x.ot)) return; resp[x.c] = { ...(resp[x.c] || {}), ...(x.pf !== null ? { pf: x.pf } : {}), ...(x.esc ? { esc: x.esc } : {}), ...(x.ven ? { ven: x.ven } : {}), ...(x.ot ? { ot: x.ot } : {}) }; n += 1; });
-    if (!n) return msg('ctMsg', 'Ese Excel no trae precios ni datos para los productos de esta cotización.');
-    try { await updateDoc(doc(db, 'cotPub', c.pub), { resp, enviado: true, respFecha: ctAhora(), respNom: 'Cargado por ' + firma() }); msg('ctMsg', `Se cargaron las respuestas de ${n} producto(s).`, 'ok'); } catch (e) { msg('ctMsg', errorTexto(e)); }
-  }
-
-  /* ---------- Detalle de una cotización ---------- */
-  function ctFilasDet(c) {
-    const p = ctPubDe(c), lim = ctMas(c.fecha || hoy(), 365);
-    return (c.items || []).map((x) => {
-      const r = (p.resp || {})[x.c] || {}, aj = (c.aj || {})[x.c] || {}, pf = ctNum(r.pf), ult = ctUltPrecio(x.c, c), ap = (c.apro || []).find((a) => a.c === x.c);
-      return { x, r, aj, pf, ult, dif: pf !== null && ult ? r2(pf - ult.p) : null, corto: !!(r.ven && r.ven < lim), ap, sel: c.apro ? !!ap : (aj.no === undefined ? (pf !== null && !r.na) : !aj.no), q: ap ? `${ap.q}${ap.b ? '+' + ap.b : ''}` : (aj.q ?? x.q), p: ap ? ap.p : (ctNum(aj.p) ?? pf) };
-    });
-  }
-  function ctXls(d) { // d = lo público: n, cod, prov, lab, fecha, vence, items, resp
-    const F = 'font-family:Arial;font-size:10pt;', B = 'border:1px solid #000;', N = "mso-number-format:'0\\.00';text-align:right;", T = "mso-number-format:'\\@';";
-    const td = (v, st, col) => `<td${col ? ` colspan="${col}"` : ''} style="${F}${st || ''}">${v === null || v === undefined ? '' : (typeof v === 'number' ? v.toFixed(2) : esc(v))}</td>`;
-    let h = `<tr>${td('FS SOCORRO S.A.C.', 'font-weight:bold;', 2)}${td('SOLICITUD DE COTIZACIÓN', 'font-weight:bold;font-size:14pt;text-align:center;', 7)}</tr><tr>${td('RUC 20486562341', '', 9)}</tr><tr>${td('JR. LIMA N° 284 INT. 101 - HUANCAYO', '', 6)}${td('N°', 'font-weight:bold;text-align:right;')}${td(String(d.n), 'font-weight:bold;' + T, 2)}</tr><tr>${td('', '', 9)}</tr>` +
-      `<tr>${td('Para:', 'font-weight:bold;')}${td(d.prov, '', 8)}</tr><tr>${td('Fecha:', 'font-weight:bold;')}${td(dia(d.fecha), T, 2)}${td('Laboratorio:', 'font-weight:bold;', 2)}${td(d.lab, '', 4)}</tr><tr>${td('Vence:', 'font-weight:bold;')}${td(dia(d.vence), T, 2)}${td('Código:', 'font-weight:bold;', 2)}${td(d.cod, '', 4)}</tr>` +
-      (d.respNom ? `<tr>${td('Responde:', 'font-weight:bold;')}${td(`${d.respNom}${d.respFecha ? ' · ' + ctHora(d.respFecha) : ''}`, '', 8)}</tr>` : '') + `<tr>${td('', '', 9)}</tr>` +
-      `<tr>${['COD.', 'DESCRIPCIÓN', 'LAB.', 'CANT. R.', 'ESCALA SUGERIDA', 'VENCIMIENTO', 'PRECIO FINAL', 'NO ATENDIDO (MOTIVO)', 'OTROS'].map((x) => td(x, B + 'font-weight:bold;text-align:center;background:#d9e1f2;')).join('')}</tr>`;
-    (d.items || []).forEach((x) => { const r = (d.resp || {})[x.c] || {}, pf = ctNum(r.pf); h += `<tr>${td(x.c, B + T)}${td(x.d, B)}${td(x.l, B + 'text-align:center;')}${td(String(x.q), B + T + 'text-align:center;')}${td(r.esc || '', B + T + 'text-align:center;')}${td(dia(r.ven || ''), B + T + 'text-align:center;')}${td(pf === null ? '' : pf, B + N)}${td(r.na || '', B)}${td(r.ot || '', B)}</tr>`; });
-    bajarXlsHtml(`${d.n} ${d.cod}`, h, [70, 300, 55, 70, 120, 95, 95, 170, 200]);
-  }
-  function ctTextoObs(c) { // aviso corto para responder el correo cuando Gerencia observa
-    const p = ctPubDe(c), pv = ct.cfg.provs.find((x) => x.n === c.prov) || {}, nom = new Map((c.items || []).map((x) => [x.c, x.d])), o = Object.entries(p.obsI || {});
-    return `Estimado proveedor,\n\nLa cotización ${c.cod} (N° ${c.n}) fue OBSERVADA${p.nota ? ': ' + p.nota : '.'}\n` + (o.length ? `\nProductos observados:\n${o.map(([k, v]) => `• ${nom.get(k) || k}: ${v}`).join('\n')}\n` : '') +
-      `\nPor favor verifique y corrija en el mismo enlace (solo se habilitó lo observado) y vuelva a enviar:\n${ctLink(c)}\nCódigo de acceso: ${pv.cod || ''}\n\nSaludos cordiales,\nDepartamento de Compras | FS Socorro SAC`;
-  }
-  // Correo con formato (para pegar en Gmail u Outlook): trae un botón grande que abre la cotización
-  function ctHtmlCorreo(c, obs) {
-    const p = ctPubDe(c), pv = ct.cfg.provs.find((x) => x.n === c.prov) || {}, nom = new Map((c.items || []).map((x) => [x.c, x.d])), o = Object.entries(p.obsI || {});
-    const F = 'font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;line-height:1.5;';
-    const boton = (t) => `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:18px 0"><tr><td align="center" bgcolor="#e8710a" style="background:#e8710a;border-radius:6px"><a href="${esc(ctLink(c))}" target="_blank" style="display:inline-block;padding:14px 30px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;letter-spacing:1px;color:#ffffff;text-decoration:none;border-radius:6px">${t}</a></td></tr></table>`;
-    const codigo = `<p style="${F}">Código de acceso: <b style="font-family:Consolas,monospace;font-size:17px;letter-spacing:2px;background:#e9f5ee;padding:3px 8px;border-radius:4px">${esc(pv.cod || '')}</b></p>`;
-    const firma2 = `<p style="${F}">Saludos cordiales,<br><b>Departamento de Compras</b> | FS Socorro SAC</p>`;
-    if (obs) return `<div style="${F}"><p style="${F}">Estimado proveedor,</p><p style="${F}">La cotización <b>${esc(c.cod)}</b> (N° ${esc(c.n)}) fue <b style="color:#b45309">OBSERVADA</b>${p.nota ? ': ' + esc(p.nota) : '.'}</p>` +
-      (o.length ? `<p style="${F}margin-bottom:4px"><b>Productos observados:</b></p><ul style="${F}margin-top:0">${o.map(([k, v]) => `<li><b>${esc(nom.get(k) || k)}</b>: ${esc(v)}</li>`).join('')}</ul>` : '') +
-      `<p style="${F}">Por favor verifique y corrija en el mismo enlace (solo se habilitó lo observado) y vuelva a enviar:</p>${boton('CORREGIR COTIZACIÓN')}${codigo}${firma2}</div>`;
-    return `<div style="${F}"><p style="${F}">Estimado proveedor,</p><p style="${F}">Le solicitamos la cotización <b>${esc(c.cod)}</b> (N° ${esc(c.n)}) de productos de <b>${esc(c.lab)}</b>. Por favor respóndala desde este botón, sin modificar la estructura:</p>` +
-      `${boton('REALIZAR COTIZACIÓN')}${codigo}<p style="${F}">Plazo de respuesta: hasta el <b>${esc(dia(c.vence))}</b>.</p>` +
-      `<p style="${F}margin-bottom:4px"><b>Condiciones obligatorias:</b></p><ul style="${F}margin-top:0">${CT_COND.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` +
-      `<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#777">Si el botón no abre, copie este enlace en su navegador: ${esc(ctLink(c))}</p>${firma2}</div>`;
-  }
-  // Respuestas para pegar en "Responder a todos": así el hilo del correo (y los que van en copia) sigue enterado
-  const HF = 'font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;line-height:1.5;';
-  function hiloTabla(cab, filas, pie) {
-    const td = (v, i, ex) => `<td style="border:1px solid #cfcfcf;padding:5px 8px;${HF}${cab[i][1] ? 'text-align:right;' : ''}${ex || ''}">${v}</td>`;
-    return `<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:8px 0 12px">` + `<tr>${cab.map(([t, d]) => `<th style="border:1px solid #cfcfcf;padding:6px 8px;background:#1f4e3d;color:#fff;${HF.replace('color:#222;', '')}text-align:${d ? 'right' : 'left'}">${t}</th>`).join('')}</tr>` +
-      filas.map((f) => `<tr>${f.map((v, i) => td(esc(v ?? ''), i)).join('')}</tr>`).join('') + (pie ? `<tr>${pie.map((v, i) => td(esc(v ?? ''), i, 'font-weight:bold;background:#f3f1ec;')).join('')}</tr>` : '') + '</table>';
-  }
-  const hiloPlano = (cab, filas) => filas.map((f) => '• ' + f.map((v, i) => (v === '' || v === null || v === undefined ? '' : `${i ? cab[i][0] + ': ' : ''}${v}`)).filter(Boolean).join(' | ')).join('\n');
-  function hiloProv(d) { // lo que el proveedor pega en su respuesta al correo
-    const cab = [['Cód.'], ['Descripción'], ['Cant. R.', 1], ['Escala sugerida'], ['Vencimiento'], ['Precio final (con IGV)', 1], ['¿Atiende?'], ['Otros']];
-    const filas = (d.items || []).map((x) => { const r = (d.resp || {})[x.c] || {}; return [x.c, x.d, x.q, r.esc || '', dia(r.ven || ''), r.pf !== undefined && r.pf !== '' ? mil(Number(r.pf)) : '', r.na || (r.pf !== undefined && r.pf !== '' ? 'Sí' : ''), r.ot || '']; });
-    const cor = d.dec === 'OBSERVADA', ini = `${cor ? 'Se corrigió y se volvió a enviar' : 'Se respondió'} la cotización ${d.cod} (N° ${d.n}) de ${d.lab} en la plataforma de FS Socorro${d.respFecha ? ', el ' + ctHora(d.respFecha) : ''}.`, fin = `Quedamos atentos a su conformidad.\n\nSaludos cordiales,\n${d.respNom || ''}\n${d.prov}`;
-    return { html: `<div style="${HF}"><p style="${HF}">Estimados,</p><p style="${HF}">${esc(ini)} Este es el detalle:</p>${hiloTabla(cab, filas)}<p style="${HF}">Quedamos atentos a su conformidad.</p><p style="${HF}">Saludos cordiales,<br><b>${esc(d.respNom || '')}</b><br>${esc(d.prov)}</p></div>`, plano: `Estimados,\n\n${ini} Este es el detalle:\n\n${hiloPlano(cab, filas)}\n\n${fin}` };
-  }
-  function hiloDec(c) { // lo que Compras pega en el hilo al aprobar o rechazar
-    const nom = new Map((c.items || []).map((x) => [x.c, x.d])), nota = c.dec && c.dec.nota ? c.dec.nota : '', firma2 = 'Saludos cordiales,\nDepartamento de Compras | FS Socorro SAC';
-    if (c.estado === 'RECHAZADA') { const t = `La cotización ${c.cod} (N° ${c.n}) de ${c.lab} NO fue aprobada.${nota ? ' ' + nota : ''} Por favor no facturar.`; return { html: `<div style="${HF}"><p style="${HF}">Estimado proveedor,</p><p style="${HF}">${esc(t)}</p><p style="${HF}">Saludos cordiales,<br><b>Departamento de Compras</b> | FS Socorro SAC</p></div>`, plano: `Estimado proveedor,\n\n${t}\n\n${firma2}` }; }
-    const cab = [['Cód.'], ['Descripción'], ['Cantidad', 1], ['Bonif.', 1], ['Precio final (con IGV)', 1], ['Total S/', 1]], A = c.apro || [];
-    const filas = A.map((a) => [a.c, nom.get(a.c) || '', a.q, a.b || '', mil(a.p), mil(r2(a.q * a.p))]), tot = mil(r2(A.reduce((s, a) => s + a.q * a.p, 0)));
-    const ini = `La cotización ${c.cod} (N° ${c.n}) de ${c.lab} fue APROBADA. Puede atender y facturar únicamente lo siguiente:`, fin = `${c.entrega ? `La mercadería debe llegar hasta el ${dia(c.entrega)}.` : 'La mercadería debe llegar en un máximo de 5 días.'}${nota ? ' Comentario: ' + nota : ''}`;
-    return { html: `<div style="${HF}"><p style="${HF}">Estimado proveedor,</p><p style="${HF}">La cotización <b>${esc(c.cod)}</b> (N° ${esc(c.n)}) de ${esc(c.lab)} fue <b style="color:#1f7a4d">APROBADA</b>. Puede atender y facturar únicamente lo siguiente:</p>${hiloTabla(cab, filas, ['', 'TOTAL', '', '', '', tot])}<p style="${HF}">${esc(fin)}</p><p style="${HF}">Saludos cordiales,<br><b>Departamento de Compras</b> | FS Socorro SAC</p></div>`, plano: `Estimado proveedor,\n\n${ini}\n\n${hiloPlano(cab, filas)}\n\nTotal: S/ ${tot}\n\n${fin}\n\n${firma2}` };
-  }
-  async function hiloCopiar(r, boton) { // copia con formato (tabla) y también como texto simple
-    try {
-      if (window.ClipboardItem && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([r.html], { type: 'text/html' }), 'text/plain': new Blob([r.plano], { type: 'text/plain' }) })]); else await navigator.clipboard.writeText(r.plano);
-      if (boton) { const a = boton.textContent; boton.textContent = 'Copiado ✓ · ahora péguelo en el correo'; setTimeout(() => { boton.textContent = a; }, 2500); }
-      return true;
-    } catch (e) { return false; }
-  }
-  function ctTextoCorreo(c) {
-    const pv = ct.cfg.provs.find((x) => x.n === c.prov) || {};
-    return `Estimado proveedor,\n\nLe solicitamos la cotización ${c.cod} (N° ${c.n}) de productos de ${c.lab}.\n\nPor favor respóndala en este enlace, sin modificar la estructura:\n${ctLink(c)}\nCódigo de acceso: ${pv.cod || ''}\n\nCondiciones obligatorias:\n${CT_COND.map((x) => '• ' + x).join('\n')}\n\nPlazo de respuesta: hasta el ${dia(c.vence)}.\n\nSaludos cordiales,\nDepartamento de Compras | FS Socorro SAC`;
-  }
-  function ctPintarDet(c) {
-    const p = ctPubDe(c), e = ctEstado(c), F = ctFilasDet(c), edita = puede('cot'), abierta = !c.apro && c.estado !== 'RECHAZADA', decide = (puede('cot') || puede('cotAprobar')) && abierta, pv = ct.cfg.provs.find((x) => x.n === c.prov) || {};
-    const tot = r2(F.filter((f) => f.sel && f.p !== null).reduce((s, f) => s + ctCant(f.q).q * f.p, 0)), nResp = F.filter((f) => f.pf !== null || f.r.na).length;
-    const inp = (f, k, v, cls, tipo) => (edita && abierta ? `<input class="gIn ctR${cls || ''}" data-c="${esc(f.x.c)}" data-k="${k}"${tipo ? ` type="${tipo}"` : ''} value="${esc(v ?? '')}">` : esc(k === 'ven' ? dia(v) : (v ?? '')));
-    const msgs = (p.chat || []).map((m) => ({ ...m, pub: true })).concat((c.notas || []).map((m) => ({ ...m, pub: false }))).sort((a, b) => String(a.f).localeCompare(String(b.f)));
-    $('ctCont').innerHTML = `<div class="herr"><button id="ctVolver">← Cotizaciones</button><h2 class="sec" style="margin:0">${esc(c.cod)} · N° ${esc(c.n)}</h2><span class="est ${ctClase(e)}">${esc(e)}</span><span style="flex:1"></span>` +
-      '<button id="ctBajarXls">Descargar Excel</button>' + (edita && abierta ? '<button id="ctRespXls">Cargar Excel respondido</button>' : '') + (c.estado === 'OBSERVADA' ? '<button id="ctCopObs" title="Para pegarlo en Responder a todos, en el mismo correo">Copiar aviso de observación</button>' : '') + (c.apro || c.estado === 'RECHAZADA' ? '<button id="ctCopDec" title="Copia la respuesta con el detalle; pégala en Responder a todos, en el mismo correo, para que los que están en copia se enteren">Copiar respuesta para el correo</button>' : '') +
-      (decide ? '<button class="pri" id="ctAprobar">Aprobar lo marcado</button><button id="ctObservar">Observar</button><button class="pel" id="ctRechazar">Rechazar</button>' : '') +
-      (!abierta && (puede('cot') || puede('cotAprobar')) ? '<button id="ctReabrir">Reabrir</button>' : '') + (edita ? '<button class="pel" id="ctBorrar">Eliminar</button>' : '') + '</div><div id="ctMsg"></div>' +
-      `<div class="caja" style="padding:12px 16px"><div class="ctDatos"><div><b>Laboratorio</b>${esc(c.lab)}</div><div><b>Proveedor</b>${esc(c.prov)}</div><div><b>Fecha</b>${esc(dia(c.fecha))}</div><div><b>Vence</b>${esc(dia(c.vence))}</div><div><b>Respondió</b>${p.enviado ? `${esc(p.respNom || 'proveedor')} · ${esc(ctHora(p.respFecha))}` : (nResp ? `en proceso (${nResp} de ${F.length})` : 'aún no')}</div>${c.dec ? `<div><b>${esc(c.estado)}</b>${esc(c.dec.por)} · ${esc(dia(c.dec.f))}${c.entrega ? ` · entrega hasta ${esc(dia(c.entrega))}` : ''}</div>` : ''}</div>` +
-      (c.dec && c.dec.nota ? `<p style="margin:8px 0 0"><b>Comentario:</b> ${esc(c.dec.nota)}</p>` : '') +
-      `<div class="herr" style="margin:10px 0 0"><input readonly value="${esc(ctLink(c))}" style="flex:1;min-width:240px" aria-label="Enlace del proveedor"><span>Código: <b style="font-family:monospace;font-size:15px">${esc(pv.cod || '—')}</b></span><button id="ctCopLink">Copiar enlace</button><button id="ctCopCorreo" title="Copia el correo con el botón REALIZAR COTIZACIÓN; luego pégalo en Gmail u Outlook con Ctrl + V">Copiar correo con botón</button></div></div>` +
-      `<p class="resumen">${F.length} producto(s) · ${nResp} respondido(s) · ${F.filter((f) => f.r.na).length} no atendido(s) · total de lo marcado S/ ${mil(tot)}</p>` +
-      '<div class="tabla"><table class="ctTabla"><thead><tr><th>Cód.</th><th>Descripción</th><th>Lab.</th><th>Cant. R.</th><th>Escala sugerida</th><th>Vencimiento</th><th class="num">Precio final</th><th>¿Atiende?</th><th>Otros</th><th class="num">Últ. precio</th><th class="num">Dif.</th><th>Aprobar</th><th>Cant. aprobada</th><th class="num">Precio aprobado</th><th>Observación al proveedor</th></tr></thead><tbody>' +
-      F.map((f) => `<tr class="${f.r.na ? 'ctNa' : ''}${(p.obsI || {})[f.x.c] !== undefined && c.estado === 'OBSERVADA' ? ' ctObs' : ''}"><td>${esc(f.x.c)}</td><td class="larga">${esc(f.x.d)}</td><td>${esc(f.x.l)}</td><td>${esc(f.x.q)}</td><td>${inp(f, 'esc', f.r.esc)}</td><td${f.corto ? ' class="baja" title="Vence en menos de 1 año"' : ''}>${inp(f, 'ven', f.r.ven, '', 'date')}</td><td class="num">${inp(f, 'pf', f.r.pf, ' n')}</td>` +
-        `<td>${edita && abierta ? `<select class="gIn ctR" data-c="${esc(f.x.c)}" data-k="na"><option value="">Sí</option>${CT_NA.map((m) => `<option${f.r.na === m ? ' selected' : ''}>${m}</option>`).join('')}</select>` : esc(f.r.na || (f.pf !== null ? 'Sí' : ''))}</td><td class="larga">${inp(f, 'ot', f.r.ot)}</td>` +
-        `<td class="num quien"${f.ult ? ` title="${esc(f.ult.cod)} · ${esc(dia(f.ult.f))}"` : ''}>${f.ult ? mil(f.ult.p) : '—'}</td><td class="num ${f.dif > 0.005 ? 'baja' : (f.dif < -0.005 ? 'sube' : '')}">${f.dif === null || Math.abs(f.dif) < 0.005 ? '' : (f.dif > 0 ? '▲ +' : '▼ ') + mil(f.dif)}</td>` +
-        `<td style="text-align:center"><input type="checkbox" class="ctA" data-c="${esc(f.x.c)}" data-k="no"${f.sel ? ' checked' : ''}${decide ? '' : ' disabled'} aria-label="Aprobar ${esc(f.x.d)}"></td><td>${decide ? `<input class="gIn ctA" data-c="${esc(f.x.c)}" data-k="q" value="${esc(f.q)}" style="width:90px">` : esc(f.sel ? f.q : '')}</td><td class="num">${decide ? `<input class="gIn n ctA" data-c="${esc(f.x.c)}" data-k="p" value="${esc(f.p ?? '')}" style="width:90px">` : (f.sel && f.p !== null ? mil(f.p) : '')}</td><td>${decide ? `<input class="gIn ctA" data-c="${esc(f.x.c)}" data-k="ob" value="${esc(f.aj.ob || '')}" placeholder="Qué se observa" style="min-width:170px">` : esc(f.aj.ob || '')}</td></tr>`).join('') + '</tbody></table></div>' +
-      '<p class="quien" style="margin:6px 0 14px">Si el proveedor responde por correo, puedes escribir aquí sus precios o cargar su Excel. "Dif." compara con el último precio aprobado de ese producto. En cantidad puedes poner la bonificación así: 60+12. Para observar, escribe qué se observa en cada producto y pulsa "Observar": al proveedor solo se le habilitan esos productos.</p>' +
-      '<div class="caja" style="padding:12px 16px"><h3 class="sub" style="margin-top:0">Conversación</h3><div class="ctChat">' + (msgs.map((m) => `<div class="ctMsg${m.pub ? '' : ' int'}${m.prov ? ' prov' : ''}"><b>${esc(m.de)}</b> <span class="quien">${esc(ctHora(m.f))}${m.pub ? (m.prov ? '' : ' · visible para el proveedor') : ' · nota interna'}</span><div>${esc(m.t)}</div></div>`).join('') || '<p class="quien" style="margin:0">Sin mensajes todavía.</p>') + '</div>' +
-      ((puede('cot') || puede('cotAprobar')) ? '<div class="herr" style="margin:10px 0 0"><textarea id="ctTxt" rows="2" placeholder="Escribe un mensaje o lo que respondió Gerencia por correo…" style="flex:1;min-width:240px"></textarea><label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:500;color:inherit"><input type="checkbox" id="ctVis" style="width:auto"> Visible para el proveedor</label><button class="pri" id="ctEnviarMsg">Agregar</button></div>' : '') + '</div>';
-  }
-  async function ctDecidir(c, estado) {
-    const F = ctFilasDet(c), sel = F.filter((f) => f.sel);
-    if (estado === 'APROBADA') {
-      if (!sel.length) return msg('ctMsg', 'Marca al menos un producto para aprobar.');
-      const mal = sel.find((f) => f.p === null || !(ctCant(f.q).q > 0));
-      if (mal) return msg('ctMsg', `Falta el precio o la cantidad de ${mal.x.d}. Complétalo o quítale la marca de aprobar.`);
-    }
-    const obsI = {}; if (estado === 'OBSERVADA') F.forEach((f) => { if (f.aj.ob) obsI[f.x.c] = f.aj.ob; });
-    const nObs = Object.keys(obsI).length;
-    const nota = prompt({ APROBADA: `Vas a aprobar ${sel.length} producto(s). Comentario (por ejemplo: "V°B° del Sr. Isaías por correo"):`, OBSERVADA: nObs ? `Vas a observar ${nObs} producto(s): el proveedor solo podrá corregir esos. Comentario general (opcional):` : 'No escribiste observación en ningún producto, así que se le habilitará TODA la cotización. Qué se observa:', RECHAZADA: 'Motivo del rechazo:' }[estado], '');
-    if (nota === null) return;
-    if (estado !== 'APROBADA' && !nota.trim() && !nObs) return msg('ctMsg', 'Escribe el motivo.');
-    const dec = { por: firma(), f: hoy(), nota: txt(nota, 500) }, p = ctPubDe(c);
-    try {
-      if (estado === 'APROBADA') {
-        const apro = sel.map((f) => ({ c: f.x.c, d: f.x.d, l: f.x.l, ...ctCant(f.q), p: f.p, esc: f.r.esc || '' }));
-        await updateDoc(doc(db, 'cot', c.id), { estado, dec, apro, entrega: ctMas(hoy(), 5) });
-        await updateDoc(doc(db, 'cotPub', c.pub), { estado: 'cerrada', dec: estado, nota: dec.nota, apro: apro.map(({ c: cc, q, b, p: pp }) => ({ c: cc, q, b, p: pp })), decFecha: dec.f });
-      } else if (estado === 'OBSERVADA') {
-        await updateDoc(doc(db, 'cot', c.id), { estado, dec });
-        await updateDoc(doc(db, 'cotPub', c.pub), { dec: estado, nota: dec.nota, enviado: false, obsI, chat: (p.chat || []).concat([{ de: 'FS Socorro', t: `OBSERVADA${dec.nota ? ': ' + dec.nota : ''}${nObs ? ` (${nObs} producto(s) por corregir)` : ''}`, f: ctAhora() }]) });
-      } else {
-        await updateDoc(doc(db, 'cot', c.id), { estado, dec });
-        await updateDoc(doc(db, 'cotPub', c.pub), { estado: 'cerrada', dec: estado, nota: dec.nota, decFecha: dec.f });
-      }
-    } catch (e) { msg('ctMsg', errorTexto(e)); }
-  }
-  $('ctArch').addEventListener('change', (e) => ctSubir(e, null));
-  $('ctArchR').addEventListener('change', (e) => ctSubir(e, ct.lista.find((x) => x.id === ct.sel)));
-  $('ctSub').addEventListener('click', (e) => { const b = e.target.closest('button[data-tv]'); if (b) { if (b.dataset.tv === 'lista' && ct.vista === 'lista') ct.sel = ''; ct.vista = b.dataset.tv; ctPintar(true); } });
-  $('ctCont').addEventListener('focusout', () => ctLuego());
-  $('ctCont').addEventListener('input', (e) => { const t = e.target; if (t.id === 'ctFTxt') { ct.fTxt = t.value; ctPintarSoloLista(); } else if (t.id === 'cpgTxt') { ct.pTxt = t.value; ctPedCuerpo(); } });
-  function ctPintarSoloLista() { const v = $('ctFTxt').value, pos = $('ctFTxt').selectionStart; ctPintar(true); const i = $('ctFTxt'); if (i) { i.focus(); i.value = v; i.setSelectionRange(pos, pos); } }
-  $('ctCont').addEventListener('click', async (e) => {
-    const t = e.target, c = ct.lista.find((x) => x.id === ct.sel);
-    if (t.id === 'ctNueva') return $('ctArch').click();
-    const fila = t.closest('.ctFila'); if (fila) { ct.sel = fila.dataset.id; return ctPintar(true); }
-    if (t.id === 'ctVolver') { ct.sel = ''; return ctPintar(true); }
-    if (t.classList.contains('ctProvGen')) return ctProvGuardar(Number(t.dataset.i), { cod: ctAzar(6, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789') }, true);
-    if (!c) return;
-    if (t.id === 'ctRespXls') return $('ctArchR').click();
-    if (t.id === 'ctBajarXls') return ctXls({ ...ctPubDe(c), n: c.n, cod: c.cod, prov: c.prov, lab: c.lab, fecha: c.fecha, vence: c.vence, items: c.items });
-    if (t.id === 'ctCopLink' || t.id === 'ctCopCorreo' || t.id === 'ctCopObs') { try { const plano = t.id === 'ctCopLink' ? ctLink(c) : (t.id === 'ctCopObs' ? ctTextoObs(c) : ctTextoCorreo(c)); if (t.id !== 'ctCopLink' && window.ClipboardItem && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([ctHtmlCorreo(c, t.id === 'ctCopObs')], { type: 'text/html' }), 'text/plain': new Blob([plano], { type: 'text/plain' }) })]); else await navigator.clipboard.writeText(plano); const a = t.textContent; t.textContent = 'Copiado ✓'; setTimeout(() => { t.textContent = a; }, 1500); } catch (err) { msg('ctMsg', 'El navegador no dejó copiar; selecciona el enlace y cópialo a mano.'); } return; }
-    if (t.id === 'ctCopDec') { if (!(await hiloCopiar(hiloDec(c), t))) msg('ctMsg', 'El navegador no dejó copiar.'); return; }
-    if (t.id === 'ctAprobar') return ctDecidir(c, 'APROBADA');
-    if (t.id === 'ctObservar') return ctDecidir(c, 'OBSERVADA');
-    if (t.id === 'ctRechazar') return ctDecidir(c, 'RECHAZADA');
-    if (t.id === 'ctReabrir') { if (!confirm('Se quitará la decisión y el proveedor podrá volver a editar. ¿Continuar?')) return; try { await updateDoc(doc(db, 'cot', c.id), { estado: 'ENVIADA', dec: null, apro: null, entrega: '' }); await updateDoc(doc(db, 'cotPub', c.pub), { estado: 'abierta', dec: '', nota: '', apro: null, obsI: {} }); } catch (err) { msg('ctMsg', errorTexto(err)); } return; }
-    if (t.id === 'ctBorrar') { if (!confirm(`¿Eliminar la cotización ${c.cod}? El enlace del proveedor dejará de funcionar.`)) return; try { await deleteDoc(doc(db, 'cotPub', c.pub)); await deleteDoc(doc(db, 'cot', c.id)); ct.sel = ''; ctPintar(true); } catch (err) { msg('ctMsg', errorTexto(err)); } return; }
-    if (t.id === 'ctEnviarMsg') {
-      const tx = txt($('ctTxt').value, 1000); if (!tx) return;
-      const m = { de: firma(), t: tx, f: ctAhora() }, vis = $('ctVis').checked;
-      $('ctTxt').value = '';
-      try { if (vis) await updateDoc(doc(db, 'cotPub', c.pub), { chat: (ctPubDe(c).chat || []).concat([m]) }); else await updateDoc(doc(db, 'cot', c.id), { notas: (c.notas || []).concat([m]) }); ctPintar(true); } catch (err) { msg('ctMsg', errorTexto(err)); }
-    }
-  });
-  $('ctCont').addEventListener('change', async (e) => {
-    const t = e.target, c = ct.lista.find((x) => x.id === ct.sel);
-    if (t.id === 'ctFEst') { ct.fEst = t.value; return ctPintar(true); }
-    if (t.id === 'cpgEst') { ct.pEst = t.value; return ctPedCuerpo(); }
-    if (t.id === 'cpgProv') { ct.pProv = t.value; return ctPedCuerpo(); }
-    if (t.classList.contains('ctPv')) return ctProvGuardar(Number(t.dataset.i), { [t.dataset.k]: t.dataset.k === 'cod' ? may(t.value, 12).replace(/[^A-Z0-9]/g, '') : txt(t.value, 120) }, t.dataset.k === 'cod');
-    if (t.classList.contains('ctLl')) return ctRecGuardar(t);
-    if (!c) return;
-    try {
-      if (t.classList.contains('ctR')) { // respuesta del proveedor escrita por Compras
-        const p = ctPubDe(c), k = t.dataset.k, r = { ...((p.resp || {})[t.dataset.c] || {}) };
-        if (k === 'pf') { const n = ctNum(t.value); if (t.value.trim() && n === null) return msg('ctMsg', 'Ese precio no es un número.'); if (n === null) delete r.pf; else r.pf = n; } else if (t.value) r[k] = txt(t.value, 200); else delete r[k];
-        p.resp = { ...(p.resp || {}), [t.dataset.c]: r };
-        await updateDoc(doc(db, 'cotPub', c.pub), { resp: p.resp });
-      } else if (t.classList.contains('ctA')) {
-        const k = t.dataset.k, a = { ...((c.aj || {})[t.dataset.c] || {}) };
-        if (k === 'no') a.no = !t.checked; else if (k === 'ob') { if (t.value.trim()) a.ob = txt(t.value, 200); else delete a.ob; } else if (k === 'q') { if (!(ctCant(t.value).q > 0)) return msg('ctMsg', 'Escribe la cantidad como 60 o 60+12.'); a.q = t.value.replace(/\s/g, ''); } else { const n = ctNum(t.value); if (n === null) delete a.p; else a.p = n; }
-        c.aj = { ...(c.aj || {}), [t.dataset.c]: a };
-        await updateDoc(doc(db, 'cot', c.id), { aj: c.aj });
-      } else return;
-      msg('ctMsg', ''); ctLuego();
-    } catch (err) { msg('ctMsg', errorTexto(err)); }
-  });
-  $('dCuerpo').addEventListener('change', (e) => { if (modo === 'cotNueva' && e.target.id === 'cnFil') { ct.nueva.filtro = e.target.value; ctDlgNueva(); } else if (modo === 'cotNueva' && e.target.id === 'cnFecha' && e.target.value) $('cnVence').value = ctMas(e.target.value, 1); });
-  $('dCuerpo').addEventListener('click', (e) => { if (modo === 'cotNueva' && e.target.id === 'cnOk') ctCrear(); });
-
-  /* ---------- Pedidos aprobados: lo que antes se copiaba al Sheets; Recepción marca cuánto llegó ---------- */
-  function ctPedFilas() {
-    const out = [];
-    ct.lista.forEach((c) => { if (c.estado !== 'APROBADA') return; (c.apro || []).forEach((a) => { const r = (c.rec || {})[a.c] || {}, tot = a.q + a.b, sin = r.ll === undefined || r.ll === '' || r.ll === null, ll = Number(r.ll) || 0; out.push({ c, a, r, tot, ll, sin, obs: sin ? 'PENDIENTE' : (ll === tot ? 'COMPLETO' : (ll < tot ? `FALTA ${tot - ll}` : `SOBRA ${ll - tot}`)), tarde: sin && c.entrega && c.entrega < hoy() }); }); });
-    return out;
-  }
-  const ctPedVista = () => { const t = ct.pTxt.trim().toLowerCase(); return ctPedFilas().filter((x) => (!ct.pProv || x.c.prov === ct.pProv) && (!ct.pEst || (ct.pEst === 'PEN' ? x.obs !== 'COMPLETO' : (ct.pEst === 'FAL' ? /^FALTA/.test(x.obs) : x.obs === 'COMPLETO'))) && (!t || [x.a.c, x.a.d, x.a.l, x.c.cod, x.c.n, x.r.fac].join(' ').toLowerCase().includes(t))); };
-  function ctPintarPed() {
-    const provs = unicos(ct.lista.filter((c) => c.estado === 'APROBADA').map((c) => c.prov)).sort();
-    $('ctCont').innerHTML = `<div class="herr"><select id="cpgProv" style="width:auto"><option value="">Todos los proveedores</option>${provs.map((p) => `<option${p === ct.pProv ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` +
-      `<select id="cpgEst" style="width:auto">${[['PEN', 'Por llegar o con faltante'], ['FAL', 'Solo con faltante'], ['COM', 'Completos'], ['', 'Todos']].map(([v, n]) => `<option value="${v}"${v === ct.pEst ? ' selected' : ''}>${n}</option>`).join('')}</select>` +
-      `<input id="cpgTxt" placeholder="Buscar código, producto, factura, cotización…" value="${esc(ct.pTxt)}" style="flex:1;min-width:200px"><button id="cpgExp">Exportar a Excel</button></div><div id="ctMsg"></div><p class="resumen" id="cpgRes"></p>` +
-      '<div class="tabla"><table class="ctTabla"><thead><tr><th>Cód.</th><th>Producto</th><th>Lab.</th><th class="num">Cant.</th><th class="num">Bonif.</th><th class="num">Total</th><th class="num">Llegó</th><th>Obs.</th><th>Factura</th><th>Distribuidor</th><th>Aprobado</th><th>Recepción</th><th>Cotización</th><th class="num">P. unit.</th><th class="num">Total S/</th><th>Motivo</th></tr></thead><tbody id="cpgCuerpo"></tbody></table></div>';
-    $('cpgExp').addEventListener('click', () => exportar('pedidos-aprobados', [['Cód.', (x) => x.a.c], ['Producto', (x) => x.a.d], ['Lab.', (x) => x.a.l], ['Cant.', (x) => x.a.q], ['Bonif.', (x) => x.a.b], ['Total', 'tot'], ['Llegó', (x) => (x.sin ? '' : x.ll)], ['Obs.', 'obs'], ['Factura', (x) => x.r.fac || ''], ['Distribuidor', (x) => x.c.prov], ['Aprobado', (x) => dia(x.c.dec.f)], ['Recepción', (x) => dia(x.r.fr || '')], ['Cotización', (x) => `${x.c.n} · ${x.c.cod}`], ['P. unit.', (x) => x.a.p], ['Total S/', (x) => r2(x.a.q * x.a.p)], ['Motivo', (x) => x.r.mot || '']], ctPedVista()));
-    ctPedCuerpo();
-  }
-  function ctPedCuerpo() {
-    const l = ctPedVista(), ed = puede('cotRec') || puede('cot');
-    $('cpgRes').textContent = `${l.length} producto(s) · ${l.filter((x) => x.sin).length} por llegar · ${l.filter((x) => /^FALTA/.test(x.obs)).length} con faltante · ${l.filter((x) => x.tarde).length} fuera del plazo de entrega`;
-    const inp = (x, k, v, tipo, w) => (ed ? `<input class="gIn ctLl${tipo === 'number' ? ' n' : ''}" data-id="${esc(x.c.id)}" data-c="${esc(x.a.c)}" data-k="${k}" type="${tipo || 'text'}"${tipo === 'number' ? ' min="0" step="any"' : ''} value="${esc(v ?? '')}" style="width:${w}px">` : esc(k === 'fr' ? dia(v) : (v ?? '')));
-    $('cpgCuerpo').innerHTML = l.map((x) => `<tr><td>${esc(x.a.c)}</td><td class="larga">${esc(x.a.d)}</td><td>${esc(x.a.l)}</td><td class="num">${x.a.q}</td><td class="num">${x.a.b || ''}</td><td class="num"><b>${x.tot}</b></td><td class="num">${inp(x, 'll', x.sin ? '' : x.ll, 'number', 74)}</td>` +
-      `<td><span class="est ${x.obs === 'COMPLETO' ? 'e2' : (x.sin ? (x.tarde ? 'alerta' : '') : 'alerta')}">${esc(x.obs)}${x.tarde ? ' · atrasado' : ''}</span></td><td>${inp(x, 'fac', x.r.fac, 'text', 120)}</td><td>${esc(x.c.prov)}</td><td>${esc(dia(x.c.dec.f))}</td><td>${inp(x, 'fr', x.r.fr, 'date', 140)}</td><td class="quien">${esc(x.c.n)} · ${esc(x.c.cod)}</td><td class="num">${mil(x.a.p)}</td><td class="num">${mil(r2(x.a.q * x.a.p))}</td><td>${inp(x, 'mot', x.r.mot, 'text', 150)}</td></tr>`).join('') ||
-      '<tr><td colspan="16" class="vacio">No hay productos en esta lista. Aparecen aquí cuando una cotización se aprueba.</td></tr>';
-  }
-  async function ctRecGuardar(t) { // una transacción por cambio, para que dos personas de Recepción no se pisen
-    const id = t.dataset.id, cod = t.dataset.c, k = t.dataset.k, c = ct.lista.find((x) => x.id === id);
-    let v = t.value;
-    if (k === 'll') { if (v !== '' && !(Number(v) >= 0)) return msg('ctMsg', 'La cantidad que llegó debe ser un número.'); v = v === '' ? '' : Number(v); } else if (k === 'fac') v = refDoc(v) || may(v, 30); else v = txt(v, 200);
-    const cambio = (r) => { const o = { ...(r[cod] || {}), [k]: v }; if (k === 'll' && v !== '' && !o.fr) o.fr = hoy(); if (k === 'll') o.por = firma(); return { ...r, [cod]: o }; };
-    if (c) c.rec = cambio(c.rec || {});
-    try { await runTransaction(db, async (tx) => { const s = await tx.get(doc(db, 'cot', id)); if (!s.exists()) throw new Error('Esa cotización ya no existe.'); tx.update(doc(db, 'cot', id), { rec: cambio(s.data().rec || {}) }); }); msg('ctMsg', ''); ctLuego(); }
-    catch (e) { msg('ctMsg', errorTexto(e)); }
-  }
-
-  /* ---------- Proveedores y sus códigos de acceso ---------- */
-  function ctPintarProv() {
-    const ed = puede('cot');
-    $('ctCont').innerHTML = '<div id="ctMsg"></div><p class="quien" style="margin:0 0 8px">Cada proveedor tiene un código fijo. Para responder una cotización necesita el enlace de esa cotización y su código. Si cambias el código, las cotizaciones ya creadas siguen abriendo con el código anterior.</p>' +
-      '<div class="tabla"><table><thead><tr><th>Proveedor</th><th>Código de acceso</th><th>Contacto</th><th>Correo</th><th></th></tr></thead><tbody>' +
-      (ct.cfg.provs.map((p, i) => `<tr><td><b>${esc(p.n)}</b></td><td>${ed ? `<input class="gIn ctPv" data-i="${i}" data-k="cod" value="${esc(p.cod)}" style="width:120px;font-family:monospace">` : esc(p.cod)}</td><td>${ed ? `<input class="gIn ctPv" data-i="${i}" data-k="contacto" value="${esc(p.contacto || '')}">` : esc(p.contacto || '')}</td><td>${ed ? `<input class="gIn ctPv" data-i="${i}" data-k="correo" value="${esc(p.correo || '')}">` : esc(p.correo || '')}</td><td>${ed ? `<button class="mini ctProvGen" data-i="${i}">Nuevo código</button>` : ''}</td></tr>`).join('') ||
-        '<tr><td colspan="5" class="vacio">Los proveedores se agregan solos al crear su primera cotización.</td></tr>') + '</tbody></table></div>';
-  }
-  async function ctProvGuardar(i, cambio, confirma) {
-    const provs = ct.cfg.provs.map((p) => ({ ...p }));
-    if (!provs[i]) return;
-    if (cambio.cod !== undefined && cambio.cod.length < 4) { msg('ctMsg', 'El código debe tener al menos 4 letras o números.'); return ctPintar(true); }
-    if (confirma && !confirm(`¿Cambiar el código de ${provs[i].n}? Se usará en las próximas cotizaciones.`)) return ctPintar(true);
-    Object.assign(provs[i], cambio);
-    try { await setDoc(doc(db, 'config', 'cot'), { provs }, { merge: true }); msg('ctMsg', 'Guardado.', 'ok'); } catch (e) { msg('ctMsg', errorTexto(e)); }
-  }
-
-  /* =====================  Vista del PROVEEDOR (enlace ?cot=…, sin iniciar sesión)  ===================== */
-  let pvw = { id: '', cod: '', d: null, baja: null, sucio: false };
-  function pvIniciar() {
-    pvw.id = MODO_PROV;
-    ['aviso', 'inicio', 'login', 'cambio', 'app'].forEach((x) => $(x).classList.add('oculto'));
-    $('prov').classList.remove('oculto');
-    document.title = 'Cotización · Farmacia Socorro';
-    pvPintar();
-    let g = ''; try { g = localStorage.getItem('cot_' + pvw.id) || ''; } catch (e) { g = ''; }
-    if (g) { $('pvCod').value = g; pvEntrar(true); } // ya entró antes desde este equipo: no vuelve a pedir el código
-  }
-  const pvRef = () => doc(db, 'cotPub', `${pvw.id}-${pvw.cod}`);
-  async function pvEntrar(auto) {
-    const cod = may($('pvCod').value, 12).replace(/[^A-Z0-9]/g, '');
-    if (cod.length < 4) return msg('pvMsg', 'Escribe el código de acceso que recibiste en el correo.');
-    pvw.cod = cod; $('pvOk').disabled = true;
-    try {
-      const s = await getDoc(pvRef());
-      if (!s.exists()) throw new Error('nada');
-      pvw.d = s.data();
-      try { localStorage.setItem('cot_' + pvw.id, cod); } catch (e) { /* sin almacenamiento: se pedirá el código la próxima vez */ }
-      pvw.baja = onSnapshot(pvRef(), (x) => { if (!x.exists()) { pvw.d = null; return pvPintar(); } const n = x.data(); if (pvw.sucio && pvw.d) { n.resp = pvw.d.resp; n.respNom = pvw.d.respNom; } pvw.d = n; const a = document.activeElement; if (!(a && $('prov').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && !ctAbajo) pvPintar(); });
-      pvPintar();
-    } catch (e) { pvw.cod = ''; if ($('pvOk')) $('pvOk').disabled = false; if (auto) { try { localStorage.removeItem('cot_' + pvw.id); } catch (e2) { /* nada */ } if ($('pvCod')) $('pvCod').value = ''; return; } msg('pvMsg', 'El código no corresponde a esta cotización, o el enlace ya no está disponible. Revisa el correo o consulta con Compras de FS Socorro.'); }
-  }
-  function pvPintar() {
-    const d = pvw.d, caja = $('prov');
-    if (!d) {
-      caja.innerHTML = '<div class="pvCab"><b>Farmacia Socorro</b> · Solicitud de cotización</div><div class="caja" style="max-width:440px;margin:40px auto"><h2 class="sec" style="margin-top:0">Ingresa tu código de acceso</h2><p class="quien">Es el código que te enviamos en el correo junto con este enlace.</p><div id="pvMsg"></div>' +
-        '<label for="pvCod">Código de acceso</label><input id="pvCod" autocomplete="off" style="font-family:monospace;font-size:18px;letter-spacing:.12em;text-transform:uppercase" maxlength="12"><p style="margin-top:14px"><button class="pri" id="pvOk">Ver cotización</button></p></div>';
-      return;
-    }
-    const obsI = d.obsI || {}, nObs = Object.keys(obsI).length, libre = d.estado === 'abierta' && !d.enviado, corrige = libre && d.dec === 'OBSERVADA' && nObs > 0, edita = (x) => libre && (!corrige || obsI[x.c] !== undefined);
-    const ab = d.estado === 'abierta', lim = ctMas(d.fecha || hoy(), 365), vencida = ab && d.vence && d.vence < hoy();
-    const fila = (x) => { const r = (d.resp || {})[x.c] || {}; const ob = d.dec === 'OBSERVADA' && ab ? obsI[x.c] : undefined; return `<tr data-c="${esc(x.c)}" class="${r.na ? 'ctNa' : ''}${ob !== undefined ? ' ctObs' : ''}"><td>${esc(x.c)}</td><td class="larga"><b>${esc(x.d)}</b>${ob !== undefined ? `<div class="ctObsT">Observación: ${esc(ob)}</div>` : ''}</td><td>${esc(x.l)}</td><td>${esc(x.q)}</td>` +
-      (edita(x) ? `<td><input class="gIn pvR" data-k="esc" value="${esc(r.esc || '')}" placeholder="Ej. 24+2" aria-label="Escala sugerida"></td><td><input class="gIn pvR" data-k="ven" type="date" value="${esc(r.ven || '')}" aria-label="Vencimiento"></td><td><input class="gIn n pvR" data-k="pf" inputmode="decimal" value="${esc(r.pf ?? '')}" placeholder="0.00" aria-label="Precio final con IGV"></td><td><select class="gIn pvR" data-k="na" aria-label="¿Atiende?"><option value="">Sí atiendo</option>${CT_NA.map((m) => `<option${r.na === m ? ' selected' : ''}>${m}</option>`).join('')}</select></td><td><input class="gIn pvR" data-k="ot" value="${esc(r.ot || '')}" aria-label="Otros"></td>`
-        : `<td>${esc(r.esc || '')}</td><td${r.ven && r.ven < lim ? ' class="baja"' : ''}>${esc(dia(r.ven || ''))}</td><td class="num">${r.pf !== undefined && r.pf !== '' ? mil(Number(r.pf)) : ''}</td><td>${esc(r.na || '')}</td><td>${esc(r.ot || '')}</td>`) + '</tr>'; };
-    const apro = d.dec === 'APROBADA' && d.apro ? d.apro : null, nomDe = new Map((d.items || []).map((x) => [x.c, x]));
-    caja.innerHTML = '<div class="pvCab"><b>Farmacia Socorro</b> · FS SOCORRO S.A.C. · RUC 20486562341 · Jr. Lima N° 284 Int. 101, Huancayo</div><div class="pvCuerpo">' +
-      `<div class="caja" style="padding:14px 18px"><h2 class="sec" style="margin:0 0 8px">SOLICITUD DE COTIZACIÓN N° ${esc(d.n)} · ${esc(d.cod)}</h2><div class="ctDatos"><div><b>Para</b>${esc(d.prov)}</div><div><b>Laboratorio</b>${esc(d.lab)}</div><div><b>Fecha</b>${esc(dia(d.fecha))}</div><div><b>Responder hasta</b>${esc(dia(d.vence))}</div></div>` +
-      `<details style="margin-top:10px"${ab && !d.enviado ? ' open' : ''}><summary style="cursor:pointer;font-weight:700">Condiciones obligatorias</summary><ul style="margin:8px 0 0;padding-left:20px">${CT_COND.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></div>` +
-      (apro ? `<div class="msg ok"><b>Cotización APROBADA el ${esc(dia(d.decFecha))}.</b> Puede atender y facturar únicamente lo detallado en "Pedido aprobado". La mercadería debe llegar en un máximo de 5 días.${d.nota ? ' Comentario: ' + esc(d.nota) : ''}</div>` : '') +
-      (d.dec === 'RECHAZADA' ? `<div class="msg err"><b>Cotización no aprobada.</b> ${esc(d.nota || '')} No facturar.</div>` : '') +
-      (libre && d.dec === 'OBSERVADA' ? `<div class="msg" style="background:#fff8e6;color:#6b4a00"><b>Cotización observada por FS Socorro.</b> ${esc(d.nota || '')} ${corrige ? `Corrija los ${nObs} producto(s) resaltados (lo demás no se puede modificar) y pulse "Enviar corrección".` : 'Corrija y vuelva a enviar.'}</div>` : '') +
-      (ab && d.enviado ? `<div class="msg ok"><b>✓ Cotización enviada${d.respFecha ? ' el ' + esc(ctHora(d.respFecha)) : ''}.</b> Ya no se puede modificar; si FS Socorro observa algún producto, se habilitará aquí mismo para corregirlo. <b>No facture hasta recibir la conformidad.</b></div>` : '') +
-      (vencida && !d.enviado ? '<div class="msg err">El plazo de respuesta ya venció. Envíela cuanto antes.</div>' : '') + '<div id="pvMsg"></div>' +
-      (apro ? `<h3 class="sub">Pedido aprobado</h3><div class="tabla"><table><tr><th>Cód.</th><th>Descripción</th><th class="num">Cantidad</th><th class="num">Bonif.</th><th class="num">Precio final</th><th class="num">Total S/</th></tr>${apro.map((a) => `<tr><td>${esc(a.c)}</td><td><b>${esc((nomDe.get(a.c) || {}).d || '')}</b></td><td class="num">${a.q}</td><td class="num">${a.b || ''}</td><td class="num">${mil(a.p)}</td><td class="num">${mil(r2(a.q * a.p))}</td></tr>`).join('')}<tr class="tot"><td colspan="5">Total</td><td class="num">${mil(r2(apro.reduce((s, a) => s + a.q * a.p, 0)))}</td></tr></table></div><h3 class="sub">Su cotización</h3>` : '') +
-      `<div class="tabla"><table class="ctTabla"><thead><tr><th>Cód.</th><th>Descripción</th><th>Lab.</th><th>Cant. R.</th><th>Escala sugerida</th><th>Vencimiento</th><th class="num">Precio final (con IGV)</th><th>¿Atiende?</th><th>Otros</th></tr></thead><tbody>${(d.items || []).map(fila).join('')}</tbody></table></div>` +
-      (libre ? `<div class="herr" style="margin-top:12px"><label style="margin:0" for="pvNom">Nombre de quien responde</label><input id="pvNom" value="${esc(d.respNom || '')}" style="max-width:300px"><span style="flex:1"></span><button id="pvXls">Descargar Excel</button><button id="pvGuardar">Guardar avance</button><button class="pri" id="pvEnviar">${corrige ? 'Enviar corrección' : 'Enviar cotización'}</button></div>` : `<div class="herr" style="margin-top:12px">${d.enviado ? '<span class="quien" style="max-width:520px">Para que todos los que están en copia se enteren: copie la respuesta, vuelva al correo, pulse <b>Responder a todos</b> y pegue (Ctrl + V).</span>' : ''}<span style="flex:1"></span>${d.enviado ? '<button class="pri" id="pvCopResp">Copiar respuesta para el correo</button>' : ''}<button${d.enviado ? '' : ' class="pri"'} id="pvXls">Descargar Excel de la cotización</button></div>`) +
-      `<div class="caja" style="padding:12px 16px;margin-top:14px"><h3 class="sub" style="margin-top:0">Mensajes con Compras</h3><div class="ctChat">${(d.chat || []).map((m) => `<div class="ctMsg${m.prov ? ' prov' : ''}"><b>${esc(m.de)}</b> <span class="quien">${esc(ctHora(m.f))}</span><div>${esc(m.t)}</div></div>`).join('') || '<p class="quien" style="margin:0">Sin mensajes.</p>'}</div>` +
-      (ab ? '<div class="herr" style="margin:10px 0 0"><textarea id="pvTxt" rows="2" placeholder="Escriba una consulta o aclaración…" style="flex:1;min-width:220px"></textarea><button id="pvMsgOk">Enviar mensaje</button></div>' : '') + '</div></div>';
-  }
-  function pvLeer() { // pasa lo escrito en la tabla a pvw.d.resp
-    const resp = { ...(pvw.d.resp || {}) }; let mal = '';
-    $('prov').querySelectorAll('tr[data-c]').forEach((tr) => {
-      if (!tr.querySelector('[data-k="pf"]')) return; // fila bloqueada: queda como estaba
-      delete resp[tr.dataset.c];
-      const r = {}, v = (k) => tr.querySelector(`[data-k="${k}"]`).value.trim();
-      if (v('pf')) { const n = ctNum(v('pf')); if (n === null || n < 0) mal = mal || tr.children[1].textContent; else r.pf = n; }
-      if (v('esc')) r.esc = txt(v('esc'), 120); if (v('ven')) r.ven = v('ven'); if (v('na')) r.na = v('na'); if (v('ot')) r.ot = txt(v('ot'), 200);
-      if (Object.keys(r).length) resp[tr.dataset.c] = r;
-    });
-    pvw.d.resp = resp; if ($('pvNom')) pvw.d.respNom = txt($('pvNom').value, 80);
-    return mal;
-  }
-  async function pvGuardar(enviar) {
-    const mal = pvLeer();
-    if (mal) return msg('pvMsg', `El precio de "${mal}" no es un número válido.`);
-    const d = pvw.d, sin = (d.items || []).filter((x) => { const r = d.resp[x.c] || {}; return r.pf === undefined && !r.na; });
-    if (enviar) {
-      if (!d.respNom) return msg('pvMsg', 'Escriba el nombre de quien responde.');
-      if (sin.length && !confirm(`Hay ${sin.length} producto(s) sin precio y sin motivo de no atención. ¿Enviar de todos modos?`)) return;
-      if (!confirm('Al enviar, la cotización ya no se podrá modificar (salvo que FS Socorro la observe). ¿Enviar ahora?')) return;
-    }
-    try {
-      await updateDoc(pvRef(), { resp: d.resp, respNom: d.respNom, respFecha: ctAhora(), ...(enviar ? { enviado: true } : {}) });
-      pvw.sucio = false; if (enviar) d.enviado = true; d.respFecha = ctAhora();
-      pvPintar(); if (!enviar) msg('pvMsg', 'Avance guardado. Aún falta enviar la cotización.', 'ok'); else { window.scrollTo(0, 0); pvHecho(); }
-    } catch (e) { msg('pvMsg', e.code === 'permission-denied' ? 'La cotización ya fue cerrada por FS Socorro y no admite cambios.' : errorTexto(e)); }
-  }
-  function pvHecho() { // confirmación a pantalla completa, como la de un pago
-    const o = document.createElement('div');
-    o.className = 'pvHecho'; o.id = 'pvHecho';
-    o.innerHTML = `<div class="pvHechoC" role="dialog" aria-label="Cotización enviada"><div class="pvCheck">✓</div><h2>Cotización enviada</h2><p>FS Socorro ya recibió su cotización <b>${esc(pvw.d.cod)}</b>.<br>Quedó registrada el ${esc(ctHora(pvw.d.respFecha || ctAhora()))}.</p><div class="pvPasos"><b>Falta un paso: avise en el correo</b><ol><li>Pulse <b>Copiar respuesta</b>.</li><li>Vuelva al correo de la solicitud y pulse <b>Responder a todos</b>.</li><li>Pegue con <b>Ctrl + V</b> y envíe.</li></ol></div><p><button class="pri" id="pvHechoCop">Copiar respuesta</button> <button id="pvHechoXls">Descargar Excel</button> <button id="pvHechoOk">Cerrar</button></p><p class="quien">No facture hasta recibir la conformidad.</p></div>`;
-    document.body.appendChild(o);
-    o.addEventListener('click', (e) => { if (e.target.id === 'pvHechoCop') hiloCopiar(hiloProv(pvw.d), e.target).then((ok) => { if (!ok) e.target.textContent = 'No se pudo copiar: use el Excel'; }); else if (e.target.id === 'pvHechoXls') ctXls(pvw.d); else if (e.target.id === 'pvHechoOk' || e.target === o) o.remove(); });
-    $('pvHechoCop').focus();
-  }
-  $('prov').addEventListener('input', (e) => { if (e.target.classList.contains('pvR') || e.target.id === 'pvNom') pvw.sucio = true; });
-  $('prov').addEventListener('change', (e) => { if (pvw.d && pvw.d.estado === 'abierta' && (e.target.classList.contains('pvR') || e.target.id === 'pvNom')) { pvw.sucio = true; pvLeer(); if (e.target.dataset.k === 'na') e.target.closest('tr').classList.toggle('ctNa', !!e.target.value); } });
-  $('prov').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'pvCod') pvEntrar(); });
-  $('prov').addEventListener('click', async (e) => {
-    const t = e.target;
-    if (t.id === 'pvOk') return pvEntrar();
-    if (t.id === 'pvGuardar') return pvGuardar(false);
-    if (t.id === 'pvEnviar') return pvGuardar(true);
-    if (t.id === 'pvCopResp') { if (!(await hiloCopiar(hiloProv(pvw.d), t))) msg('pvMsg', 'El navegador no dejó copiar; descargue el Excel y adjúntelo a su respuesta.'); return; }
-    if (t.id === 'pvXls') { if (pvw.d.estado === 'abierta' && !pvw.d.enviado) pvLeer(); return ctXls(pvw.d); }
-    if (t.id === 'pvMsgOk') {
-      const tx = txt($('pvTxt').value, 1000); if (!tx) return;
-      if (!pvw.d.enviado) pvLeer();
-      const chat = (pvw.d.chat || []).concat([{ de: pvw.d.respNom || pvw.d.prov, t: tx, f: ctAhora(), prov: true }]);
-      try { await updateDoc(pvRef(), { chat }); pvw.d.chat = chat; pvPintar(); } catch (err) { msg('pvMsg', errorTexto(err)); }
-    }
-  });
-  if (MODO_PROV) pvIniciar();
 
   /* =====================  K. LECTOR DE XML (facturas y notas de crédito electrónicas de SUNAT, UBL 2.1)  =====================
      Se suben los .xml o los .zip tal como llegan y se muestra lo que dicen: emisor, cliente, totales, vencimiento y cada producto.
@@ -10212,366 +9268,8 @@
 
   /* =====================  J. INICIO Y MENÚ LATERAL  ===================== */
   const IN_DESC = { vProvDocs: 'Todas las facturas y NC de un proveedor, de todos los meses (Pagos y Cuentas por pagar)', vCierre: 'Por mes de pago: cruce con XML, QR y Lolfar. Por fecha de emisión: todo lo facturado y qué falta registrar', vPedidos: 'Registrar facturas recibidas y su conformidad', vNuevo: 'Anotar productos con problema al recibir', vPend: 'Lo observado que falta devolver', vDev: 'Devoluciones hechas y sus notas de crédito',
-    vSeg: 'Qué se entregó al proveedor y qué falta', vCot: 'Solicitudes a proveedores y pedidos aprobados', vPagos: 'Facturas, NC y letras de distribuidores', vCxp: 'Demás proveedores, programación y resumen',
-    vDash: 'Compras totales y netas, por proveedor y trimestre', vXml: 'Subir XML o ZIP de facturas y ver lo que dicen', vUsuarios: 'Accesos y permisos', vCat: 'Catálogo de productos', vListas: 'Proveedores, laboratorios y motivos' };
-  /* ---------- Rebate: compras por producto y laboratorio desde los XML (facturas − notas de crédito) ----------
-     Cada producto del XML se empareja con el catálogo de la empresa (código y laboratorio). Lo emparejado a mano
-     se guarda por proveedor en rebMap/{ruc} (m: { clave: código o "-" si no es producto }) y sirve para los siguientes XML. */
-  const rb = { cat: null, porC: new Map(), porTok: new Map(), maps: new Map(), cache: new Map(), docs: null, prov: '', desde: '', hasta: '', lab: '', txt: '', verAuto: false, err: '' };
-  const RB_STOP = new Set(['X', 'DE', 'CON', 'Y', 'EN', 'LA', 'EL', 'POR', 'PARA', 'SA', 'SAC', 'S', 'A', 'C', 'CAJA', 'CJ', 'CJA']);
-  const RB_UNI = { MLS: 'ML', MILIGRAMOS: 'MG', GR: 'G', GRS: 'G', GRAMOS: 'G', TABLETAS: 'TAB', TABLETA: 'TAB', TABS: 'TAB', COMP: 'TAB', COMPRIMIDOS: 'TAB', CAPSULAS: 'CAP', CAPS: 'CAP', AMPOLLAS: 'AMP', AMPOLLA: 'AMP', AMPS: 'AMP', UNIDADES: 'UND', UNID: 'UND', UDS: 'UND', UN: 'UND', FRASCO: 'FCO', FRASCOS: 'FCO', SOBRES: 'SOB', SOBRE: 'SOB', JARABE: 'JBE', SUSP: 'SUS', SUSPENSION: 'SUS', CREMA: 'CRE', CR: 'CRE', BLISTER: 'BLI', BL: 'BLI' };
-  const rbToks = (s) => String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/(\d)[.,](\d)/g, '$1p$2')
-    .replace(/([A-Z])(?=\d)|(\d)(?=[A-Z])/g, '$1$2 ').split(/[^A-Z0-9p]+/).filter(Boolean).map((t) => RB_UNI[t] || t).filter((t) => !RB_STOP.has(t));
-  const rbClave = (l) => (l.cod ? 'c ' + l.cod : 'd ' + l.desc).toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
-  async function rbCatalogo() { // el catálogo de productos de la empresa (el mismo de Abastecimiento); si no se puede, el de Productos
-    if (rb.cat) return;
-    let lista = [];
-    for (const url of ['https://abastecimiento.fssocorro.com/catalogo.json', 'https://raw.githubusercontent.com/jefaturaadmin-png/socorro-abastecimiento/main/catalogo.json']) { // el de Abastecimiento (su página o GitHub)
-      try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { lista = (await r.json()).map((p) => ({ c: String(p.c), n: String(p.n || ''), l: String(p.ln || p.l || '') })); rb.fuente = 'Abastecimiento'; break; } } catch (e) { console.warn('Catálogo de Abastecimiento:', url, e); }
-    }
-    const ya = new Set(lista.map((p) => p.c));
-    catalogo.forEach((p) => { if (p.c && !ya.has(p.c)) lista.push({ c: p.c, n: p.n, l: p.l || '' }); });
-    if (!rb.fuente && lista.length) rb.fuente = 'Productos';
-    if (!lista.length) {
-      rb.fuente = 'Productos';
-      try { const s = await getDocs(collection(db, 'catalogo')); [...s.docs].sort((a, b) => a.id.localeCompare(b.id)).forEach((d) => (d.data().items || []).forEach((x) => { const [c, n, l] = String(x).split('\t'); if (c) lista.push({ c, n, l: l || '' }); })); } catch (e) { console.warn('Catálogo:', e); }
-    }
-    rb.cat = lista.map((p) => ({ ...p, t: new Set(rbToks(p.n)), tl: new Set(rbToks(p.l)) }));
-    rb.porC = new Map(rb.cat.map((p) => [p.c, p]));
-    rb.porTok = new Map(); rb.cat.forEach((p, i) => p.t.forEach((t) => { if (!rb.porTok.has(t)) rb.porTok.set(t, []); rb.porTok.get(t).push(i); }));
-    $('rbCatL').innerHTML = rb.cat.map((p) => `<option value="${esc(`${p.c} · ${p.n} · ${p.l}`)}">`).join('');
-  }
-  function rbBuscar(desc) { // los 3 productos del catálogo que más se parecen a la descripción del XML
-    const [nom, lab] = String(desc || '').split(/\s+-\s+(?=[^-]*$)/), A = new Set(rbToks(lab ? nom : desc)), L = new Set(rbToks(lab || ''));
-    const N = rb.cat.length, w = (t) => (/^\d/.test(t) ? 2 : 1) * Math.log(1 + N / (1 + (rb.porTok.get(t) || []).length));
-    const cand = new Set(); A.forEach((t) => (rb.porTok.get(t) || []).forEach((i) => cand.add(i)));
-    const numsA = [...A].filter((t) => /^\d/.test(t)), marca = [...A].find((t) => /^[A-Z]{3,}$/.test(t) && !RB_UNI[t] && !Object.values(RB_UNI).includes(t)); // la primera palabra suele ser la marca
-    return [...cand].map((i) => {
-      const p = rb.cat[i]; let inter = 0, uni = 0, letras = 0;
-      new Set([...A, ...p.t]).forEach((t) => { const x = w(t); uni += x; if (A.has(t) && p.t.has(t)) { inter += x; if (!/^\d/.test(t) && t.length > 2) letras += 1; } });
-      if (!letras) return null; // solo coinciden números o unidades: no es el mismo producto
-      const numOk = [...p.t].filter((t) => /^\d/.test(t)).every((t) => A.has(t)) && numsA.every((t) => p.t.has(t));
-      const labOk = L.size ? [...p.tl].some((t) => L.has(t)) : false;
-      return { p, s: inter / uni + (labOk ? 0.15 : 0) + (marca && p.t.has(marca) ? 0.25 : 0) - (numOk ? 0 : 0.15) };
-    }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 3);
-  }
-  /* Kardex de LolFar: las compras (CARGO COMPRA) de cada factura, guardadas por mes en rebKdx/{AAAA-MM}:
-     f: { 'SERIE-NUM': { p: proveedor, l: ['numkar⇥código⇥producto⇥cantidad⇥costo⇥unid. por caja', …] } } (Firestore no admite listas dentro de listas).
-     Un producto del XML se busca primero entre los de su MISMA factura en el kardex (nombre, cantidad e importe). */
-  const rbFacK = (serie, num) => `${String(serie || '').trim().toUpperCase()}-${Number(String(num || '').replace(/\D/g, '')) || String(num || '').trim()}`;
-  async function rbKdxCargar() {
-    if (rb.kdx) return;
-    rb.kdx = new Map(); rb.kcache = new Map(); rb.kLearn = new Map();
-    const fila = (r) => { const x = Array.isArray(r) ? r : String(r).split('\t'); return [String(x[0]), String(x[1]), String(x[2] || ''), Number(x[3]) || 0, Number(x[4]) || 0, Number(x[5]) || 1]; };
-    try { const s = await getDocs(collection(db, 'rebKdx')); s.docs.forEach((d) => Object.entries(d.data().f || {}).forEach(([k, v]) => rb.kdx.set(k, { p: v.p, ym: d.id, l: (v.l || []).map(fila) }))); }
-    catch (e) { rb.kdxErr = 'No se pudo leer el kardex guardado (' + errorTexto(e) + '). Revisa que las reglas de Firestore incluyan "rebKdx".'; }
-  }
-  async function rbKdxSubir(files) {
-    const porMes = new Map(); let filas = 0, compras = 0;
-    const linea = (t) => {
-      if (!t || t.startsWith('despro')) return;
-      let x = t.split('\t');
-      if (x.length > 34) x = [...x.slice(0, 15), x.slice(15, x.length - 18).join(' '), ...x.slice(x.length - 18)]; // nombre del cliente partido por tabulaciones
-      if (x.length !== 34) return;
-      filas += 1;
-      if (x[3].trim() !== 'CC') return; // solo CARGO COMPRA
-      const f = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x[26] || x[8]) || /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x[8]); if (!f) return;
-      const ym = `${f[3]}-${f[2].padStart(2, '0')}`, k = rbFacK(x[23], x[12]), cod = x[25].trim();
-      if (!cod || !x[12].trim()) return;
-      compras += 1;
-      if (!porMes.has(ym)) porMes.set(ym, {});
-      const M = porMes.get(ym), fac = M[k] || (M[k] = { p: x[15].trim(), l: [] });
-      fac.l.push([x[24].trim(), cod, x[0].trim().replace(/\t/g, ' '), Number(x[16]) || 0, Number(x[18]) || 0, Number(x[20]) || 1].join('\t'));
-    };
-    try {
-      for (const fl of files) {
-        const lector = fl.stream().pipeThrough(new TextDecoderStream('windows-1252')).getReader(); let resto = '', leidos = 0;
-        for (;;) {
-          const { value, done } = await lector.read(); if (done) break;
-          leidos += value.length; msg('rbMsg', `Leyendo ${fl.name}… ${Math.min(99, Math.round(leidos / fl.size * 100))} %`, 'ok');
-          const partes = (resto + value).split(/\r?\n/); resto = partes.pop(); partes.forEach(linea);
-        }
-        if (resto) linea(resto);
-      }
-      if (!compras) { msg('rbMsg', `El archivo no trae compras (CARGO COMPRA)${filas ? '' : ': no parece el kardex de LolFar'}.`); return; }
-      let facs = 0;
-      for (const [ym, M] of porMes) { // se junta con lo ya guardado de ese mes (sin repetir movimientos)
-        msg('rbMsg', `Guardando las compras de ${ym}…`, 'ok');
-        const ref = doc(db, 'rebKdx', ym), s0 = await getDoc(ref), f0 = s0.exists() ? (s0.data().f || {}) : {};
-        const nk = (r) => String(r).split('\t')[0];
-        Object.entries(M).forEach(([k, v]) => { const ya = f0[k] || { p: v.p, l: [] }; ya.l = (ya.l || []).map((r) => (Array.isArray(r) ? r.join('\t') : String(r))); const vistos = new Set(ya.l.map(nk)); v.l.forEach((r) => { if (!vistos.has(nk(r))) { ya.l.push(r); vistos.add(nk(r)); } }); ya.p = ya.p || v.p; f0[k] = ya; facs += 1; });
-        await setDoc(ref, { f: f0, act: serverTimestamp(), por: firma() });
-      }
-      rb.kdx = null; rb.cache.clear(); await rbKdxCargar();
-      msg('rbMsg', `Kardex leído: ${compras.toLocaleString('es-PE')} compras de ${facs.toLocaleString('es-PE')} facturas (${[...porMes.keys()].sort().join(', ')}). Los productos se emparejan con los de su misma factura.`, 'ok');
-      rbPintar();
-    } catch (e) { msg('rbMsg', 'No se pudo leer el kardex: ' + (e.code === 'permission-denied' ? 'faltan las reglas de Firestore para "rebKdx".' : errorTexto(e))); }
-  }
-  const rbSim = (a, b) => { const A = new Set(rbToks(a).filter((t) => t.length > 2 || /^\d/.test(t))), B = new Set(rbToks(b).filter((t) => t.length > 2 || /^\d/.test(t))); let n = 0; A.forEach((t) => { if (B.has(t)) n += 1; }); return A.size && B.size ? n / Math.min(A.size, B.size) : 0; };
-  const esNC = (d) => /CR[EÉ]DITO/.test(d.tipo);
-  const rbRefK = (d) => { const m = String(d.ref || '').toUpperCase().match(/([A-Z0-9]{2,5})\s*-\s*0*(\d+)/); return m ? rbFacK(m[1], m[2]) : ''; };
-  function rbFechaEf(d) { // la NC cuenta en el mes de la factura que afecta, y solo si esa factura está en los XML (si no, su compra no está en el reporte y quedaría en negativo)
-    if (!esNC(d)) return { f: String(d.fecha || ''), ok: true };
-    const rk = rbRefK(d);
-    if (!rb.facIdx) { rb.facIdx = new Map(); (rb.docs || []).forEach((x) => { if (!esNC(x) && x.emisor) rb.facIdx.set(`${x.emisor.ruc}|${rbFacK(x.serie, x.num)}`, String(x.fecha || '')); }); }
-    const f = rk ? rb.facIdx.get(`${d.emisor.ruc}|${rk}`) : '';
-    return f ? { f, ok: true, ref: rk } : { f: String(d.fecha || ''), ok: false, ref: rk, mesK: rk && rb.kdx && rb.kdx.get(rk) ? rb.kdx.get(rk).ym : '' };
-  }
-  function rbKdxDoc(d) { // código de cada línea del XML según el kardex de su misma factura (la NC, según la factura que afecta): [código | '']
-    if (rb.kcache.has(d.k)) return rb.kcache.get(d.k);
-    const nc = esNC(d), kd = rb.kdx.get(nc ? rbRefK(d) : rbFacK(d.serie, d.num)), out = (d.lineas || []).map(() => '');
-    if (kd) {
-      const pares = [];
-      (d.lineas || []).forEach((l, i) => kd.l.forEach((c, j) => {
-        const xq = Number(l.cant) || 0, val = Number(l.valor) || 0, kv = c[3] * c[4];
-        const qOk = xq > 0 && (nc ? xq <= c[3] + 0.01 || xq <= c[3] * c[5] + 0.01 : Math.abs(xq - c[3]) < 0.01 || Math.abs(xq - c[3] * c[5]) < 0.01);
-        const vOk = nc ? xq > 0 && val > 0 && c[4] > 0 && (Math.abs(val / xq - c[4]) / c[4] < 0.03 || Math.abs(val / xq - c[4] / c[5]) / c[4] * c[5] < 0.03) : val > 0 && kv > 0 && Math.abs(val - kv) / val < 0.03; // en la NC: mismo precio unitario
-        const sc = rbSim(l.desc, c[2]) + (qOk ? (nc ? 0.2 : 0.5) : 0) + (vOk ? 0.5 : 0);
-        if (sc >= 0.6) pares.push({ i, j, sc });
-      }));
-      const usI = new Set(), usJ = new Set();
-      pares.sort((a, b) => b.sc - a.sc).forEach((x) => { if (usI.has(x.i) || usJ.has(x.j)) return; usI.add(x.i); usJ.add(x.j); const c = kd.l[x.j]; out[x.i] = c[1]; if (!rb.porC.has(c[1])) rb.porC.set(c[1], { c: c[1], n: c[2], l: '' }); });
-    }
-    rb.kcache.set(d.k, out);
-    return out;
-  }
-  function rbCodigo(ruc, l, kc) { // { c, auto | kdx } · { ign } · null (sin emparejar)
-    const k = rbClave(l), m = (rb.maps.get(ruc) || {})[k];
-    if (m === '-') return { ign: true, k };
-    if (m && rb.porC.has(m)) return { c: m, k };
-    if (kc) { rb.kLearn.set(ruc + '|' + k, kc); return { c: kc, kdx: true, k }; } // el mismo producto en el kardex de esa factura
-    if (rb.kLearn.has(ruc + '|' + k)) return { c: rb.kLearn.get(ruc + '|' + k), kdx: true, k }; // aprendido de otra factura
-    const ck = ruc + '|' + k;
-    if (!rb.cache.has(ck)) { const r = rbBuscar(l.desc); const ok = r[0] && r[0].s >= 0.7 && (!r[1] || r[0].s - r[1].s >= 0.2); rb.cache.set(ck, { sug: r, c: ok ? r[0].p.c : '' }); }
-    const x = rb.cache.get(ck);
-    return x.c ? { c: x.c, auto: true, k, sug: x.sug } : { k, sug: x.sug };
-  }
-  async function rbAbrir() {
-    const caja = $('rbCont');
-    if (!rb.docs || !rb.cat) caja.innerHTML = '<p class="resumen">Cargando los XML y el catálogo de productos…</p>';
-    try {
-      await rbCatalogo();
-      await rbKdxCargar();
-      await rbNuevosCargar();
-      await rbPagos();
-      if (!rb.docs) { const s = await sincroDocs('xmlf'); rb.docs = s.docs.map((d) => ({ k: d.id, ...d.data() })); }
-    } catch (e) { rb.err = errorTexto(e); }
-    const provs = new Map();
-    (rb.docs || []).forEach((d) => { const r = d.emisor && d.emisor.ruc; if (!r) return; const x = provs.get(r) || { ruc: r, nom: d.emisor.nom, n: 0 }; x.n += 1; provs.set(r, x); });
-    rb.provs = [...provs.values()].sort((a, b) => a.nom.localeCompare(b.nom));
-    if (!rb.prov || !provs.has(rb.prov)) rb.prov = (rb.provs.find((p) => /ALFARO/i.test(p.nom)) || rb.provs[0] || {}).ruc || '';
-    $('rbProv').innerHTML = rb.provs.map((p) => `<option value="${esc(p.ruc)}"${p.ruc === rb.prov ? ' selected' : ''}>${esc(p.nom)} (${p.n})</option>`).join('');
-    await rbMapa(rb.prov);
-    rbPintar();
-  }
-  // Productos que no están en el catálogo ni en el kardex (se venden sin ingresar): se dan de alta aquí para el rebate.
-  // rebMap/_productos: { p: { 'N-xxxx': { n: nombre, l: laboratorio } } }
-  async function rbNuevosCargar() {
-    if (rb.nuevos) return;
-    rb.nuevos = {};
-    try { const s = await getDoc(doc(db, 'rebMap', '_productos')); if (s.exists()) rb.nuevos = s.data().p || {}; } catch (e) { console.warn('Productos nuevos del rebate:', e); }
-    Object.entries(rb.nuevos).forEach(([c, x]) => rbNuevoPoner(c, x));
-  }
-  function rbNuevoPoner(c, x) {
-    const p = { c, n: String(x.n || ''), l: String(x.l || ''), nuevo: true };
-    rb.porC.set(c, p);
-    const o = document.createElement('option'); o.value = `${c} · ${p.n} · ${p.l || 'sin laboratorio'}`; $('rbCatL').appendChild(o);
-  }
-  async function rbNuevoGuardar(c, x) {
-    rb.nuevos[c] = { ...(rb.nuevos[c] || {}), ...x };
-    const p = rb.porC.get(c); if (p) Object.assign(p, { n: rb.nuevos[c].n, l: rb.nuevos[c].l }); else rbNuevoPoner(c, rb.nuevos[c]);
-    await setDoc(doc(db, 'rebMap', '_productos'), { p: { [c]: { ...rb.nuevos[c], por: firma(), f: hoy() } }, act: serverTimestamp() }, { merge: true });
-  }
-  async function rbMapa(ruc) {
-    if (!ruc || rb.maps.has(ruc)) return;
-    try { const s = await getDoc(doc(db, 'rebMap', ruc)); rb.maps.set(ruc, s.exists() ? (s.data().m || {}) : {}); } catch (e) { rb.maps.set(ruc, {}); rb.err = 'No se pudo leer lo emparejado (' + errorTexto(e) + '). Revisa que las reglas de Firestore incluyan "rebMap".'; }
-  }
-  async function rbGuardar(ruc, cambios) { // { clave: código | '-' }
-    const m = rb.maps.get(ruc) || {};
-    Object.assign(m, cambios); rb.maps.set(ruc, m);
-    rbPintar();
-    try { await setDoc(doc(db, 'rebMap', ruc), { m: cambios, por: firma(), act: serverTimestamp() }, { merge: true }); }
-    catch (e) { msg('rbMsg', 'No se guardó: ' + errorTexto(e)); }
-  }
-  const rbGratis = (l) => (Number(l.valor) || 0) === 0 || (l.pu !== null && l.pu !== undefined && l.pu !== '' && Number(l.pu) === 0); // bonificación (operación gratuita)
-  function rbCalc() {
-    const ruc = rb.prov, P = new Map(), S = new Map(), lab = rb.lab.trim().toUpperCase(), t = rb.txt.trim().toUpperCase();
-    let docs = 0, nFa = 0, nNc = 0;
-    const ncSin = [], porDoc = [];
-    (rb.docs || []).filter((d) => d.emisor && d.emisor.ruc === ruc).map((d) => ({ d, fe: rbFechaEf(d) }))
-      .filter(({ d, fe }) => { if (fe.ok) return true; if ((!rb.desde || String(d.fecha).slice(0, 7) >= rb.desde) && (!rb.hasta || String(d.fecha).slice(0, 7) <= rb.hasta)) ncSin.push({ d, fe }); return false; }) // NC sin su factura: no se cuentan
-      .filter(({ fe }) => (!rb.desde || fe.f.slice(0, 7) >= rb.desde) && (!rb.hasta || fe.f.slice(0, 7) <= rb.hasta))
-      .sort((a, b) => esNC(a.d) - esNC(b.d)).forEach(({ d }) => { // primero las facturas: lo que aprenden sirve para sus NC
-      const sg = /CR[EÉ]DITO/.test(d.tipo) ? -1 : 1, kds = rbKdxDoc(d); docs += 1; if (sg < 0) nNc += 1; else nFa += 1;
-      const od = { d, cont: 0, sinE: 0, ign: 0, bon: 0, desc: 0 }; porDoc.push(od);
-      // Bonificaciones: en el XML vienen con "valor referencial" pero precio 0 (operación gratuita): no se cobran.
-      // Si la suma de lo cobrado pasa el total del documento, hay un descuento global: se reparte en proporción.
-      const tL = (l) => (l.total === null || l.total === undefined ? Number(l.valor) || 0 : Number(l.total) || 0);
-      const sumT = (d.lineas || []).filter((l) => !rbGratis(l)).reduce((a, l) => a + tL(l), 0), totD = Number(d.total) || 0;
-      const fac = totD > 0 && sumT - totD > 0.5 ? totD / sumT : 1; if (fac < 1) od.desc = r2(sumT - totD);
-      (d.lineas || []).forEach((l, i) => {
-        const grat = rbGratis(l), q = Number(l.cant) || 0, v = grat ? 0 : r2((Number(l.valor) || 0) * fac), tt = grat ? 0 : r2(tL(l) * fac), x = rbCodigo(ruc, l, kds[i]);
-        if (grat) { od.bon = r2(od.bon + tL(l)); if (sg < 0) return; }
-        if (x.ign) { od.ign = r2(od.ign + tt); return; }
-        if (!x.c) { od.sinE = r2(od.sinE + tt); } else od.cont = r2(od.cont + tt);
-        if (!x.c) { const u = S.get(x.k) || { k: x.k, cod: l.cod, desc: l.desc, n: 0, q: 0, v: 0, sug: x.sug }; u.n += 1; u.q += sg * q; u.v = r2(u.v + sg * v); S.set(x.k, u); return; }
-        const p = rb.porC.get(x.c), a = P.get(x.c) || { c: x.c, n: p.n, l: p.l, qc: 0, qn: 0, qb: 0, v: 0, t: 0, auto: false, kdx: false, items: new Map() };
-        if (x.kdx) a.kdx = true;
-        if (sg > 0 && v === 0) a.qb += q; else if (sg > 0) a.qc += q; else a.qn += q;
-        if (!(sg > 0 && v === 0)) { a.v = r2(a.v + sg * v); a.t = r2(a.t + sg * tt); }
-        if (x.auto) { a.auto = true; if (!a.items.has(x.k)) a.items.set(x.k, { k: x.k, cod: l.cod, desc: l.desc, sug: x.sug, c: x.c }); }
-        P.set(x.c, a);
-      });
-    });
-    // Facturas del proveedor que están en el kardex de LolFar pero aún no tienen XML: se cuentan con el kardex (provisional, hasta subir el XML)
-    let nKdx = 0;
-    if (rb.kdx && rb.kdx.size) {
-      const GEN = new Set(['DISTRIBUIDORA', 'DROGUERIA', 'DROG', 'DIST', 'SAC', 'EIRL', 'SRL', 'PERU', 'DEL', 'LOS', 'LAS', 'LABORATORIOS', 'LAB', 'CORPORACION', 'CORP', 'COMPANIA', 'CIA', 'IMPORTADORA', 'COMERCIAL', 'GRUPO']);
-      const sig = (x) => new Set(rbToks(x).filter((w) => w.length > 2 && !/^\d/.test(w) && !GEN.has(w)));
-      const sp = sig((rb.provs.find((x) => x.ruc === ruc) || {}).nom || ''), xmlK = new Set((rb.docs || []).filter((d) => d.emisor && d.emisor.ruc === ruc && !esNC(d)).map((d) => rbFacK(d.serie, d.num)));
-      const alias = new Set(); xmlK.forEach((k) => { const kd = rb.kdx.get(k); if (kd && kd.p) alias.add(kd.p); }); // el nombre con que LolFar registra a este proveedor
-      const delProv = (pn) => alias.has(pn) || [...sig(pn)].some((w) => sp.has(w));
-      rb.kdx.forEach((kd, k) => {
-        if (xmlK.has(k) || !delProv(kd.p || '') || (rb.desde && kd.ym < rb.desde) || (rb.hasta && kd.ym > rb.hasta)) return;
-        const i = k.lastIndexOf('-'), od = { d: { id: k, serie: k.slice(0, i), num: k.slice(i + 1), fecha: kd.ym + '-01', tipo: 'FACTURA', kdx: true }, cont: 0, sinE: 0, ign: 0, bon: 0, desc: 0 };
-        porDoc.push(od); nKdx += 1;
-        kd.l.forEach((c) => {
-          const cod = c[1], q = Number(c[3]) || 0, v = r2(q * (Number(c[4]) || 0)), tt = r2(v * 1.18);
-          if (!rb.porC.has(cod)) rb.porC.set(cod, { c: cod, n: c[2], l: '' });
-          const p = rb.porC.get(cod), a = P.get(cod) || { c: cod, n: p.n, l: p.l, qc: 0, qn: 0, qb: 0, v: 0, t: 0, auto: false, kdx: false, items: new Map() };
-          a.kdxProv = true;
-          if (v === 0) a.qb += q; else { a.qc += q; a.v = r2(a.v + v); a.t = r2(a.t + tt); od.cont = r2(od.cont + tt); }
-          P.set(cod, a);
-        });
-      });
-    }
-    const todos = [...P.values()];
-    const prods = todos.filter((a) => (!lab || String(a.l).toUpperCase().includes(lab)) && (!t || `${a.c} ${a.n}`.toUpperCase().includes(t))).sort((a, b) => b.v - a.v);
-    const labs = new Map();
-    todos.forEach((a) => { const x = labs.get(a.l || '(sin laboratorio)') || { l: a.l || '(sin laboratorio)', n: 0, q: 0, v: 0, t: 0 }; x.n += 1; x.q += a.qc - a.qn; x.v = r2(x.v + a.v); x.t = r2(x.t + a.t); labs.set(x.l, x); });
-    return { prods, todos, labs: [...labs.values()].sort((a, b) => b.v - a.v), sin: [...S.values()].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)), docs, nFa, nNc, ncSin, porDoc, nKdx };
-  }
-  // Cuadre con Ingreso de facturas (Pagos): factura por factura, lo de Pagos contra el XML y lo contado en el rebate
-  async function rbPagos() {
-    if (rb.pg || !puede('verPagos')) return;
-    try { const s = await sincroDocs('pagos'); rb.pg = []; rb.pgDocs = s.docs.map((x) => ({ id: x.id, ...x.data() })); s.docs.forEach((x) => { const d = x.data(); (d.filas || []).forEach((f) => { if (f.t === 'FA' || f.t === 'NC') rb.pg.push({ k: rbFacK(f.s, f.n), doc: `${f.s}-${f.n}`, f: String(f.f || ''), m: Number(f.m) || 0, t: f.t, dist: d.dist, per: d.per }); }); }); }
-    catch (e) { rb.pg = []; console.warn('Pagos para el cuadre:', e); }
-  }
-  function rbObsInfo(dists) { // observado y NC pendiente de cada factura (lo mismo que Observaciones), por 'SERIE-NUM'
-    const clave = [...dists].sort().join(',');
-    if (rb.obsInfo && rb.obsInfoK === clave) return rb.obsInfo;
-    const info = new Map(), grupos = new Map(), antes = pgObs;
-    (rb.pgDocs || []).filter((d) => dists.has(d.dist)).forEach((d) => { const k = `${d.emp}|${d.dist}`; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(d); });
-    try {
-      grupos.forEach((docs) => {
-        const dk = docs[0].dist; pgObs = obsMapDe(dk);
-        cruceFilas(docs, cruzar(docs, lineasDe), dk).forEach((x) => { if (!x.f || x.sinReg) return; info.set(rbFacK(x.f.s, x.f.n), { obs: x.c.obs, pend: x.pend, est: x.est, prods: x.c.lineas.map((l) => l.p).join(' · ') }); });
-      });
-    } catch (e) { console.warn('Observaciones para el cuadre:', e); }
-    pgObs = antes;
-    if (!rb.czPedido) { rb.czPedido = true; czAsegurar((rb.pgDocs || []).filter((d) => dists.has(d.dist)).flatMap((d) => (d.filas || []).map((f) => String(f.f || '').slice(0, 7))), () => { rb.obsInfo = null; rbPintar(); }); } // productos de las NC (XML) para saber qué sigue pendiente
-    rb.obsInfo = info; rb.obsInfoK = clave;
-    return info;
-  }
-  function rbCuadre(C) {
-    if (!rb.pg) return '';
-    const ruc = rb.prov, xs = (rb.docs || []).filter((d) => d.emisor && d.emisor.ruc === ruc), keys = new Set(xs.map((d) => rbFacK(d.serie, d.num)));
-    const dists = new Set(rb.pg.filter((p) => keys.has(p.k)).map((p) => p.dist)); // el distribuidor de Pagos que tiene facturas de este proveedor
-    if (!dists.size) return '<p class="quien">Cuadre con Ingreso de facturas: ninguna factura de este proveedor está registrada en Pagos.</p>';
-    const enRango = (f) => (!rb.desde || f.slice(0, 7) >= rb.desde) && (!rb.hasta || f.slice(0, 7) <= rb.hasta);
-    const pgs = rb.pg.filter((p) => p.t === 'FA' && dists.has(p.dist) && enRango(p.f)), cont = new Map(C.porDoc.filter((o) => !esNC(o.d)).map((o) => [rbFacK(o.d.serie, o.d.num), o]));
-    const xmlDe = new Map(xs.filter((d) => !esNC(d)).map((d) => [rbFacK(d.serie, d.num), d])), oi = rbObsInfo(dists);
-    const filas = new Map();
-    pgs.forEach((p) => filas.set(p.k, { k: p.k, doc: p.doc, f: p.f, pg: r2((filas.get(p.k) || {}).pg || 0) + p.m }));
-    cont.forEach((o, k) => { const x = filas.get(k) || { k, doc: o.d.id, f: o.d.fecha, pg: null }; x.o = o; filas.set(k, x); });
-    const lista = [...filas.values()].map((x) => {
-      const d = xmlDe.get(x.k), o = x.o, xt = d ? Number(d.total) || 0 : null, ct = o ? o.cont : 0, obs = [];
-      if (!d && o && o.d.kdx) obs.push('<b>sin XML: contada con el kardex de LolFar</b> <span class="quien">(provisional, costo + IGV; al subir el XML se cuenta con el XML)</span>');
-      else if (!d) obs.push('<b class="sube">falta el XML</b> (súbelo al Lector de XML)');
-      else if (!o) obs.push('fuera de las fechas elegidas');
-      if (x.pg === null) obs.push('<b class="sube">no está en Ingreso de facturas</b>');
-      else if (d && Math.abs(x.pg - xt) > 0.5) obs.push(`monto en Pagos distinto al XML (${mil(r2(x.pg - xt))})`);
-      if (o && o.sinE) obs.push(`<b>S/ ${mil(o.sinE)} sin emparejar</b> (empareja ese producto abajo y la diferencia pasa a 0)`);
-      if (o && o.ign) obs.push(`S/ ${mil(o.ign)} marcado "no es producto"`);
-      const ob = oi.get(x.k);
-      if (ob && ob.pend > TOL_NC) obs.unshift(`<span class="quien">NC pendiente de: ${esc(ob.prods.slice(0, 120))}</span>`);
-      else if (ob && ob.obs) obs.unshift(`<span class="quien">observado S/ ${mil(ob.obs)} · ${esc(ob.est)}</span>`);
-      if (o && o.bon) obs.push(`<span class="quien">bonificaciones gratuitas por S/ ${mil(o.bon)} (valor referencial, no se cobran ni se suman)</span>`);
-      if (o && o.desc) obs.push(`<span class="quien">descuento global de S/ ${mil(o.desc)} repartido entre sus productos</span>`);
-      if (d && o && Math.abs(xt - o.cont - o.sinE - o.ign) > 0.5) obs.push(`S/ ${mil(r2(xt - o.cont - o.sinE - o.ign))} del total del XML no está en sus productos (percepción, flete u otro cargo)`);
-      return { ...x, xt, ct, dif: r2((x.pg || 0) - ct), obs, pendNc: ob && ob.pend > TOL_NC ? ob.pend : 0 };
-    }).sort((a, b) => String(a.f).localeCompare(String(b.f)) || a.doc.localeCompare(b.doc));
-    const T = (k) => r2(lista.reduce((a, x) => a + (Number(x[k]) || 0), 0)), conDif = lista.filter((x) => Math.abs(x.dif) > 0.5), conPend = lista.filter((x) => x.pendNc);
-    return `<details${conDif.length || conPend.length ? ' open' : ''}><summary><b>Cuadre con Ingreso de facturas (Pagos)</b> · Pagos S/ ${mil(T('pg'))} · XML S/ ${mil(T('xt'))} · contado en rebate S/ ${mil(T('ct'))} · <b class="${Math.abs(T('dif')) > 0.5 ? 'sube' : ''}">diferencia S/ ${mil(T('dif'))}</b>${conDif.length ? ` en ${conDif.length} factura(s)` : ' · cuadra'}${conPend.length ? ` · <b class="baja">NC pendiente S/ ${mil(T('pendNc'))} en ${conPend.length} factura(s)</b> (se cuenta como comprado hasta que llegue la NC)` : ''}</summary>` +
-      '<div class="tabla" style="max-height:50vh;overflow:auto"><table><thead><tr><th>Factura</th><th>Fecha</th><th class="num">En Pagos</th><th class="num">Total XML</th><th class="num">Contado en rebate</th><th class="num" title="Lo que está en Pagos y el rebate no contó (sin XML, sin emparejar, etc.)">Diferencia</th><th class="num" title="Productos observados que aún esperan su nota de crédito (igual que en Observaciones)">NC pendiente</th><th>Motivo</th></tr></thead><tbody>' +
-      lista.map((x) => `<tr${x.pendNc ? ' style="background:#fdecea"' : (Math.abs(x.dif) > 0.5 ? ' style="background:#fff7e6"' : '')}><td>${esc(x.doc)}</td><td>${esc(dia(x.f))}</td><td class="num">${x.pg === null ? '—' : mil(x.pg)}</td><td class="num">${x.xt === null ? '—' : mil(x.xt)}</td><td class="num">${mil(x.ct)}</td><td class="num"><b>${Math.abs(x.dif) > 0.5 ? mil(x.dif) : ''}</b></td><td class="num baja"><b>${x.pendNc ? mil(x.pendNc) : ''}</b></td><td>${x.obs.join(' · ')}</td></tr>`).join('') +
-      `</tbody><tfoot><tr class="tot"><td colspan="2">TOTAL (${lista.length})</td><td class="num">${mil(T('pg'))}</td><td class="num">${mil(T('xt'))}</td><td class="num">${mil(T('ct'))}</td><td class="num">${mil(T('dif'))}</td><td class="num baja">${mil(T('pendNc'))}</td><td></td></tr></tfoot></table></div></details>`;
-  }
-  function rbPintar() {
-    const caja = $('rbCont'); if (!caja) return;
-    if (!rb.cat || !rb.docs) return;
-    const C = rbCalc(), ed = puede('reb'), q3 = (v) => (Math.round(v * 1000) / 1000).toLocaleString('es-PE');
-    const tot = { qc: 0, qn: 0, qb: 0, v: 0, t: 0 }; C.prods.forEach((a) => { tot.qc += a.qc; tot.qn += a.qn; tot.qb += a.qb; tot.v = r2(tot.v + a.v); tot.t = r2(tot.t + a.t); });
-    const sinV = r2(C.sin.reduce((s, u) => s + u.v, 0)), autos = C.todos.filter((a) => a.auto).flatMap((a) => [...a.items.values()]);
-    $('rbLabs').innerHTML = [...new Set(rb.cat.map((p) => p.l).concat(Object.values(rb.nuevos || {}).map((x) => x.l)).filter(Boolean))].sort().map((l) => `<option value="${esc(l)}">`).join(''); // todos los laboratorios del catálogo
-    const sel = (u) => `<div class="rbElegir">${(u.sug || []).length ? `<select class="rbSug">${u.sug.map((s) => `<option value="${esc(s.p.c)}"${s.p.c === u.c ? ' selected' : ''}>${esc(`${s.p.c} · ${s.p.n} · ${s.p.l}`)}</option>`).join('')}<option value="">— ninguno de estos: buscar abajo —</option></select>` : '<span class="quien">Sin sugerencias: búscalo abajo</span>'}<input class="rbPick" list="rbCatL" placeholder="O busca en el catálogo: código o nombre"></div>`;
-    const filaSin = (u, auto) => `<tr data-k="${esc(u.k)}"><td><b>${esc(u.desc)}</b>${u.cod ? `<div class="quien">Cód. proveedor ${esc(u.cod)}</div>` : ''}</td>${auto ? '' : `<td class="num">${u.n}</td><td class="num">${q3(u.q)}</td><td class="num">${mil(u.v)}</td>`}<td style="min-width:320px">${ed ? sel(u) : esc((u.sug || []).map((s) => s.p.n).join(' / '))}</td>` +
-      `<td style="white-space:nowrap">${ed ? `<button class="mini pri rbUsar">${auto ? 'Confirmar' : 'Usar'}</button> <button class="mini rbIgn" title="No es un producto (descuento, flete, etc.): no se cuenta">No es producto</button>${auto ? '' : ` <button class="mini rbNuevo" title="No está en el catálogo ni en el kardex (se vende sin ingresar): darlo de alta para el rebate con este nombre y su laboratorio">Producto nuevo</button>`}` : ''}` +
-      (ed && !auto ? `<div class="rbNuevoF oculto" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;min-width:260px"><input class="rbNN" value="${esc(u.desc)}" placeholder="Nombre del producto"><input class="rbNL" list="rbLabs" placeholder="Laboratorio (escribe o elige)"><button class="mini pri rbNG">Guardar producto nuevo</button></div>` : '') + '</td></tr>';
-    caja.innerHTML = (rb.err ? `<div class="msg err">${esc(rb.err)}</div>` : '') +
-      (!rb.cat.length ? '<div class="msg err">No se pudo cargar el catálogo de productos. Súbelo en Productos (administrador).</div>' : `<p class="quien" style="margin:0 0 8px">Catálogo: ${rb.cat.length.toLocaleString('es-PE')} productos (${esc(rb.fuente || '')}) · Kardex LolFar: ${rb.kdx && rb.kdx.size ? `${rb.kdx.size.toLocaleString('es-PE')} facturas de compra` : 'sin cargar (súbelo para emparejar por factura)'}</p>`) + (rb.kdxErr ? `<div class="msg err">${esc(rb.kdxErr)}</div>` : '') +
-      '<div class="kpis">' +
-      `<div class="kpi"><b>Documentos</b><strong>${C.docs}</strong><small>${C.nFa} facturas · ${C.nNc} notas de crédito (en el mes de su factura)${C.nKdx ? ` · <b>+ ${C.nKdx} factura(s) sin XML contadas con el kardex de LolFar (provisional)</b>` : ''}${C.ncSin.length ? ` · <b class="sube">${C.ncSin.length} NC sin su factura: no se cuentan</b>` : ''}</small></div>` +
-      `<div class="kpi" style="border-color:var(--marca);background:var(--suave)"><b>${rb.lab ? esc(rb.lab) : 'Neto comprado'}</b><strong>S/ ${mil(tot.t)}</strong><small>con IGV · sin IGV S/ ${mil(tot.v)}</small></div>` +
-      `<div class="kpi"${C.sin.length ? ' style="border-color:#e0a800"' : ''}><b>Sin emparejar</b><strong>${C.sin.length}</strong><small>S/ ${mil(sinV)} sin IGV (no suman)</small></div>` +
-      '</div>' +
-      rbCuadre(C) +
-      `<h3 class="sub">Por laboratorio <span class="quien">clic para ver sus productos</span></h3><div class="tabla" style="max-height:280px;overflow:auto"><table><thead><tr><th>Laboratorio</th><th class="num">Productos</th><th class="num">Unidades netas</th><th class="num">Neto sin IGV</th><th class="num">Neto con IGV</th></tr></thead><tbody>` +
-      C.labs.map((x) => `<tr class="click${x.l === rb.lab ? ' sel' : ''}" data-lab="${esc(x.l)}"${x.l === rb.lab ? ' style="background:var(--suave)"' : ''}><td><b>${esc(x.l)}</b></td><td class="num">${x.n}</td><td class="num">${q3(x.q)}</td><td class="num">${mil(x.v)}</td><td class="num">${mil(x.t)}</td></tr>`).join('') + '</tbody></table></div>' +
-      `<h3 class="sub">Productos${rb.lab ? ' · ' + esc(rb.lab) : ''}</h3><div class="tabla" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Código</th><th>Producto</th><th>Laboratorio</th><th class="num">Comprado</th><th class="num">NC (devuelto)</th><th class="num">Cantidad neta</th><th class="num">Bonif.</th><th class="num">Neto sin IGV</th><th class="num">Neto con IGV</th></tr></thead><tbody>` +
-      (C.prods.map((a) => `<tr><td>${String(a.c).startsWith('N-') ? '<span class="est e0" title="Producto dado de alta en el rebate (no está en el catálogo)">nuevo</span>' : esc(a.c)}</td><td>${esc(a.n)}${a.auto ? ' <span class="est e0" title="Emparejado automáticamente: revísalo abajo">auto</span>' : (a.kdx ? ' <span class="est e2" title="Emparejado con el kardex de LolFar: el mismo producto en la misma factura">factura</span>' : '')}${a.kdxProv ? ' <span class="est e1" title="Incluye compras de facturas sin XML, tomadas del kardex de LolFar (costo + IGV): provisional hasta subir el XML">kardex</span>' : ''}</td><td>${String(a.c).startsWith('N-') && ed ? `<input class="rbLabEd" data-c="${esc(a.c)}" list="rbLabs" value="${esc(a.l)}" placeholder="Elige el laboratorio" style="width:100%;min-width:160px">` : esc(a.l)}</td><td class="num">${q3(a.qc)}</td><td class="num">${a.qn ? q3(-a.qn) : ''}</td><td class="num"><b>${q3(a.qc - a.qn)}</b></td><td class="num">${a.qb ? q3(a.qb) : ''}</td><td class="num"><b>${mil(a.v)}</b></td><td class="num">${mil(a.t)}</td></tr>`).join('') || '<tr><td colspan="9" class="vacio">Sin productos con estos filtros</td></tr>') +
-      `</tbody><tfoot><tr class="tot"><td colspan="3">TOTAL${rb.lab ? ' ' + esc(rb.lab) : ''}</td><td class="num">${q3(tot.qc)}</td><td class="num">${tot.qn ? q3(-tot.qn) : ''}</td><td class="num">${q3(tot.qc - tot.qn)}</td><td class="num">${tot.qb ? q3(tot.qb) : ''}</td><td class="num">${mil(tot.v)}</td><td class="num">${mil(tot.t)}</td></tr></tfoot></table></div>` +
-      (C.ncSin.length ? `<h3 class="sub">Notas de crédito sin su factura en los XML (${C.ncSin.length}) <span class="quien">no suman ni restan: sube el XML de la factura que afectan y se descontarán en el mes de esa factura</span></h3><div class="tabla" style="max-height:40vh;overflow:auto"><table><thead><tr><th>Nota de crédito</th><th>Emitida</th><th>Afecta a</th><th>Productos</th><th class="num">Sin IGV</th></tr></thead><tbody>` +
-        C.ncSin.sort((a, b) => String(b.d.fecha).localeCompare(String(a.d.fecha))).map(({ d, fe }) => `<tr><td>${esc(d.id)}</td><td>${esc(dia(d.fecha))}</td><td>${fe.ref ? `<b>${esc(d.ref)}</b>${fe.mesK ? `<div class="quien">en el kardex: ${esc(perTxt(fe.mesK))}</div>` : ''}` : '<span class="quien">la NC no indica la factura</span>'}</td><td>${esc((d.lineas || []).map((l) => `${l.desc} (${l.cant})`).join(' · ').slice(0, 160))}</td><td class="num">${mil(-(Number(d.base) || (d.lineas || []).reduce((a, l) => a + (Number(l.valor) || 0), 0)))}</td></tr>`).join('') + '</tbody></table></div>' : '') +
-      (C.sin.length ? `<h3 class="sub">Productos del XML sin emparejar (${C.sin.length}) <span class="quien">elige el producto del catálogo; queda guardado para los siguientes XML de este proveedor</span></h3><div class="tabla" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Descripción en el XML</th><th class="num">Líneas</th><th class="num">Cantidad</th><th class="num">Sin IGV</th><th>Producto del catálogo</th><th></th></tr></thead><tbody>${C.sin.map((u) => filaSin(u)).join('')}</tbody></table></div>` : '') +
-      (autos.length ? `<details${rb.verAuto ? ' open' : ''} id="rbAutoD"><summary><b>Emparejados automáticamente (${autos.length})</b> · revisa y confirma${ed ? ' <button class="mini" id="rbConfTodo">Confirmar todos</button>' : ''}</summary><div class="tabla" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Descripción en el XML</th><th>Producto del catálogo</th><th></th></tr></thead><tbody>${autos.map((u) => filaSin(u, true)).join('')}</tbody></table></div></details>` : '');
-  }
-  $('rbProv').addEventListener('change', async (e) => { rb.prov = e.target.value; rb.lab = ''; $('rbLab').value = ''; await rbMapa(rb.prov); rbPintar(); });
-  ['rbDesde', 'rbHasta'].forEach((id) => $(id).addEventListener('change', (e) => { rb[id === 'rbDesde' ? 'desde' : 'hasta'] = e.target.value; rbPintar(); }));
-  $('rbLab').addEventListener('change', (e) => { rb.lab = e.target.value; rbPintar(); });
-  $('rbTxt').addEventListener('input', (e) => { rb.txt = e.target.value; clearTimeout(rb.tm); rb.tm = setTimeout(rbPintar, 250); });
-  $('rbQuitar').addEventListener('click', () => { rb.lab = ''; rb.txt = ''; rb.desde = ''; rb.hasta = ''; ['rbLab', 'rbTxt', 'rbDesde', 'rbHasta'].forEach((id) => { $(id).value = ''; }); rbPintar(); });
-  $('rbKdxBtn').addEventListener('click', () => { if (!puede('reb')) { msg('rbMsg', 'No tienes permiso para emparejar productos.'); return; } $('rbKdxArch').click(); });
-  $('rbKdxArch').addEventListener('change', (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) rbKdxSubir(fs); });
-  $('rbCont').addEventListener('change', (e) => { // laboratorio de un producto nuevo
-    const i = e.target.closest('.rbLabEd'); if (!i) return;
-    rbNuevoGuardar(i.dataset.c, { l: txt(i.value.trim().toUpperCase(), 80) }).then(() => rbPintar()).catch((err) => msg('rbMsg', 'No se guardó: ' + errorTexto(err)));
-  });
-  $('rbExcel').addEventListener('click', () => {
-    const C = rbCalc();
-    exportar(`rebate-${(rb.provs.find((p) => p.ruc === rb.prov) || {}).nom || rb.prov}${rb.lab ? '-' + rb.lab : ''}`, [['Código', 'c'], ['Producto', 'n'], ['Laboratorio', 'l'], ['Comprado', 'qc'], ['NC (devuelto)', (a) => -a.qn], ['Cantidad neta', (a) => a.qc - a.qn], ['Bonificación', 'qb'], ['Neto sin IGV', 'v'], ['Neto con IGV', 't'], ['Emparejado', (a) => (a.auto ? 'automático' : 'confirmado')]], C.prods);
-  });
-  $('rbCont').addEventListener('click', (e) => {
-    const fl = e.target.closest('tr[data-lab]');
-    if (fl) { rb.lab = rb.lab === fl.dataset.lab ? '' : fl.dataset.lab; $('rbLab').value = rb.lab; rbPintar(); return; }
-    if (e.target.id === 'rbConfTodo') { e.preventDefault(); const C = rbCalc(), c = {}; C.todos.forEach((a) => a.items.forEach((u) => { c[u.k] = u.c; })); rb.verAuto = true; rbGuardar(rb.prov, c); return; }
-    const tr = e.target.closest('tr[data-k]'); if (!tr) return;
-    if (e.target.classList.contains('rbNuevo')) { tr.querySelector('.rbNuevoF').classList.toggle('oculto'); tr.querySelector('.rbNL').focus(); return; }
-    if (e.target.classList.contains('rbNG')) {
-      const n = tr.querySelector('.rbNN').value.trim(), l = tr.querySelector('.rbNL').value.trim().toUpperCase();
-      if (!n) { msg('rbMsg', 'Escribe el nombre del producto.'); return; }
-      const c = 'N-' + Date.now().toString(36).toUpperCase();
-      e.target.disabled = true;
-      rbNuevoGuardar(c, { n: txt(n, 140), l: txt(l, 80) }).then(() => { msg('rbMsg', `Producto nuevo "${n}"${l ? ' de ' + l : ''} guardado. Ya cuenta en el rebate.`, 'ok'); return rbGuardar(rb.prov, { [tr.dataset.k]: c }); }).catch((err) => { e.target.disabled = false; msg('rbMsg', 'No se guardó: ' + errorTexto(err)); });
-      return;
-    }
-    if (e.target.classList.contains('rbIgn')) { rbGuardar(rb.prov, { [tr.dataset.k]: '-' }); return; }
-    if (e.target.classList.contains('rbUsar')) {
-      const pick = tr.querySelector('.rbPick').value.trim(), c = pick ? pick.split(' · ')[0].trim() : tr.querySelector('.rbSug').value;
-      if (!c || !rb.porC.has(c)) { msg('rbMsg', 'Elige un producto del catálogo (de la lista o búscalo por código o nombre).'); return; }
-      rb.verAuto = !!tr.closest('#rbAutoD'); rbGuardar(rb.prov, { [tr.dataset.k]: c });
-    }
-  });
+    vSeg: 'Qué se entregó al proveedor y qué falta', vPagos: 'Facturas, NC y letras de distribuidores', vCxp: 'Demás proveedores, programación y resumen',
+    vXml: 'Subir XML o ZIP de facturas y ver lo que dicen', vUsuarios: 'Accesos y permisos', vCat: 'Catálogo de productos', vListas: 'Proveedores, laboratorios y motivos' };
   /* =====================  CONTROL DE INGRESO  =====================
      La jefa de almacén revisa lo que se ingresó a LolFar de cada factura: por cada producto con error marca qué está mal
      (mal digitado, lote, cantidad, vencimiento, otra descripción…). Así se miden los errores de ingreso por tipo y proveedor. */
@@ -10984,24 +9682,18 @@
     if (visible('vPedidos')) K.push(['vPedidos', num('nPed'), 'Pedidos por dar conformidad', true]);
     if (visible('vPend')) K.push(['vPend', num('nPend'), 'Productos por devolver', true]);
     if (visible('vDev')) K.push(['vDev', num('nDev'), 'Devueltos pendientes de NC', true]);
-    if (visible('vCot')) {
-      const e = ct.lista.map(ctEstado);
-      K.push(['vCot', e.filter((x) => /^RESPONDIDA|^CORREGIDA/.test(x)).length, 'Cotizaciones por revisar', true]);
-      K.push(['vCot', e.filter((x) => /^ENVIADA|EN PROCESO|VENCIDA|^OBSERVADA/.test(x)).length, 'Cotizaciones esperando al proveedor', false]);
-      K.push(['vCot', e.filter((x) => /POR LLEGAR|PARCIAL/.test(x)).length, 'Pedidos aprobados por llegar', false]);
-    }
     if (visible('vXml')) K.push(['vXml', num('nXml'), 'XML nuevos llegados por correo', true]);
     const f = new Date(), fecha = `${DIAS[f.getDay()].toLowerCase()} ${f.getDate()} de ${MESES[f.getMonth() + 1].toLowerCase()} de ${f.getFullYear()}`;
     const grupos = [...document.querySelectorAll('#lado .navGrupo')].map((g) => ({ t: (g.querySelector('.navG') || {}).textContent || '', vs: [...g.querySelectorAll('button:not(.oculto)')].map((b) => b.dataset.v).filter((v) => v && v !== 'vInicio') })).filter((g) => g.vs.length);
     // Arco: los módulos más usados (los que tiene este usuario); el resto va debajo como botones pequeños
-    const todos = grupos.flatMap((g) => g.vs), pref = ['vPedidos', 'vNuevo', 'vPend', 'vCot', 'vPagos', 'vXml', 'vResPag', 'vDev', 'vSeg', 'vDash'];
+    const todos = grupos.flatMap((g) => g.vs), pref = ['vPedidos', 'vNuevo', 'vPend', 'vPagos', 'vXml', 'vResPag', 'vDev', 'vSeg'];
     // Arco: primero lo que el usuario tiene habilitado (al centro); alrededor, con candado, el resto de los principales
     let okA = pref.filter((v) => todos.includes(v) && !sinAcc(v));
     if (okA.length < 7) okA = okA.concat(todos.filter((v) => !sinAcc(v) && !okA.includes(v))).slice(0, 7);
     const lock = pref.filter((v) => todos.includes(v) && sinAcc(v)).slice(0, Math.max(0, 7 - okA.length)), mitad = Math.ceil(lock.length / 2);
     const arco = okA.length >= 7 ? okA.slice(0, 7) : lock.slice(0, mitad).concat(okA, lock.slice(mitad));
     const resto = todos.filter((v) => !arco.includes(v));
-    const avisos = { vPedidos: num('nPed'), vPend: num('nPend'), vDev: num('nDev'), vXml: num('nXml'), vCot: visible('vCot') ? ct.lista.map(ctEstado).filter((x) => /^RESPONDIDA|^CORREGIDA/.test(x)).length : 0 };
+    const avisos = { vPedidos: num('nPed'), vPend: num('nPend'), vDev: num('nDev'), vXml: num('nXml') };
     const hi = arco.includes('vPagos') && !sinAcc('vPagos') ? 'vPagos' : (arco.find((v) => !sinAcc(v)) || arco[Math.floor(arco.length / 2)]);
     const nodos = arco.map((v, i) => {
       const a = Math.PI * (1 - (i + 0.5) / arco.length), x = 50 + 41 * Math.cos(a), y = 92 - 70 * Math.sin(a); // % del ancho y del alto del arco
@@ -11034,8 +9726,8 @@
   });
   $('velo').addEventListener('click', () => document.body.classList.remove('menuAbierto'));
 
-  /* ---------- Ventanas de cada módulo dentro del menú (Pagos, Cuentas por pagar y Cotizaciones) ---------- */
-  const MENU_SUB = { vCxp: 'cpSub', vCot: 'ctSub' };
+  /* ---------- Ventanas de cada módulo dentro del menú (Pagos y Cuentas por pagar) ---------- */
+  const MENU_SUB = { vCxp: 'cpSub' };
   function menuSubPintar() {
     Object.entries(MENU_SUB).forEach(([v, id]) => {
       const bot = document.querySelector(`#lado nav button[data-v="${v}"]`), orig = $(id);

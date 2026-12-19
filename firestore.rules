@@ -41,7 +41,7 @@ service cloud.firestore {
     // Un documento por empresa + distribuidor + mes a pagar, con sus facturas y NC adentro.
     // Quitar filas (eliminar o mover) exige el permiso "pagosBorrar".
     match /pagos/{id} {
-      allow read: if puede('verPagos') || puede('verDash') || puede('verEnt') || puede('verObs') || puede('verSegC');
+      allow read: if puede('verPagos') || puede('verEnt') || puede('verObs') || puede('verSegC');
       allow create: if puede('pagos');
       allow update: if puede('pagos')
         && (puede('pagosBorrar') || request.resource.data.filas.size() >= resource.data.filas.size());
@@ -49,7 +49,7 @@ service cloud.firestore {
     }
     // Facturas por pagar de los proveedores menores: un documento por empresa + mes
     match /cxp/{id} {
-      allow read: if puede('verPagos') || puede('verDash') || puede('verEnt');
+      allow read: if puede('verPagos') || puede('verEnt');
       allow create: if puede('pagos');
       allow update: if puede('pagos')
         && (puede('pagosBorrar') || request.resource.data.filas.size() >= resource.data.filas.size());
@@ -98,7 +98,7 @@ service cloud.firestore {
     // Un documento por empresa + mes de pago, con sus documentos y la programación de letras adentro.
     // Quitar documentos exige el permiso "cxpBorrar".
     match /cpm/{id} {
-      allow read: if puede('verCxp') || puede('verPagos') || puede('verDash') || puede('verEnt');
+      allow read: if puede('verCxp') || puede('verPagos') || puede('verEnt');
       allow create: if puede('cxp');
       allow update: if puede('cxp')
         && (puede('cxpBorrar') || request.resource.data.filas.size() >= resource.data.filas.size());
@@ -110,51 +110,17 @@ service cloud.firestore {
       allow read: if puede('verEnt');
       allow write: if puede('ent');
     }
-    // Cotizaciones. cot = lo interno; cotPub = lo que ve y llena el proveedor.
-    // El proveedor no inicia sesión: solo puede abrir SU documento si conoce el enlace y su código (no puede listar),
-    // y mientras esté abierta solo puede cambiar sus respuestas y sus mensajes.
-    match /config/cot {
-      allow read: if puede('verCot');
-      allow write: if puede('cot');
-    }
-    match /cot/{id} {
-      allow read: if puede('verCot');
-      allow create, delete: if puede('cot');
-      allow update: if puede('cot') || puede('cotAprobar') || puede('cotRec');
-    }
-    match /cotPub/{id} {
-      allow get: if true;
-      allow list: if request.auth != null && puede('verCot');
-      allow create, delete: if request.auth != null && puede('cot');
-      // Una vez enviada, el proveedor solo puede escribir mensajes; vuelve a poder editar cuando Compras la observa.
-      allow update: if (resource.data.estado == 'abierta'
-          && request.resource.data.chat.size() <= 200
-          && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chat'])
-            || (resource.data.enviado != true
-              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resp', 'respNom', 'respFecha', 'enviado', 'chat']))))
-        || (request.auth != null && (puede('cot') || puede('cotAprobar')));
-    }
     // Lector de XML: solo la información leída de cada factura o nota (no el archivo)
     match /xmlf/{id} {
       // quien observa productos también puede leer el XML de esa factura (para elegir el producto y su precio);
       // quien registra pedidos, para que el proveedor salga solo al escribir la factura
-      allow read: if puede('verXml') || puede('observar') || puede('verObs') || puede('verReb') || puede('pedidos') || puede('verSegC');
+      allow read: if puede('verXml') || puede('observar') || puede('verObs') || puede('pedidos') || puede('verSegC');
       allow write: if puede('xml');
     }
     // XML original completo (comprimido) de cada comprobante: se lee solo al pedir "XML original"
     match /xmlRaw/{id} {
       allow read: if puede('verXml');
       allow write: if puede('xml');
-    }
-    // Rebate: productos del XML emparejados con el catálogo, un documento por proveedor (RUC)
-    match /rebMap/{ruc} {
-      allow read: if puede('verReb');
-      allow write: if puede('reb');
-    }
-    // Rebate: compras del kardex de LolFar por factura (un documento por mes)
-    match /rebKdx/{mes} {
-      allow read: if puede('verReb');
-      allow write: if puede('reb');
     }
     // XML que llegan por correo (los deja el script de Gmail). La página los lee y marca el resultado.
     match /xmlBuzon/{id} {
