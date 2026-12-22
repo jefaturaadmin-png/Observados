@@ -7368,6 +7368,13 @@
       CP_EMP.forEach((e) => {
         const d = docsP.find((x) => x.dist === di.k && x.emp === e.k);
         if (!d && e.k !== 'SOC') return;
+        if (d && lg2(d)) { // letras en dos programaciones: una fila por grupo, cada una con sus letras, cuota e inicio
+          [[1, (d.filas || []).filter((f) => f.lg !== 2), d.letras, d.desde], [2, (d.filas || []).filter((f) => f.lg === 2), d.letras2, d.desde2]].forEach(([g, fs, nl, de]) => {
+            const imp1 = r2(fs.reduce((s0, f) => s0 + (Number(f.m) || 0), 0)), n1 = Number(nl) || 0, ini = n1 ? (de || diasHabiles(`${per}-01`, 1).dias[0]) : '';
+            filas2.push({ sec: 'D', n: `${di.nombre}${rpEmpTxt(e.k)} · grupo ${g}`, imp: imp1, fa: imp1, c: n1 ? `${String(n1).padStart(2, '0')} LETRAS` : 'FALTA DEFINIR LETRAS', d: n1 ? r2(imp1 / n1) : '', ini: rpDia(ini) });
+          });
+          return;
+        }
         const imp = d ? r2((d.filas || []).reduce((s, f) => s + (Number(f.m) || 0), 0)) : 0, pago = d ? modoPago(d) : di.pago, n = d && pago === 'letras' ? (Number(d.letras) || 0) : 0;
         const desde = d && n ? (d.desde || diasHabiles(`${per}-01`, 1).dias[0]) : '';
         filas2.push({ sec: 'D', n: di.nombre + rpEmpTxt(e.k), imp, fa: imp, c: !d ? '' : (pago === 'letras' ? (n ? `${String(n).padStart(2, '0')} LETRAS` : 'FALTA DEFINIR LETRAS') : (pago === 'fecha' ? 'FECHA POR FACTURA' : 'SEGÚN VENCIMIENTO')), d: n ? r2(imp / n) : '', ini: rpDia(desde) });
