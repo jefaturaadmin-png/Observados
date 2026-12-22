@@ -4566,6 +4566,21 @@
       return { t: 'FALTA NOTA CRED', ok: false };
     });
   }
+  // En letras se puede programar una parte aparte (grupo 2): mismo mes, otras letras y otra fecha de inicio
+  const lg2 = (d) => modoPago(d) === 'letras' && (d.filas || []).some((f) => f.lg === 2);
+  function resumenFilasGrupos(d) {
+    if (!lg2(d)) return resumenFilas(resumenDatos(d));
+    const fs = d.filas || [], d1 = { ...d, filas: fs.filter((f) => f.lg !== 2) }, d2 = { ...d, filas: fs.filter((f) => f.lg === 2), letras: d.letras2 ?? null, desde: d.desde2 || '' };
+    return [{ cls: 'txt1', c: [`GRUPO 1 · PRIMERA PROGRAMACIÓN DE ${perTxt(d.per)}`] }].concat(resumenFilas(resumenDatos(d1)), [{ cls: '', c: [] }, { cls: '', c: [] }, { cls: 'txt1', c: [`GRUPO 2 · SEGUNDA PROGRAMACIÓN DE ${perTxt(d.per)}`] }], resumenFilas(resumenDatos(d2)));
+  }
+  function rpGrupo2Caja(d, edita) { // elegir qué facturas y NC van en la segunda programación (letras)
+    if (modoPago(d) !== 'letras' || !(d.filas || []).length) return '';
+    const fs = (d.filas || []).filter((f) => f.n), n2 = fs.filter((f) => f.lg === 2);
+    const tot2 = r2(n2.reduce((a, f) => a + (Number(f.m) || 0), 0));
+    return `<details class="caja" style="padding:10px 14px"${n2.length ? ' open' : ''}><summary><b>Programar una parte aparte (grupo 2)</b> <span class="quien">${n2.length ? `${n2.length} documento(s) · S/ ${mil(tot2)} con su propia programación` : 'para cuando una factura se programa ahora y las demás después, en el mismo mes'}</span></summary>` +
+      `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0">${fs.map((f) => `<label style="margin:0;display:inline-flex;gap:5px;align-items:center;font-weight:500${f.t === 'NC' ? ';color:var(--rojo)' : ''}"><input type="checkbox" class="rLg" data-i="${esc(f.i)}"${f.lg === 2 ? ' checked' : ''}${edita ? '' : ' disabled'}> ${esc(f.t)} ${esc(f.s)}-${esc(f.n)} <span class="quien">${mil(f.m)}</span></label>`).join('')}</div>` +
+      (n2.length ? `<div class="herr" style="margin:0"><b>Grupo 2:</b><label style="margin:0" for="rLetras2">N° de letras</label><input id="rLetras2" type="number" min="0" max="60" style="width:80px" value="${esc(d.letras2 ?? '')}"${edita ? '' : ' disabled'}><label style="margin:0" for="rDesde2">Desde</label><input id="rDesde2" type="date" value="${esc(d.desde2 || '')}"${edita ? '' : ' disabled'}>${edita ? '<button id="rGuardar2">Guardar programación del grupo 2</button>' : ''}<span class="quien">El grupo 1 usa los datos de arriba. Sale en el reporte debajo del grupo 1.</span></div>` : '') + '</details>';
+  }
   function resumenFilas(R) {
     const out = [], fila = (cls, c, x) => out.push({ cls, c: c || [], ...(x || {}) });
     const cab = (g, h) => { fila('emp', [R.emp.nombre]); fila('ruc', [`RUC ${R.emp.ruc}`]); fila(''); fila('prov', [R.dist.nombre]); fila(''); fila('cab', ['PROVEEDOR', 'FECHA', 'TIPO', 'SERIE', 'NUMERO', 'TOTAL', g || '', h || '']); };
@@ -4789,10 +4804,10 @@
       (conLetras ? `<div class="kpi"><b>${R.letras || '—'} letras de</b><strong>${R.cuota === null ? '—' : 'S/ ' + mil(R.cuota)}</strong><small>${R.cal.dias.length ? `${esc(dia(R.cal.dias[0]))} al ${esc(dia(R.cal.dias[R.cal.dias.length - 1]))}` : 'falta definir'}</small></div>` : '') +
       (R.ret ? `<div class="kpi"><b>Retención 3%</b><strong class="baja">S/ ${mil(Math.abs(R.ret))}</strong><small>${conCuotas ? `${R.CP.cuadros.filter((c) => c.retTxt.startsWith('RET')).length} grupo(s)` : `${R.normales.filter((f) => (R.CP.R.get(f.i) || {}).q).length} factura(s)`}</small></div>` : '') +
       `<div class="kpi"><b>Devoluciones totales</b><strong>${R.dev.length}</strong><small>S/ ${mil(R.dev.reduce((s, f) => s + Number(f.m), 0))}</small></div>` +
-      '</div>' + (conCuotas ? pgCuadros(R.CP, edita) : '') + rpRetCaja(R, edita) + '<div class="tabla xlHoja"><table>' +
+      '</div>' + (conCuotas ? pgCuadros(R.CP, edita) : '') + rpRetCaja(R, edita) + rpGrupo2Caja(d, edita) + '<div class="tabla xlHoja"><table>' +
       `<colgroup><col style="width:34px">${RES_ANCHOS.map((w) => `<col style="width:${w}px">`).join('')}</colgroup>` +
       `<tr><th></th>${'ABCDEFGH'.split('').map((l) => `<th>${l}</th>`).join('')}</tr>` +
-      resumenTrs(resumenFilas(R), true) +
+      resumenTrs(resumenFilasGrupos(d), true) +
       '</table></div>';
   }
   function pgCuadros(CP, edita) { // grupos del mes con su programación (como el Detalle del mes de Cuentas por pagar)
@@ -4812,6 +4827,7 @@
       return;
     }
     if (e.target.id === 'rAnt') { resAnt = e.target.checked; return pintarPagos(true); }
+    if (e.target.classList.contains('rLg')) { const d = pgDoc(); if (!d || !puede('pagos')) return; const i = e.target.dataset.i, v = e.target.checked; try { await pgGuardar(d.per, (l) => { const x = l.find((y) => y.i === i); if (x) { if (v) x.lg = 2; else delete x.lg; } }, 'Programación grupo 2', v ? 'agregó un documento' : 'quitó un documento'); } catch (err) { msg('rMsg', errorTexto(err)); } return; }
     if (e.target.id === 'rNcBajo') { const d = pgDoc(); if (!d) return; try { await updateDoc(doc(db, 'pagos', d.id), { ncBajo: e.target.checked ? true : deleteField(), act: serverTimestamp(), actPor: firma() }); } catch (err) { msg('gMsg', errorTexto(err)); } return; }
     if (e.target.id === 'rModo') { const d = pgDoc(); if (!d) return; try { await updateDoc(doc(db, 'pagos', d.id), { modo: e.target.value, act: serverTimestamp(), actPor: firma() }); pgLog('Forma de pago', (MODOS.find((x) => x[0] === e.target.value) || [])[1] || e.target.value, d.per).catch(console.error); } catch (err) { msg('rMsg', errorTexto(err)); } }
   });
@@ -4819,6 +4835,12 @@
     const d = pgDoc();
     if (!d) return;
     if (e.target.classList.contains('rProg')) { const D = cpDeDoc(resumenDatos(d).dProg); return cpProgramar(e.target.dataset.k, { C: cpCalc(D), D, guardar: (fn, a, det) => pgGuardarCp(d, fn, a, det), msgId: 'rMsg' }); }
+    if (e.target.id === 'rGuardar2') {
+      const n = $('rLetras2').value === '' ? null : Number($('rLetras2').value);
+      if (n !== null && !(n >= 0 && n <= 60 && Number.isInteger(n))) return msg('rMsg', 'El número de letras debe ser un entero entre 0 y 60.');
+      try { await updateDoc(doc(db, 'pagos', d.id), { letras2: n, desde2: $('rDesde2').value || '', act: serverTimestamp(), actPor: firma() }); pgLog('Programación grupo 2', `${n ?? 0} letras desde ${dia($('rDesde2').value) || 'el primer día hábil'}`, d.per).catch(console.error); } catch (err) { msg('rMsg', errorTexto(err)); }
+      return;
+    }
     if (e.target.id === 'rGuardar') {
       const n = $('rLetras').value === '' ? null : Number($('rLetras').value);
       if (n !== null && !(n >= 0 && n <= 60 && Number.isInteger(n))) return msg('rMsg', 'El número de letras debe ser un entero entre 0 y 60.');
@@ -4834,7 +4856,7 @@
       if (!$('dlg').open) $('dlg').showModal();
     } else if (e.target.id === 'rExcel') {
       const R = resumenDatos(d);
-      const fr = resumenFilas(R);
+      const fr = resumenFilasGrupos(d);
       resumenXls(`${R.dist.k}-${R.emp.k}-${d.per}`, fr);
     } else if (e.target.id === 'rExcelNc') {
       const R = resumenDatos(d), fr = resumenNcFilas(R);
