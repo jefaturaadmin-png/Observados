@@ -4622,7 +4622,11 @@
     const rr = (f) => (R.CP && R.CP.R.get(f.i)) || {}, agrupar = R.dist.pago !== 'letras' && R.normales.some((f) => rr(f).q || rr(f).ncAp2); // en letras: la lista de siempre (facturas, NC y total)
     const retFila = (f, q) => { const cr = String(f.cr || ''), i = cr.indexOf('-'); fila('nc', ['COMP. RETENCIÓN', f.crF ? fechaGuion(f.crF) : '', 'RET 3%', i > 0 ? cr.slice(0, i) : cr, i > 0 ? cr.slice(i + 1) : '', -q, '', '']); }; // como una fila más: comprobante, fecha, serie y número
     const docR = (f) => { doc1(f); const q = rr(f).q; if (q) retFila(f, q); }; // la factura y, debajo, su retención 3%
-    if (agrupar) {
+    if (agrupar && R.CP && R.CP.cuadros.length > 1) { // por grupos: arriba la lista ordenada (facturas, NC y comprobantes de retención); el detalle va en cada grupo
+      R.normales.forEach((f) => doc1(f)); R.ncs.forEach((f) => doc1(f));
+      R.normales.forEach((f) => { const q = rr(f).q; if (q) retFila(f, q); });
+      fila('tot', ['', '', '', '', 'TOTAL', R.tPagar, R.cuota === null ? '' : R.cuota]);
+    } else if (agrupar) {
       const usadas = new Set();
       R.normales.forEach((f, i) => {
         const k = cpDocNorm(`${f.s}-${f.n}`), ns = R.ncs.filter((n) => rr(n).apl === k), x = rr(f);
@@ -4664,7 +4668,9 @@
           fila('');
           const p1 = c.g && cpPagoN(c.g) === 1 && R.CP.cuadros.some((o) => o !== c && o.g && cpBase(o.g) === cpBase(c.g)) ? ' · pago 1' : '';
           fila('txt1', [c.g ? cpEtq(c.g) + p1 : 'GRUPO ÚNICO']);
-          c.docs.forEach((f) => { const o = (R.d.filas || []).find((x) => x.i === f.i); if (o) doc1(o); });
+          const os = c.docs.map((f) => (R.d.filas || []).find((x) => x.i === f.i)).filter(Boolean);
+          os.filter((o) => o.t !== 'NC').forEach((o) => doc1(o)); os.filter((o) => o.t === 'NC').forEach((o) => doc1(o)); // facturas, NC y sus comprobantes de retención
+          os.forEach((o) => { const q = o.t !== 'NC' && rr(o).q; if (q) retFila(o, q); });
           fila('res', ['', '', '', '', 'COMPRAS', c.bruto]); if (c.ncT) fila('resNc', ['', '', '', '', 'N.CRÉDITO', c.ncT]); if (c.ret) fila('resNc', ['', '', '', '', 'RET. 3%', -c.ret]); fila('resPg', ['', '', '', '', 'A PAGAR', c.neto]);
         }
         fila('txt2', [`${c.g ? cpEtq(c.g) : 'GRUPO ÚNICO'}: S/${mil(c.neto)}${c.n ? ` EN ${c.n} ${c.n === 1 ? 'CUOTA' : 'CUOTAS'}${c.mod ? ' · ' + c.mod : ''}` : (c.est === 'PAGADO' ? ' · PAGADO' : (conFp ? ' · POR FECHA DE PAGO' : ' · FALTA PROGRAMAR'))}${c.retTxt ? ' · ' + c.retTxt : ''}`]);
@@ -7542,8 +7548,55 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  function resumenXls(nombre, filasR) { // filasR = [{ c: [...], cls }] como las arma resumenFilas
-    bajarXlsHtml(nombre, resumenTrs(filasR, false), RES_ANCHOS);
+  function resumenXls(nombre, filasR) { // filasR = [{ c: [...], cls }] como las arma resumenFilas: un Excel de verdad (.xlsx)
+    resumenXlsx(nombre, filasR).catch((e) => { console.warn(e); bajarXlsHtml(nombre, resumenTrs(filasR, false), RES_ANCHOS); }); // si no carga el generador, el formato de antes
+  }
+  let excelJs = null;
+  const cargarExcelJs = () => excelJs || (excelJs = new Promise((ok, mal) => {
+    if (window.ExcelJS) return ok(window.ExcelJS);
+    const sc0 = document.createElement('script'); sc0.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    sc0.onload = () => ok(window.ExcelJS); sc0.onerror = () => { excelJs = null; mal(new Error('No se pudo cargar el generador de Excel')); }; document.head.appendChild(sc0);
+  }));
+  async function resumenXlsx(nombre, filasR) {
+    const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), ws = wb.addWorksheet(String(nombre).replace(/[\\/?*[\]:]/g, '-').slice(0, 31));
+    ws.columns = RES_ANCHOS.map((w) => ({ width: Math.max(8, Math.round(w / 6.5)) }));
+    const AZ = 'FF0070C0', RO = 'FFFF0000', MO = 'FF7030A0', AM = 'FFFFFF00', VE = 'FF548235', BD = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+    filasR.forEach((f, i) => {
+      const r = ws.getRow(i + 1), c = f.c || [], k = f.cls;
+      const pon = (col, v, o = {}) => {
+        const cel = r.getCell(col);
+        if (v !== '' && v !== null && v !== undefined) cel.value = v;
+        cel.font = { name: 'Arial', size: o.size || 10, bold: !!o.bold, underline: !!o.u, color: o.color ? { argb: o.color } : undefined };
+        if (o.al) cel.alignment = { horizontal: o.al, vertical: 'middle' };
+        if (o.b) cel.border = BD;
+        if (o.fill) cel.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: o.fill } };
+        if (typeof v === 'number') cel.numFmt = '#,##0.00';
+      };
+      const une = (a, b) => { try { ws.mergeCells(i + 1, a, i + 1, b); } catch (e) { /* ya unidas */ } };
+      if (k === 'emp' || k === 'ruc') { pon(1, c[0], { bold: true, al: 'center' }); une(1, 6); }
+      else if (k === 'prov') { pon(1, c[0], { bold: true, size: 12, u: true, al: 'center' }); une(1, 6); }
+      else if (k === 'cab') { c.slice(0, 6).forEach((v, j) => pon(j + 1, v, { bold: true, al: 'center', b: true })); if (c[6]) pon(7, c[6], { bold: true, al: 'center', b: true, size: 8 }); if (c[7]) pon(8, c[7], { bold: true, al: 'center', b: true, size: 8 }); }
+      else if (k === 'fa' || k === 'nc') {
+        const co = k === 'nc' ? RO : undefined;
+        c.slice(0, 5).forEach((v, j) => pon(j + 1, v === undefined || v === null ? '' : String(v), { al: 'center', b: true, color: co }));
+        pon(6, typeof c[5] === 'number' ? c[5] : (Number(c[5]) || 0), { al: 'right', b: true, color: co });
+        pon(7, c[6], { size: 8, al: 'center', fill: f.lab ? 'FF' + String(f.lab).replace('#', '').toUpperCase() : undefined, b: !!f.lab });
+        pon(8, c[7], { size: 8, color: co });
+      } else if (k === 'tot') { pon(5, c[4], { bold: true, size: 9, al: 'right', b: true }); pon(6, c[5], { bold: true, size: 9, b: true, fill: AM }); if (c[6] !== '' && c[6] !== undefined && c[6] !== null) pon(7, `S/ ${mil(c[6])}`, { size: 9, al: 'center', color: AZ }); }
+      else if (k === 'txt1') pon(1, c[0], { size: 11, color: AZ });
+      else if (k === 'txt2') pon(1, c[0], { size: 9, color: MO });
+      else if (k === 'fpT') pon(1, c[0], { size: 11, color: RO });
+      else if (k === 'fpL') { const cel = r.getCell(1); cel.value = { richText: [{ text: String(c[0] || ''), font: { name: 'Arial', size: 9, color: { argb: VE } } }, { text: ' ' + String(c[1] || ''), font: { name: 'Arial', size: 9, color: { argb: MO } } }] }; }
+      else if (k === 'obsT') pon(1, c[0], { bold: true, color: RO });
+      else if (k === 'obs') { pon(1, c[0], { size: 9, color: AZ }); pon(2, c[1], { size: 9, color: AZ }); pon(6, c[5], { size: 8, color: AZ, al: 'right' }); pon(7, c[6], { size: 8, color: RO, bold: !f.ok, al: 'center' }); }
+      else if (k === 'res' || k === 'resNc' || k === 'resPg') {
+        const co = k === 'resNc' ? RO : undefined;
+        pon(5, c[4], { bold: true, size: 9, al: 'center', b: true, color: co }); pon(6, c[5], { bold: true, size: 9, b: true, color: co, fill: k === 'resPg' ? AM : undefined });
+        if (c[6]) pon(7, c[6], { bold: true, size: 8, color: co });
+      }
+    });
+    const buf = await wb.xlsx.writeBuffer(), url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a');
+    a.href = url; a.download = `${nombre}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
   /* ---------- Pagos a proveedores: comparar con el reporte "Provisiones por Proveedor" de Lolfar ---------- */
