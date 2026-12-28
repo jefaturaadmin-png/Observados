@@ -7585,12 +7585,17 @@
       if (!xs.length) return msg('rnMsg', 'No hay XML de ese proveedor en ese año.');
       const ord = (a, b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.serie).localeCompare(String(b.serie)) || Number(numDoc(a.num)) - Number(numDoc(b.num));
       const fas = xs.filter((x) => x.tipo === 'FACTURA').sort(ord), ncs = xs.filter((x) => x.tipo === 'NOTA DE CRÉDITO').sort(ord);
-      const faK = new Set(fas.map((x) => rnK(x.serie, x.num))), porFa = new Map(), usadas = new Set();
+      const faK = new Set(fas.map((x) => rnK(x.serie, x.num))), porFa = new Map(), usadas = new Set(), ncFac = new Map(); // ncFac: NC → facturas a las que se aplica
       ncs.forEach((n) => {
         const nk = rnK(n.serie, n.num), a = asig.get(nk), r = refDoc(n.ref || '');
         const destinos = a && a.length ? a : (r && faK.has(cnDocK(r)) ? [{ fac: cnDocK(r), m: Math.abs(Number(n.total) || 0), bloque: false }] : []);
-        destinos.forEach((d) => { if (!faK.has(d.fac)) return; if (!porFa.has(d.fac)) porFa.set(d.fac, []); porFa.get(d.fac).push({ n, m: d.m, bloque: d.bloque || destinos.length > 1 }); usadas.add(nk); });
+        destinos.forEach((d) => { if (!faK.has(d.fac)) return; if (!porFa.has(d.fac)) porFa.set(d.fac, []); porFa.get(d.fac).push({ n, m: d.m, bloque: d.bloque || destinos.length > 1 }); usadas.add(nk); if (!ncFac.has(nk)) ncFac.set(nk, new Set()); ncFac.get(nk).add(d.fac); });
       });
+      // Bloques: facturas unidas por una misma NC (en bloque) van juntas, y la NC sale una sola vez debajo de todas
+      const grupoDe = new Map(); fas.forEach((x) => { const k = rnK(x.serie, x.num); grupoDe.set(k, k); });
+      const raiz = (k) => { while (grupoDe.get(k) !== k) k = grupoDe.get(k); return k; };
+      ncFac.forEach((fs0) => { const L = [...fs0]; L.slice(1).forEach((k) => { const a = raiz(L[0]), b = raiz(k); if (a !== b) grupoDe.set(b, a); }); });
+      const grupos = new Map(); fas.forEach((x) => { const g = raiz(rnK(x.serie, x.num)); if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(x); });
       const concepto = (n) => [String(n.motivo || '').trim(), unicos((n.lineas || []).map((l) => String(l.desc || '').trim()).filter(Boolean)).slice(0, 3).join(' | ')].filter(Boolean).join(' · ');
       const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), prov = (xs[0].emisor || {}).nom || ruc, ws = wb.addWorksheet('Facturas y NC');
       ws.columns = [12, 16, 8, 12, 14, 30, 13, 9, 12, 60, 13].map((w) => ({ width: w }));
@@ -7604,17 +7609,25 @@
       const cab = fila(['FECHA', 'TIPO', 'SERIE', 'NÚMERO', 'TOTAL', 'LABORATORIO', 'MONTO LAB.', '% REB.', 'REBATE ESP.', 'CONCEPTO / MOTIVO', 'APLICADO'], { bold: true, fill: 'FFC2570A', color: 'FFFFFFFF' });
       ws.views = [{ state: 'frozen', ySplit: cab.number }];
       let tFa = 0, tRebE = 0, tRebR = 0; const tCl = {};
-      fas.forEach((x) => {
-        const k = rnK(x.serie, x.num), ls = labs.get(k) || [{ lab: '', m: 0, pct: 0, reb: 0 }], esp = r2(ls.reduce((a, l) => a + (Number(l.reb) || 0), 0));
-        tFa += Number(x.total) || 0; tRebE += esp;
-        ls.forEach((l, i) => fila(i ? ['', '', '', '', null, l.lab, l.m || null, l.pct || null, l.reb || null, '', null] : [dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, l.lab, l.m || null, l.pct || null, l.reb || null, '', null], { bold: !i }));
+      [...grupos.values()].forEach((gx) => { // en el orden de la primera factura de cada grupo
+        let esp = 0;
+        gx.forEach((x) => {
+          const k = rnK(x.serie, x.num), ls = labs.get(k) || [{ lab: '', m: 0, pct: 0, reb: 0 }];
+          esp += ls.reduce((a, l) => a + (Number(l.reb) || 0), 0); tFa += Number(x.total) || 0;
+          ls.forEach((l, i) => fila(i ? ['', '', '', '', null, l.lab, l.m || null, l.pct || null, l.reb || null, '', null] : [dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, l.lab, l.m || null, l.pct || null, l.reb || null, '', null], { bold: !i }));
+        });
+        esp = r2(esp); tRebE += esp;
+        const vistas = new Map(); // cada NC una sola vez, con lo aplicado a las facturas de este grupo
+        gx.forEach((x) => (porFa.get(rnK(x.serie, x.num)) || []).forEach(({ n, m }) => { const nk = rnK(n.serie, n.num), v = vistas.get(nk) || { n, m: 0 }; v.m += m; vistas.set(nk, v); }));
         let rec = 0;
-        (porFa.get(k) || []).sort((a, b) => ord(a.n, b.n)).forEach(({ n, m, bloque }) => {
-          const [cl, color] = RN_CLASE(n.serie); tCl[cl] = r2((tCl[cl] || 0) + m); if (cl === 'REBATE') rec += m;
-          fila([dia(n.fecha), cl, n.serie, numDoc(n.num), -Math.abs(Number(n.total) || 0), '', null, null, null, concepto(n) + (bloque ? ` (en bloque: total de la NC S/ ${mil(Math.abs(Number(n.total) || 0))})` : ''), -Math.abs(m)], { fill: color });
+        [...vistas.values()].sort((a, b) => ord(a.n, b.n)).forEach(({ n, m }) => {
+          const [cl, color] = RN_CLASE(n.serie), tot = Math.abs(Number(n.total) || 0), nf = (ncFac.get(rnK(n.serie, n.num)) || new Set()).size;
+          tCl[cl] = r2((tCl[cl] || 0) + m); if (cl === 'REBATE') rec += m;
+          fila([dia(n.fecha), cl, n.serie, numDoc(n.num), -tot, '', null, null, null, concepto(n) + (nf > 1 ? ` (en bloque: ${nf} facturas)` : ''), -Math.abs(r2(m))], { fill: color });
         });
         tRebR += rec;
-        if (esp > 0.005) { const dif = r2(esp - rec); fila(['', '', '', '', null, '', null, null, null, `Rebate esperado S/ ${mil(esp)} · recibido S/ ${mil(r2(rec))}${Math.abs(dif) > 0.05 ? ` · FALTA S/ ${mil(dif)}` : ' · completo'}`, null], { color: Math.abs(dif) > 0.05 ? 'FFC00000' : 'FF548235', borde: false }); }
+        if (esp > 0.005) { const dif = r2(esp - rec); fila(['', '', '', '', null, '', null, null, null, `${gx.length > 1 ? `Bloque de ${gx.length} facturas · ` : ''}Rebate esperado S/ ${mil(esp)} · recibido S/ ${mil(r2(rec))}${Math.abs(dif) > 0.05 ? ` · FALTA S/ ${mil(dif)}` : ' · completo'}`, null], { color: Math.abs(dif) > 0.05 ? 'FFC00000' : 'FF548235', borde: false }); }
+        if (gx.length > 1) ws.addRow([]);
       });
       const sueltas = ncs.filter((n) => !usadas.has(rnK(n.serie, n.num)));
       if (sueltas.length) {
