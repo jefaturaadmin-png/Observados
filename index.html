@@ -848,6 +848,11 @@
         <div id="xlCamBox" class="oculto" style="margin-top:8px;text-align:center"><video id="xlVid" playsinline muted style="width:100%;max-width:420px;border-radius:10px;background:#000"></video><div class="quien" id="xlCamTxt" style="margin:6px 0">Apunta al código QR o de barras de la factura…</div><button id="xlCamCerrar">Cerrar cámara</button></div>
         <div id="xlScanRes" style="margin-top:8px"></div>
       </div>
+      <details class="caja" id="rnCaja" style="padding:10px 14px"><summary><b>Reporte de facturas con sus notas de crédito (rebates, descuentos, canjes)</b> <span class="quien">Excel desde los XML guardados</span></summary>
+        <div class="herr" style="margin:8px 0 0"><select id="rnProv" style="width:auto;max-width:320px"><option value="">Elige el proveedor…</option></select><label for="rnAnio" style="margin:0">Año</label><input id="rnAnio" type="number" min="2020" max="2100" style="width:90px" value="2026">
+          <label for="rnArch" style="margin:0" title="Opcional: tu Excel de rebates (Serie, Número, Laboratorio, Monto, % rebate, Rebate, N/C asignadas) para poner el laboratorio y el % de cada factura">Laboratorios (opcional)</label><input type="file" id="rnArch" accept=".xlsx,.xls" style="max-width:260px"><button class="pri" id="rnGen">Generar Excel</button></div>
+        <p class="quien" style="margin:6px 0 0">Cada factura con su total y laboratorio; debajo sus NC: <span style="background:#e2efda;padding:0 4px">rebate FA44</span> <span style="background:#ddebf7;padding:0 4px">descuento FA02</span> <span style="background:#fce4d6;padding:0 4px">canje FA01</span>. Las NC se unen a su factura por la referencia del XML o por las "N/C asignadas" de tu Excel.</p><div id="rnMsg"></div>
+      </details>
       <div class="herr" id="xlAcc"><input id="xlTxt" placeholder="Buscar por número, proveedor, RUC o producto" style="flex:1;min-width:220px"><button id="xlQuitar">Quitar filtros</button><button id="xlAbrir">Abrir o cerrar todos</button><button id="xlExpDoc">Excel de documentos</button><button id="xlExpDet">Excel del detalle de productos</button></div>
       <div id="xlCont"></div>
     </div>
@@ -7548,6 +7553,93 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
+  /* ---------- Reporte: facturas de un proveedor con sus NC debajo (rebate, descuento, canje), desde los XML guardados ---------- */
+  const RN_CLASE = (serie) => (/^FA44/i.test(serie) ? ['REBATE', 'FFE2EFDA'] : /^FA02/i.test(serie) ? ['DESCUENTO', 'FFDDEBF7'] : /^FA01/i.test(serie) ? ['CANJE', 'FFFCE4D6'] : ['NOTA DE CRÉDITO', 'FFEDE7F6']);
+  const rnK = (s, n) => `${serDoc(s)}-${numDoc(n)}`;
+  async function rnLabs(arch) { // tu Excel de rebates: factura → laboratorios (monto, %, rebate) y NC asignadas
+    const labs = new Map(), asig = new Map();
+    if (!arch) return { labs, asig };
+    await cargarXlsx();
+    const wb = window.XLSX.read(await arch.arrayBuffer(), { type: 'array' }), filas = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+    const iCab = filas.findIndex((r) => r.some((v) => /^serie$/i.test(String(v).trim())) && r.some((v) => /laborat/i.test(String(v))));
+    if (iCab < 0) throw new Error('En tu Excel no encuentro las columnas Serie, Número y Laboratorio.');
+    const cab = filas[iCab].map((v) => String(v).trim().toLowerCase()), col = (f) => cab.findIndex(f);
+    const cS = col((h) => h === 'serie'), cN = col((h) => /^n(ú|u)mero|^num/.test(h)), cL = col((h) => h.startsWith('laborat')), cM = col((h) => h.startsWith('monto') && !/asign/.test(h)),
+      cPct = col((h) => h.includes('%')), cR = col((h) => h === 'rebate'), cNc = col((h) => /^n\/?c/.test(h));
+    filas.slice(iCab + 1).forEach((r) => {
+      const s = String(r[cS] || '').trim(), n = String(r[cN] || '').trim(); if (!s || !n) return;
+      const k = rnK(s, n); if (!labs.has(k)) labs.set(k, []);
+      labs.get(k).push({ lab: cL >= 0 ? String(r[cL] || '').trim() : '', m: cM >= 0 ? Number(r[cM]) || 0 : 0, pct: cPct >= 0 ? Number(r[cPct]) || 0 : 0, reb: cR >= 0 ? Number(r[cR]) || 0 : 0 });
+      const t0 = cNc >= 0 ? String(r[cNc] || '') : '', re = /([A-Z0-9]{4})-0*(\d+)\s*\(S\/\s*([\d.,]+)/gi; let m;
+      while ((m = re.exec(t0))) { const nk = rnK(m[1], m[2]); if (!asig.has(nk)) asig.set(nk, []); asig.get(nk).push({ fac: k, m: Number(m[3].replace(/,/g, '')) || 0, bloque: /en bloque/i.test(t0) }); }
+    });
+    return { labs, asig };
+  }
+  async function rnGenerar() {
+    const ruc = $('rnProv').value, anio = $('rnAnio').value, arch = $('rnArch').files[0];
+    if (!ruc) return msg('rnMsg', 'Elige el proveedor.');
+    msg('rnMsg', 'Armando el reporte…', 'ok');
+    try {
+      const { labs, asig } = await rnLabs(arch);
+      const xs = (await sincro('xmlf')).docs().map((d) => d.data()).filter((x) => (x.emisor || {}).ruc === ruc && String(x.fecha || '').startsWith(anio));
+      if (!xs.length) return msg('rnMsg', 'No hay XML de ese proveedor en ese año.');
+      const ord = (a, b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.serie).localeCompare(String(b.serie)) || Number(numDoc(a.num)) - Number(numDoc(b.num));
+      const fas = xs.filter((x) => x.tipo === 'FACTURA').sort(ord), ncs = xs.filter((x) => x.tipo === 'NOTA DE CRÉDITO').sort(ord);
+      const faK = new Set(fas.map((x) => rnK(x.serie, x.num))), porFa = new Map(), usadas = new Set();
+      ncs.forEach((n) => {
+        const nk = rnK(n.serie, n.num), a = asig.get(nk), r = refDoc(n.ref || '');
+        const destinos = a && a.length ? a : (r && faK.has(cnDocK(r)) ? [{ fac: cnDocK(r), m: Math.abs(Number(n.total) || 0), bloque: false }] : []);
+        destinos.forEach((d) => { if (!faK.has(d.fac)) return; if (!porFa.has(d.fac)) porFa.set(d.fac, []); porFa.get(d.fac).push({ n, m: d.m, bloque: d.bloque || destinos.length > 1 }); usadas.add(nk); });
+      });
+      const concepto = (n) => [String(n.motivo || '').trim(), unicos((n.lineas || []).map((l) => String(l.desc || '').trim()).filter(Boolean)).slice(0, 3).join(' | ')].filter(Boolean).join(' · ');
+      const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), prov = (xs[0].emisor || {}).nom || ruc, ws = wb.addWorksheet('Facturas y NC');
+      ws.columns = [12, 16, 8, 12, 14, 30, 13, 9, 12, 60, 13].map((w) => ({ width: w }));
+      const gris = { style: 'thin', color: { argb: 'FFBFBFBF' } }, BD = { top: gris, left: gris, bottom: gris, right: gris };
+      const fila = (vals, o = {}) => { const r = ws.addRow(vals); for (let j = 1; j <= 11; j += 1) { const c = r.getCell(j); c.font = { name: 'Arial', size: 9, bold: !!o.bold, color: o.color ? { argb: o.color } : undefined }; if (o.fill) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: o.fill } }; if (o.borde !== false) c.border = BD; if (typeof c.value === 'number') c.numFmt = j === 8 ? '0.##"%"' : '#,##0.00'; } return r; };
+      ws.addRow([`${prov} · facturas ${anio} con sus notas de crédito`]).font = { name: 'Arial', size: 13, bold: true };
+      ws.addRow([`Desde los XML guardados en Observados · ${fas.length} factura(s), ${ncs.length} nota(s) de crédito${arch ? ' · laboratorios y % de rebate según tu Excel' : ''}`]).font = { name: 'Arial', size: 9, color: { argb: 'FF666666' } };
+      const ley = ws.addRow(['Colores:', 'REBATE (FA44)', 'DESCUENTO (FA02)', 'CANJE (FA01)', 'OTRA NC']);
+      [['FFE2EFDA', 2], ['FFDDEBF7', 3], ['FFFCE4D6', 4], ['FFEDE7F6', 5]].forEach(([c, j]) => { ley.getCell(j).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: c } }; ley.getCell(j).font = { name: 'Arial', size: 8, bold: true }; });
+      ws.addRow([]);
+      const cab = fila(['FECHA', 'TIPO', 'SERIE', 'NÚMERO', 'TOTAL', 'LABORATORIO', 'MONTO LAB.', '% REB.', 'REBATE ESP.', 'CONCEPTO / MOTIVO', 'APLICADO'], { bold: true, fill: 'FFC2570A', color: 'FFFFFFFF' });
+      ws.views = [{ state: 'frozen', ySplit: cab.number }];
+      let tFa = 0, tRebE = 0, tRebR = 0; const tCl = {};
+      fas.forEach((x) => {
+        const k = rnK(x.serie, x.num), ls = labs.get(k) || [{ lab: '', m: 0, pct: 0, reb: 0 }], esp = r2(ls.reduce((a, l) => a + (Number(l.reb) || 0), 0));
+        tFa += Number(x.total) || 0; tRebE += esp;
+        ls.forEach((l, i) => fila(i ? ['', '', '', '', null, l.lab, l.m || null, l.pct || null, l.reb || null, '', null] : [dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, l.lab, l.m || null, l.pct || null, l.reb || null, '', null], { bold: !i }));
+        let rec = 0;
+        (porFa.get(k) || []).sort((a, b) => ord(a.n, b.n)).forEach(({ n, m, bloque }) => {
+          const [cl, color] = RN_CLASE(n.serie); tCl[cl] = r2((tCl[cl] || 0) + m); if (cl === 'REBATE') rec += m;
+          fila([dia(n.fecha), cl, n.serie, numDoc(n.num), -Math.abs(Number(n.total) || 0), '', null, null, null, concepto(n) + (bloque ? ` (en bloque: total de la NC S/ ${mil(Math.abs(Number(n.total) || 0))})` : ''), -Math.abs(m)], { fill: color });
+        });
+        tRebR += rec;
+        if (esp > 0.005) { const dif = r2(esp - rec); fila(['', '', '', '', null, '', null, null, null, `Rebate esperado S/ ${mil(esp)} · recibido S/ ${mil(r2(rec))}${Math.abs(dif) > 0.05 ? ` · FALTA S/ ${mil(dif)}` : ' · completo'}`, null], { color: Math.abs(dif) > 0.05 ? 'FFC00000' : 'FF548235', borde: false }); }
+      });
+      const sueltas = ncs.filter((n) => !usadas.has(rnK(n.serie, n.num)));
+      if (sueltas.length) {
+        ws.addRow([]); ws.addRow(['NOTAS DE CRÉDITO SIN FACTURA DE REFERENCIA EN ESTE AÑO']).font = { name: 'Arial', size: 10, bold: true, color: { argb: 'FFC00000' } };
+        sueltas.forEach((n) => { const [cl, color] = RN_CLASE(n.serie); tCl[cl] = r2((tCl[cl] || 0) + Math.abs(Number(n.total) || 0)); fila([dia(n.fecha), cl, n.serie, numDoc(n.num), -Math.abs(Number(n.total) || 0), '', null, null, null, `${concepto(n)}${n.ref ? ` · referencia ${n.ref}` : ''}`, null], { fill: color }); });
+      }
+      ws.addRow([]);
+      fila(['', 'RESUMEN', '', '', null, '', null, null, null, '', null], { bold: true, borde: false });
+      fila(['', 'Facturas', '', '', r2(tFa), '', null, null, null, '', null], { bold: true });
+      if (tRebE > 0.005) fila(['', 'Rebate esperado', '', '', r2(tRebE), '', null, null, null, `recibido en NC de rebate aplicadas: S/ ${mil(r2(tRebR))} · falta S/ ${mil(r2(tRebE - tRebR))}`, null], { bold: true });
+      const colCl = { REBATE: 'FFE2EFDA', DESCUENTO: 'FFDDEBF7', CANJE: 'FFFCE4D6' };
+      Object.entries(tCl).forEach(([cl, v]) => fila(['', `NC ${cl.toLowerCase()}`, '', '', -v, '', null, null, null, '', null], { bold: true, fill: colCl[cl] || 'FFEDE7F6' }));
+      const buf = await wb.xlsx.writeBuffer(), url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a');
+      a.href = url; a.download = `facturas-y-nc-${soloAlfa(prov).slice(0, 20)}-${anio}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      msg('rnMsg', `Listo: ${fas.length} factura(s) y ${ncs.length} NC${sueltas.length ? ` (${sueltas.length} sin factura de referencia, al final)` : ''}.`, 'ok');
+    } catch (e) { msg('rnMsg', errorTexto(e)); }
+  }
+  async function rnProvs() { // proveedores con XML guardados
+    try {
+      const m = new Map(); (await sincro('xmlf')).docs().forEach((d) => { const e = d.get('emisor') || {}; if (e.ruc && !rgEmpDeRuc(e.ruc)) m.set(e.ruc, e.nom || e.ruc); });
+      const v = $('rnProv').value; $('rnProv').innerHTML = '<option value="">Elige el proveedor…</option>' + [...m.entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1]))).map(([r, n]) => `<option value="${esc(r)}"${r === v ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    } catch (e) { /* sin permiso para leer los XML */ }
+  }
+  $('rnCaja').addEventListener('toggle', () => { if ($('rnCaja').open) rnProvs(); });
+  $('rnGen').addEventListener('click', rnGenerar);
   function resumenXls(nombre, filasR) { // filasR = [{ c: [...], cls }] como las arma resumenFilas: un Excel de verdad (.xlsx)
     resumenXlsx(nombre, filasR).catch((e) => { console.warn(e); bajarXlsHtml(nombre, resumenTrs(filasR, false), RES_ANCHOS); }); // si no carga el generador, el formato de antes
   }
