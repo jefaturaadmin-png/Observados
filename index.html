@@ -7609,25 +7609,32 @@
       const cab = fila(['FECHA', 'TIPO', 'SERIE', 'NÚMERO', 'TOTAL', 'LABORATORIO', 'MONTO LAB.', '% REB.', 'REBATE ESP.', 'CONCEPTO / MOTIVO', 'APLICADO'], { bold: true, fill: 'FFC2570A', color: 'FFFFFFFF' });
       ws.views = [{ state: 'frozen', ySplit: cab.number }];
       let tFa = 0, tRebE = 0, tRebR = 0; const tCl = {};
+      const espDe = (k) => r2((labs.get(k) || []).reduce((a, l) => a + (Number(l.reb) || 0), 0));
+      const filaFa = (x, saldo) => { const k = rnK(x.serie, x.num), ls = labs.get(k) || [{ lab: '', m: 0, pct: 0, reb: 0 }]; tFa += Number(x.total) || 0; ls.forEach((l, i) => fila(i ? ['', '', '', '', null, l.lab, l.m || null, l.pct || null, l.reb || null, '', null] : [dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, l.lab, l.m || null, l.pct || null, l.reb || null, saldo === undefined ? '' : saldo, null], { bold: !i })); };
+      const filaNc = (n, m) => { const [cl, color] = RN_CLASE(n.serie); tCl[cl] = r2((tCl[cl] || 0) + m); fila([dia(n.fecha), cl === 'DESCUENTO' && /DEVOLU/i.test(concepto(n)) ? 'DEVOLUCIÓN' : cl, n.serie, numDoc(n.num), -Math.abs(Number(n.total) || 0), '', null, null, null, concepto(n), -Math.abs(r2(m))], { fill: color }); return cl; };
       [...grupos.values()].forEach((gx) => { // en el orden de la primera factura de cada grupo
-        let esp = 0;
-        gx.forEach((x) => {
-          const k = rnK(x.serie, x.num), ls = labs.get(k) || [{ lab: '', m: 0, pct: 0, reb: 0 }];
-          esp += ls.reduce((a, l) => a + (Number(l.reb) || 0), 0); tFa += Number(x.total) || 0;
-          ls.forEach((l, i) => fila(i ? ['', '', '', '', null, l.lab, l.m || null, l.pct || null, l.reb || null, '', null] : [dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, l.lab, l.m || null, l.pct || null, l.reb || null, '', null], { bold: !i }));
-        });
-        esp = r2(esp); tRebE += esp;
+        const esp = r2(gx.reduce((a, x) => a + espDe(rnK(x.serie, x.num)), 0)); tRebE += esp;
         const vistas = new Map(); // cada NC una sola vez, con lo aplicado a las facturas de este grupo
         gx.forEach((x) => (porFa.get(rnK(x.serie, x.num)) || []).forEach(({ n, m }) => { const nk = rnK(n.serie, n.num), v = vistas.get(nk) || { n, m: 0 }; v.m += m; vistas.set(nk, v); }));
+        const ncsG = [...vistas.values()].sort((a, b) => ord(a.n, b.n)), nfDe = (n) => (ncFac.get(rnK(n.serie, n.num)) || new Set()).size;
+        const bloques = ncsG.filter(({ n }) => RN_CLASE(n.serie)[0] === 'REBATE' && nfDe(n) > 1), otras = ncsG.filter((v) => !bloques.includes(v));
+        if (bloques.length) { // NC de rebate en bloque arriba; debajo sus facturas con el saldo que va quedando; al final SOBRA o FALTA
+          let saldo = 0;
+          bloques.forEach(({ n }) => {
+            const tot = Math.abs(Number(n.total) || 0), espN = r2([...(ncFac.get(rnK(n.serie, n.num)) || [])].reduce((a, k) => a + espDe(k), 0)); saldo += tot; tCl.REBATE = r2((tCl.REBATE || 0) + tot); tRebR += tot;
+            fila([dia(n.fecha), 'REBATE', n.serie, numDoc(n.num), null, '', null, null, tot, `${concepto(n)} (en bloque: ${nfDe(n)} facturas)`, -espN], { fill: 'FFE2EFDA', bold: true });
+          });
+          gx.forEach((x) => { saldo = r2(saldo - espDe(rnK(x.serie, x.num))); filaFa(x, saldo); });
+          fila(['', '', '', '', null, '', null, null, null, saldo >= -0.05 ? 'SOBRA' : 'FALTA', Math.abs(saldo)], { bold: true, color: saldo >= -0.05 ? 'FF548235' : 'FFC00000' });
+          otras.forEach(({ n, m }) => { if (filaNc(n, m) === 'REBATE') tRebR += m; });
+          ws.addRow([]);
+          return;
+        }
+        gx.forEach((x) => filaFa(x));
         let rec = 0;
-        [...vistas.values()].sort((a, b) => ord(a.n, b.n)).forEach(({ n, m }) => {
-          const [cl, color] = RN_CLASE(n.serie), tot = Math.abs(Number(n.total) || 0), nf = (ncFac.get(rnK(n.serie, n.num)) || new Set()).size;
-          tCl[cl] = r2((tCl[cl] || 0) + m); if (cl === 'REBATE') rec += m;
-          fila([dia(n.fecha), cl, n.serie, numDoc(n.num), -tot, '', null, null, null, concepto(n) + (nf > 1 ? ` (en bloque: ${nf} facturas)` : ''), -Math.abs(r2(m))], { fill: color });
-        });
+        ncsG.forEach(({ n, m }) => { if (filaNc(n, m) === 'REBATE') rec += m; });
         tRebR += rec;
-        if (esp > 0.005) { const dif = r2(esp - rec); fila(['', '', '', '', null, '', null, null, null, `${gx.length > 1 ? `Bloque de ${gx.length} facturas · ` : ''}Rebate esperado S/ ${mil(esp)} · recibido S/ ${mil(r2(rec))}${Math.abs(dif) > 0.05 ? ` · FALTA S/ ${mil(dif)}` : ' · completo'}`, null], { color: Math.abs(dif) > 0.05 ? 'FFC00000' : 'FF548235', borde: false }); }
-        if (gx.length > 1) ws.addRow([]);
+        if (esp > 0.005) { const dif = r2(esp - rec); fila(['', '', '', '', null, '', null, null, null, `Rebate esperado S/ ${mil(esp)} · recibido S/ ${mil(r2(rec))}${Math.abs(dif) > 0.05 ? ` · FALTA S/ ${mil(dif)}` : ' · completo'}`, null], { color: Math.abs(dif) > 0.05 ? 'FFC00000' : 'FF548235', borde: false }); }
       });
       const sueltas = ncs.filter((n) => !usadas.has(rnK(n.serie, n.num)));
       if (sueltas.length) {
