@@ -850,7 +850,7 @@
       </div>
       <details class="caja" id="rnCaja" style="padding:10px 14px"><summary><b>Reporte de facturas con sus notas de crédito (rebates, descuentos, canjes)</b> <span class="quien">Excel desde los XML guardados</span></summary>
         <div class="herr" style="margin:8px 0 0"><select id="rnProv" style="width:auto;max-width:320px"><option value="">Elige el proveedor…</option></select><label for="rnAnio" style="margin:0">Año</label><input id="rnAnio" type="number" min="2020" max="2100" style="width:90px" value="2026">
-          <label for="rnArch" style="margin:0" title="Opcional: tu Excel de rebates (Serie, Número, Laboratorio, Monto, % rebate, Rebate, N/C asignadas) para poner el laboratorio y el % de cada factura">Laboratorios (opcional)</label><input type="file" id="rnArch" accept=".xlsx,.xls" style="max-width:260px"><button class="pri" id="rnGen">Generar Excel</button></div>
+          <label for="rnArch" style="margin:0" title="Opcional: tu Excel de rebates (Serie, Número, Laboratorio, Monto, % rebate, Rebate, N/C asignadas) para poner el laboratorio y el % de cada factura">Laboratorios (opcional)</label><input type="file" id="rnArch" accept=".xlsx,.xls" style="max-width:260px"><select id="rnModo" style="width:auto"><option value="simple">Simple: facturas, laboratorio, % y sus NC (sin rebates)</option><option value="completo">Completo: con NC de rebate y saldos</option></select><button class="pri" id="rnGen">Generar Excel</button></div>
         <p class="quien" style="margin:6px 0 0">Cada factura con su total y laboratorio; debajo sus NC: <span style="background:#e2efda;padding:0 4px">rebate FA44</span> <span style="background:#ddebf7;padding:0 4px">descuento FA02</span> <span style="background:#fce4d6;padding:0 4px">canje FA01</span>. Las NC se unen a su factura por la referencia del XML o por las "N/C asignadas" de tu Excel.</p><div id="rnMsg"></div>
       </details>
       <div class="herr" id="xlAcc"><input id="xlTxt" placeholder="Buscar por número, proveedor, RUC o producto" style="flex:1;min-width:220px"><button id="xlQuitar">Quitar filtros</button><button id="xlAbrir">Abrir o cerrar todos</button><button id="xlExpDoc">Excel de documentos</button><button id="xlExpDet">Excel del detalle de productos</button></div>
@@ -7596,6 +7596,7 @@
       const raiz = (k) => { while (grupoDe.get(k) !== k) k = grupoDe.get(k); return k; };
       ncFac.forEach((fs0) => { const L = [...fs0]; L.slice(1).forEach((k) => { const a = raiz(L[0]), b = raiz(k); if (a !== b) grupoDe.set(b, a); }); });
       const grupos = new Map(); fas.forEach((x) => { const g = raiz(rnK(x.serie, x.num)); if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(x); });
+      if ($('rnModo').value === 'simple') return rnSimple({ fas, ncs, porFa, labs, ord, prov: (xs[0].emisor || {}).nom || ruc, anio, arch });
       const concepto = (n) => [String(n.motivo || '').trim(), unicos((n.lineas || []).map((l) => String(l.desc || '').trim()).filter(Boolean)).slice(0, 3).join(' | ')].filter(Boolean).join(' · ');
       const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), prov = (xs[0].emisor || {}).nom || ruc, ws = wb.addWorksheet('Facturas y NC');
       ws.columns = [12, 16, 8, 12, 14, 30, 13, 9, 12, 60, 13].map((w) => ({ width: w }));
@@ -7651,6 +7652,40 @@
       a.href = url; a.download = `facturas-y-nc-${soloAlfa(prov).slice(0, 20)}-${anio}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
       msg('rnMsg', `Listo: ${fas.length} factura(s) y ${ncs.length} NC${sueltas.length ? ` (${sueltas.length} sin factura de referencia, al final)` : ''}.`, 'ok');
     } catch (e) { msg('rnMsg', errorTexto(e)); }
+  }
+  async function rnSimple({ fas, ncs, porFa, labs, ord, prov, anio, arch }) { // facturas por fecha: total, laboratorio y % de rebate; debajo sus NC (sin las de rebate)
+    const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), ws = wb.addWorksheet('Facturas');
+    ws.columns = [12, 13, 8, 11, 13, 34, 7].map((w) => ({ width: w }));
+    const fila = (vals, o = {}) => { const r = ws.addRow(vals); for (let j = 1; j <= 7; j += 1) { const c = r.getCell(j); c.font = { name: 'Arial', size: 9, bold: !!o.bold, color: o.color ? { argb: o.color } : undefined }; if (o.fill) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: o.fill } }; if (j === 5 && typeof c.value === 'number') c.numFmt = '#,##0.00'; if (j === 7) c.alignment = { horizontal: 'right' }; } return r; };
+    ws.addRow([`${prov} · facturas ${anio}`]).font = { name: 'Arial', size: 12, bold: true };
+    ws.addRow([`Desde los XML guardados en Observados${arch ? ' · laboratorio y % de rebate según tu Excel' : ''} · debajo de cada factura sus notas de crédito (sin las de rebate)`]).font = { name: 'Arial', size: 9, color: { argb: 'FF666666' } };
+    ws.addRow([]);
+    const cab = fila(['FECHA', 'TIPO', 'SERIE', 'NÚMERO', 'TOTAL', 'LABORATORIO', '% REB.'], { bold: true, fill: 'FFC2570A', color: 'FFFFFFFF' });
+    ws.views = [{ state: 'frozen', ySplit: cab.number }];
+    const tipoNc = (n) => { const [cl] = RN_CLASE(n.serie), t = `${n.motivo || ''} ${(n.lineas || []).map((l) => l.desc).join(' ')}`; return cl === 'DESCUENTO' && /DEVOLU/i.test(t) ? 'DEVOLUCION' : cl; };
+    const usadas = new Set(); let tFa = 0, tNc = 0;
+    fas.forEach((x) => {
+      const ls = labs.get(rnK(x.serie, x.num)) || [], lab = unicos(ls.map((l) => l.lab).filter(Boolean)).join(' / '), pct = unicos(ls.map((l) => l.pct).filter((v) => Number(v) > 0).map((v) => `${v}%`)).join(' / ');
+      tFa += Number(x.total) || 0;
+      fila([dia(x.fecha), 'FACTURA', x.serie, numDoc(x.num), Number(x.total) || 0, lab, pct]);
+      (porFa.get(rnK(x.serie, x.num)) || []).filter(({ n }) => RN_CLASE(n.serie)[0] !== 'REBATE').sort((a, b) => ord(a.n, b.n)).forEach(({ n }) => {
+        const nk = rnK(n.serie, n.num); if (usadas.has(nk)) return; usadas.add(nk);
+        const v = -Math.abs(Number(n.total) || 0); tNc += v;
+        fila([dia(n.fecha), tipoNc(n), n.serie, numDoc(n.num), v, '', ''], { color: 'FFFF0000', bold: true });
+      });
+    });
+    const sueltas = ncs.filter((n) => RN_CLASE(n.serie)[0] !== 'REBATE' && !usadas.has(rnK(n.serie, n.num)));
+    if (sueltas.length) {
+      ws.addRow([]); ws.addRow(['NOTAS DE CRÉDITO SIN FACTURA DE REFERENCIA EN ESTE AÑO']).font = { name: 'Arial', size: 10, bold: true, color: { argb: 'FFC00000' } };
+      sueltas.forEach((n) => { const v = -Math.abs(Number(n.total) || 0); tNc += v; fila([dia(n.fecha), tipoNc(n), n.serie, numDoc(n.num), v, n.ref ? `ref. ${n.ref}` : '', ''], { color: 'FFFF0000', bold: true }); });
+    }
+    ws.addRow([]);
+    fila(['', '', '', 'FACTURAS', r2(tFa), '', ''], { bold: true });
+    fila(['', '', '', 'NC', r2(tNc), '', ''], { bold: true, color: 'FFFF0000' });
+    fila(['', '', '', 'NETO', r2(tFa + tNc), '', ''], { bold: true, fill: 'FFFFFF00' });
+    const buf = await wb.xlsx.writeBuffer(), url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a');
+    a.href = url; a.download = `facturas-${soloAlfa(prov).slice(0, 20)}-${anio}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    msg('rnMsg', `Listo: ${fas.length} factura(s)${sueltas.length ? ` · ${sueltas.length} NC sin factura de referencia (al final)` : ''}.`, 'ok');
   }
   async function rnProvs() { // proveedores con XML guardados
     try {
