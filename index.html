@@ -850,7 +850,7 @@
       </div>
       <details class="caja" id="rnCaja" style="padding:10px 14px"><summary><b>Reporte de facturas con sus notas de crédito (rebates, descuentos, canjes)</b> <span class="quien">Excel desde los XML guardados</span></summary>
         <div class="herr" style="margin:8px 0 0"><select id="rnProv" style="width:auto;max-width:320px"><option value="">Elige el proveedor…</option></select><label for="rnAnio" style="margin:0">Año</label><input id="rnAnio" type="number" min="2020" max="2100" style="width:90px" value="2026">
-          <label for="rnArch" style="margin:0" title="Opcional: tu Excel de rebates (Serie, Número, Laboratorio, Monto, % rebate, Rebate, N/C asignadas) para poner el laboratorio y el % de cada factura">Laboratorios (opcional)</label><input type="file" id="rnArch" accept=".xlsx,.xls" style="max-width:260px"><select id="rnModo" style="width:auto"><option value="simple">Simple: facturas, laboratorio, % y sus NC (sin rebates)</option><option value="completo">Completo: con NC de rebate y saldos</option></select><button class="pri" id="rnGen">Generar Excel</button></div>
+          <label for="rnArch" style="margin:0" title="Opcional: tu Excel de rebates (Serie, Número, Laboratorio, Monto, % rebate, Rebate, N/C asignadas) para poner el laboratorio y el % de cada factura">Laboratorios (opcional)</label><input type="file" id="rnArch" accept=".xlsx,.xls" style="max-width:260px"><select id="rnModo" style="width:auto"><option value="simple">Simple: facturas, laboratorio, % y sus NC (sin rebates)</option><option value="rebates">Lista de NC de rebate (FA44): laboratorio y facturas</option><option value="completo">Completo: con NC de rebate y saldos</option></select><button class="pri" id="rnGen">Generar Excel</button></div>
         <p class="quien" style="margin:6px 0 0">Cada factura con su total y laboratorio; debajo sus NC: <span style="background:#e2efda;padding:0 4px">rebate FA44</span> <span style="background:#ddebf7;padding:0 4px">descuento FA02</span> <span style="background:#fce4d6;padding:0 4px">canje FA01</span>. Las NC se unen a su factura por la referencia del XML o por las "N/C asignadas" de tu Excel.</p><div id="rnMsg"></div>
       </details>
       <div class="herr" id="xlAcc"><input id="xlTxt" placeholder="Buscar por número, proveedor, RUC o producto" style="flex:1;min-width:220px"><button id="xlQuitar">Quitar filtros</button><button id="xlAbrir">Abrir o cerrar todos</button><button id="xlExpDoc">Excel de documentos</button><button id="xlExpDet">Excel del detalle de productos</button></div>
@@ -7596,6 +7596,7 @@
       const raiz = (k) => { while (grupoDe.get(k) !== k) k = grupoDe.get(k); return k; };
       ncFac.forEach((fs0) => { const L = [...fs0]; L.slice(1).forEach((k) => { const a = raiz(L[0]), b = raiz(k); if (a !== b) grupoDe.set(b, a); }); });
       const grupos = new Map(); fas.forEach((x) => { const g = raiz(rnK(x.serie, x.num)); if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(x); });
+      if ($('rnModo').value === 'rebates') return rnRebates({ fas, ncs, labs, asig, ord, prov: (xs[0].emisor || {}).nom || ruc, anio, arch });
       if ($('rnModo').value === 'simple') return rnSimple({ fas, ncs, porFa, labs, ord, prov: (xs[0].emisor || {}).nom || ruc, anio, arch });
       const concepto = (n) => [String(n.motivo || '').trim(), unicos((n.lineas || []).map((l) => String(l.desc || '').trim()).filter(Boolean)).slice(0, 3).join(' | ')].filter(Boolean).join(' · ');
       const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), prov = (xs[0].emisor || {}).nom || ruc, ws = wb.addWorksheet('Facturas y NC');
@@ -7652,6 +7653,34 @@
       a.href = url; a.download = `facturas-y-nc-${soloAlfa(prov).slice(0, 20)}-${anio}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
       msg('rnMsg', `Listo: ${fas.length} factura(s) y ${ncs.length} NC${sueltas.length ? ` (${sueltas.length} sin factura de referencia, al final)` : ''}.`, 'ok');
     } catch (e) { msg('rnMsg', errorTexto(e)); }
+  }
+  async function rnRebates({ fas, ncs, labs, asig, ord, prov, anio, arch }) { // las NC de rebate (FA44): monto, laboratorio y facturas a las que se aplican
+    const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), ws = wb.addWorksheet('NC de rebate');
+    ws.columns = [12, 10, 8, 11, 13, 34, 40].map((w) => ({ width: w }));
+    const fila = (vals, o = {}) => { const r = ws.addRow(vals); for (let j = 1; j <= 7; j += 1) { const c = r.getCell(j); c.font = { name: 'Arial', size: 9, bold: !!o.bold, color: o.color ? { argb: o.color } : undefined }; if (o.fill) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: o.fill } }; if (j === 5 && typeof c.value === 'number') c.numFmt = '#,##0.00'; } return r; };
+    ws.addRow([`${prov} · notas de crédito de rebate (FA44) ${anio}`]).font = { name: 'Arial', size: 12, bold: true };
+    ws.addRow([`Desde los XML guardados en Observados${arch ? ' · laboratorio y facturas según tu Excel (N/C asignadas); si no, la referencia del XML' : ' · facturas según la referencia del XML (sube tu Excel para ver el laboratorio)'}`]).font = { name: 'Arial', size: 9, color: { argb: 'FF666666' } };
+    ws.addRow([]);
+    const cab = fila(['FECHA', 'TIPO', 'SERIE', 'NÚMERO', 'MONTO', 'LABORATORIO', 'FACTURA(S) DE REFERENCIA'], { bold: true, fill: 'FFC2570A', color: 'FFFFFFFF' });
+    ws.views = [{ state: 'frozen', ySplit: cab.number }];
+    const faK = new Set(fas.map((x) => rnK(x.serie, x.num)));
+    let tot = 0;
+    const porLab = new Map();
+    ncs.filter((n) => RN_CLASE(n.serie)[0] === 'REBATE').sort(ord).forEach((n) => {
+      const nk = rnK(n.serie, n.num), a = asig.get(nk) || [], m = Math.abs(Number(n.total) || 0);
+      const facs = unicos(a.length ? a.map((d) => d.fac) : [refDoc(n.ref || '') ? cnDocK(refDoc(n.ref)) : ''].filter(Boolean));
+      const lab = unicos(facs.flatMap((k) => (labs.get(k) || []).map((l) => l.lab)).filter(Boolean)).join(' / ');
+      tot += m; porLab.set(lab || '(sin laboratorio)', r2((porLab.get(lab || '(sin laboratorio)') || 0) + m));
+      fila([dia(n.fecha), 'REBATE', n.serie, numDoc(n.num), m, lab, facs.map((k) => k.split('-').pop() + (faK.has(k) ? '' : ' (sin XML)')).join(', ')], { fill: 'FFE2EFDA' });
+    });
+    ws.addRow([]);
+    fila(['', '', '', 'TOTAL', r2(tot), '', ''], { bold: true, fill: 'FFFFFF00' });
+    ws.addRow([]);
+    fila(['', '', '', 'POR LABORATORIO', null, '', ''], { bold: true });
+    [...porLab.entries()].sort((a, b) => b[1] - a[1]).forEach(([l, v]) => fila(['', '', '', '', v, l, ''], {}));
+    const buf = await wb.xlsx.writeBuffer(), url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a');
+    a.href = url; a.download = `nc-rebate-${soloAlfa(prov).slice(0, 20)}-${anio}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    msg('rnMsg', `Listo: ${ncs.filter((n) => RN_CLASE(n.serie)[0] === 'REBATE').length} NC de rebate por S/ ${mil(r2(tot))}.`, 'ok');
   }
   async function rnSimple({ fas, ncs, porFa, labs, ord, prov, anio, arch }) { // facturas por fecha: total, laboratorio y % de rebate; debajo sus NC (sin las de rebate)
     const EJ = await cargarExcelJs(), wb = new EJ.Workbook(), ws = wb.addWorksheet('Facturas');
